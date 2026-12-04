@@ -1,3 +1,5 @@
+import { PUDDINGS_REQUIRED } from "./gameplay"
+
 export const dialogue = {
   historian: [
     "Welcome! To The City of London. The year is 1775, a time when the streets are alive with the cacophony of horse-drawn carriages, the clatter of wooden carts, and the ceaseless murmur of commerce that has for centuries defined this proud metropolis.",
@@ -5,20 +7,179 @@ export const dialogue = {
     "Look around you and behold a panorama of contradictions: wealth and squalor intertwined, gilded merchants rubbing shoulders with ragged urchins; opulent townhouses rising proudly beside dilapidated tenements;",
     "the air thick with the scent of coal smoke, horse manure, and the tang of the river, which has carried the detritus of centuries upon its murky waters.",
     "And yet, despite the grime and the tumult, there is an elegance here, a grandeur that speaks to centuries of tradition, pageantry, and the unyielding assertion of English identity.",
-    "But this is not the reason we have made this perilous journey in my TIME MACHINE. Our purpose is to find the esteemed Dr Johnson, known his for sharp wit, moral seriousness, and intellectual rigor.",
-    "He is the creator of the first Dictionary of the English Language. A Giant of his time. By convening with Dr Johnson you will prepared to flourish in your history exam tomorrow.",
+    "But this is not the reason we have made this perilous journey in my TIME MACHINE. Our purpose is to find the esteemed Dr Johnson, known for his sharp wit, moral seriousness, and intellectual rigor.",
+    "He is the creator of the first Dictionary of the English Language. A Giant of his time. By convening with Dr Johnson you will be prepared to flourish in your history exam tomorrow.",
     "Welcome to The Age of Conversation: Words, Wit & The City.",
+    "Should you wish to converse with the inhabitants of this fair city, simply approach them and PRESS E TO CONVERSE.",
     "Now go out and seek the acclaimed Dr, by USING THE ARROW KEYS OR WASD KEYS TO MOVE.",
   ],
-  man: "Sir! Might I ask your country of origin? For your dress is most peculiar.",
-  woman:
-    "It is a truth universally acknowledged that a woman of my standing need not chase fortune; rather, fortune must bend itself most courteously in my direction.",
-  rotundMan:
-    "Good morning to you sir! Fleet Street is a peculiar place, containing many platforms that must be vaulted over therein. You may PRESS SPACEBAR TO JUMP over such hurdles, should they be a cause of nuisance. Why don't you give it a try?",
-  rotundWoman: [
-    "Good morning Sir. With great care, I assembled 50 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
-    "Pray, observe your surroundings by ENABLING POINTER LOCK CONTROLS, simply CLICK ON THE GAME WINDOW and MOVE YOUR MOUSE. And permit me to offer a word of counsel Sir, you can PRESS THE ESC KEY TO DISABLE POINTER LOCK CONTROLS.",
+  historianReminder: [
+    "Dr Johnson resides at the far end of Fleet Street, in JOHNSON'S COURT. Go forth! The examination waits for no man.",
   ],
-  aristo:
-    "My wig gleams with peerless perfection, my waistcoat radiates unblemished splendor — yet one triumph eludes me: a rival bold enough to recognize, and meek enough to bow before, the full, blinding majesty of my elegance.",
+  // Each NPC has a list of conversations. Talking to them again moves on to
+  // the next one, and the last one repeats.
+  man: [
+    ["Sir! Might I ask your country of origin? For your dress is most peculiar."],
+    [
+      "I am told Dr Johnson takes his dinner at the Cheshire Cheese, near the far end of the street. Though I confess I have never seen him there myself.",
+    ],
+  ],
+  woman: [
+    [
+      "It is a truth universally acknowledged that a woman of my standing need not chase fortune; rather, fortune must bend itself most courteously in my direction.",
+    ],
+    [
+      "Pray do not detain me, Sir. I am expected at a card party in Mayfair, and fortune is notoriously impatient.",
+    ],
+  ],
+  rotundMan: [
+    [
+      "Good morning to you sir! Fleet Street is a peculiar place, containing many platforms that must be vaulted over therein. You may PRESS SPACEBAR TO JUMP over such hurdles, should they be a cause of nuisance. Why don't you give it a try?",
+    ],
+    [
+      "The higher platforms are best reached with a running leap, Sir. I should demonstrate, but I have very recently dined.",
+    ],
+  ],
+  rotundWoman: {
+    first: [
+      "Good morning Sir. With great care, I assembled 50 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
+      "Pray, observe your surroundings by ENABLING POINTER LOCK CONTROLS, simply CLICK ON THE GAME WINDOW and MOVE YOUR MOUSE. And permit me to offer a word of counsel Sir, you can PRESS THE ESC KEY TO DISABLE POINTER LOCK CONTROLS.",
+    ],
+    progress: (count: number) =>
+      count >= PUDDINGS_REQUIRED
+        ? [
+            `${count} puddings! The Doctor will be in raptures, Sir. You will find him at JOHNSON'S COURT, at the far end of Fleet Street. Mind Mr Boswell; he writes everything down.`,
+          ]
+        : [
+            `You have found ${count} of my puddings, Sir. I am told Mr Boswell will not admit anybody to the Doctor with fewer than ${PUDDINGS_REQUIRED}. He is a most particular gentleman.`,
+          ],
+  },
+  aristo: [
+    [
+      "My wig gleams with peerless perfection, my waistcoat radiates unblemished splendor — yet one triumph eludes me: a rival bold enough to recognize, and meek enough to bow before, the full, blinding majesty of my elegance.",
+    ],
+    [
+      "You again, Sir. Have you come at last to bow? No? Then pray stand aside, for you are blocking the light from my buckles.",
+    ],
+  ],
+  townCrier: [
+    [
+      "OYEZ! OYEZ! OYEZ!",
+      "Be it known that a quantity of PLUM PUDDINGS, the property of Dr Samuel Johnson, has been scattered about Fleet Street by a cat! Any person finding the same is to deliver them to Mr James Boswell at JOHNSON'S COURT!",
+      "GOD SAVE KING GEORGE!",
+    ],
+    ["OYEZ! Further news from the American colonies is expected by the next packet ship! GOD SAVE KING GEORGE!"],
+  ],
+  coffeeGentleman: [
+    [
+      "Good day, Sir. I have just come from the coffee house, where for a single penny a man may sit all day, read every newspaper in London, and argue with strangers about the American colonies.",
+      "They call the coffee houses PENNY UNIVERSITIES, Sir, for a man may learn more there in an afternoon than in a year at Oxford. Though I should not say so to Dr Johnson. He was at Oxford himself, until his money ran out.",
+    ],
+    ["The coffee itself is dreadful, Sir. Nobody goes for the coffee."],
+  ],
+  bookseller: [
+    [
+      "Dr Johnson's Dictionary, Sir? Two great folio volumes, and very heavy. It was published in 1755 by a company of London booksellers, who paid the Doctor fifteen hundred and seventy-five pounds for his labours.",
+      "There is also a cheaper abridged edition, for gentlemen of slighter means. Or slighter arms.",
+    ],
+    [
+      "Before the Dictionary, Sir, a gentleman might spell a word however he pleased. Some of them still do.",
+    ],
+  ],
+  urchin: [
+    [
+      "Puddings, mister? I seen that cat. Black as a chimney and twice as fat. Went up over the crates and the market stalls, it did, and dropped 'em everywhere.",
+      "And there's some behind that red cupboard you come out of. Nobody ever looks behind them.",
+    ],
+    ["I ain't seen nothing else, mister. Honest."],
+  ],
+  chamberPotWarning: "MIND YOUR HEADS BELOW!",
+
+  boswell: {
+    introduction: [
+      "James Boswell, Esquire, of Auchinleck, at your service. I am the particular friend of Dr Johnson, and I write down EVERYTHING he says. Everything, Sir.",
+      "When first I met the Doctor, I said to him: 'Mr Johnson, I do indeed come from Scotland, but I cannot help it.' And he replied: 'That, Sir, I find, is what a very great many of your countrymen cannot help.'",
+      "I wrote it down at once. It was the proudest moment of my life.",
+    ],
+    refusal: (count: number) => [
+      "You wish to converse with the Doctor? Impossible, Sir! The Doctor does not receive visitors who arrive empty-handed.",
+      `I am told a great quantity of PLUM PUDDINGS, intended for the Doctor, has been scattered about Fleet Street by some ruinous animal. Return with at least ${PUDDINGS_REQUIRED} and I shall present you.`,
+      `You presently have ${count}. I have written that down.`,
+    ],
+    approval: (count: number) => [
+      `${count} puddings! Upon my word, Sir. The Doctor's appetite is equal to the task, I assure you.`,
+      "Pray, go through the arch into JOHNSON'S COURT, and PRESS E TO CONVERSE with the Doctor. Do not interrupt him. Do not contradict him. And mind the cat.",
+    ],
+    reminder: [
+      "The Doctor awaits you through the arch, Sir. I shall be listening. And writing.",
+    ],
+    intercept:
+      "SIR! You may not approach the Doctor unannounced! Kindly speak to ME first. I am just outside the arch. Writing.",
+  },
+
+  johnson: {
+    greeting: [
+      "Sir, I perceive by your dress that you are either a foreigner or a lunatic. Boswell tells me you have brought puddings, so I shall assume the former.",
+      "Sit, Sir, sit. This is the Age of Conversation, and I am its most ferocious practitioner.",
+    ],
+    openingQuestion: "Now, Sir. What business brings you to Johnson's Court?",
+    openingOptions: [
+      {
+        option: "I'm here to revise for my history exam.",
+        replies: [
+          "An examination! Then I shall examine you, Sir. Nothing so concentrates the mind as the prospect of being found wanting.",
+        ],
+      },
+      {
+        option: "Have you seen a cat? A ruinous one?",
+        replies: [
+          "A cat? You mean Hodge. Hodge is a very fine cat, a very fine cat indeed.",
+          "I buy his oysters myself, Sir, lest the servants take against him for the trouble. Ruinous? Never. Now, to business.",
+        ],
+      },
+      {
+        option: "What's a dictionary?",
+        replies: [
+          "Sir, a dictionary is a book of words, each of them defined, and some of them defined with prejudice. I wrote one. It is very large. You may have seen it propping open a door.",
+        ],
+      },
+    ],
+    quizIntro: [
+      "Now, Sir. I shall put to you six questions. Answer well, and you shall flourish in your examination.",
+      "Answer ill, and I shall say something cutting, and Boswell shall write it down. PRESS THE NUMBER KEYS OR CLICK to give your answer.",
+    ],
+    correct: [
+      "Just so, Sir.",
+      "Right, Sir. You are not so dull as you look.",
+      "Correct! Boswell, note that the foreigner was correct.",
+      "Very good, Sir. Very good.",
+    ],
+    putDowns: [
+      "Sir, you have answered with all the confidence of ignorance, and none of its charm. Again.",
+      "Wrong, Sir. Boswell, write that down. Again.",
+      "Sir, I have found you a question; I am not obliged to find you an understanding. Try once more.",
+      "No, Sir. Even the French Academy might have managed that, given forty years. Again.",
+      "Sir, a man who answers thus would answer anything. Again, and with less invention.",
+    ],
+    puddingsDemand: "Enough. You have earned your examination. Now, Sir. THE PUDDINGS.",
+    puddingsEating: "Dr Johnson is eating the puddings. Please wait...",
+    puddingsEaten: [
+      "Ah. Excellent puddings. A man seldom thinks with more earnestness of anything than he does of his dinner.",
+      "But tell me, Sir: how came they to be scattered about Fleet Street in the first place?",
+      "...",
+      "HODGE.",
+    ],
+    farewell: [
+      "Hodge, you rogue. You shall have no oysters this week. Well. Perhaps a few.",
+      "Farewell, Sir. You have conversed tolerably. Go and pass your examination, and when a man is tired of London, Sir, tell him to come and find me.",
+    ],
+  },
+
+  historianEnding: [
+    "Splendid! Splendid! I have parked the TIME MACHINE just around the corner, entirely unnoticed by the populace.",
+    "You have conversed with the great Dr Johnson, recovered his puddings, and learned that a lexicographer is a harmless drudge. I can think of no finer preparation for an examination.",
+    "And now, before we return to the present, I shall issue your CERTIFICATE OF ACHIEVEMENT.",
+  ],
+  namePrompt:
+    "Please type your name as you would like it to appear on your Certificate of Achievement:",
 }

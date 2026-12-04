@@ -1,19 +1,19 @@
-// TODO:
-// - make NPCs move back and forth, not fly off the edge of the world
-// - sprites should only face the player on the x-axis
-// - plum pudding should extend a collectible class
-// - character class should extend sprite entity
-// - add bg image on the play button
-// - maintain velocity when jumping
-
 import { playerPhysics } from "./constants/playerPhysics"
 import { Platform } from "./entities/platform"
 import { setupRenderer } from "./setup/renderer"
 import { setupInput } from "./setup/input"
 import { setupScene } from "./setup/scene"
 import { setupCamera } from "./setup/camera"
+import {
+  converse,
+  registerInteractive,
+  setupInteractions,
+  updateInteractions,
+} from "./setup/interactions"
+import { sayAll, type Line } from "./ui/dialogueBox"
 import { checkCollision } from "./physics/checkCollision"
 import { platforms, streetWidth } from "./constants/environment"
+import { PUDDINGS_TOTAL } from "./constants/gameplay"
 import { Character } from "./entities/character"
 import { getCameraRelativeMovement } from "./physics/getCameraRelativeMovement"
 import { applyGravity } from "./physics/applyGravity"
@@ -21,151 +21,75 @@ import { dialogue } from "./constants/dialogue"
 import { PlumPudding } from "./entities/plumPudding"
 import { HouseRow } from "./entities/house"
 import { SpriteEntity } from "./entities/spriteEntity"
-import { TextureLoader, Vector3 } from "three"
+import { TextureLoader, Vector3, type Texture } from "three"
 import { state } from "./state"
+import {
+  ground,
+  houseRows,
+  npcSpecs,
+  platformSpecs,
+  puddingPositions,
+  shopSigns,
+  TEMPLE_BAR_Z,
+  type NpcSpec,
+} from "./levels/fleetStreet"
+import { buildShopSigns, buildStPauls, buildTempleBar } from "./entities/landmarks"
+import { ChamberPots } from "./entities/chamberPots"
+import { loadOptionalTexture } from "./art/placeholders"
+import { setupJohnsonsCourt } from "./story/johnsonsCourt"
 
 // Initial Setup
 const scene = setupScene()
 
 const camera = setupCamera()
 
-const renderer = setupRenderer(animate, camera)
+const renderer = setupRenderer(() => {
+  animate()
+  runIntroduction()
+}, camera)
 
 const keys = setupInput()
+
+setupInteractions()
 
 // Textures (preload textures for better performance)
 const loader = new TextureLoader()
 const cobblesTexture = loader.load("/assets/textures/cobbles.png")
 const woodTexture = loader.load("/assets/textures/wood.jpg")
-const historianTexture = loader.load("/assets/sprites/historian.png")
-const manTexture = loader.load("/assets/sprites/man.png")
-const womanTexture = loader.load("/assets/sprites/woman.png")
-const aristoTexture = loader.load("/assets/sprites/aristo.png")
-const rotundManTexture = loader.load("/assets/sprites/rotund-man.png")
-const rotundWomanTexture = loader.load("/assets/sprites/rotund-woman.png")
+const HISTORIAN_PORTRAIT = "/assets/sprites/historian.png"
+const historianTexture = loader.load(HISTORIAN_PORTRAIT)
 const timeMachineTexture = loader.load("/assets/sprites/time-machine.png")
 
-// Ground
-new Platform(scene, {
-  x: 0,
-  y: 0,
-  z: 0,
-  width: 20,
-  depth: 400,
-  repeatX: 15,
-  repeatZ: 150,
-  texture: cobblesTexture,
-})
+// Fleet Street
+new Platform(scene, { ...ground, texture: cobblesTexture })
 
-// Jumpable platforms
-new Platform(scene, {
-  x: 3,
-  y: 1.5,
-  z: -2,
-  width: 4,
-  depth: 4,
-  texture: woodTexture,
-})
+for (const spec of platformSpecs) {
+  new Platform(scene, { ...spec, texture: woodTexture })
+}
 
-new Platform(scene, {
-  x: -4,
-  y: 3,
-  z: 3,
-  width: 3,
-  depth: 3,
-  texture: woodTexture,
-})
-
-new Platform(scene, {
-  x: 0,
-  y: 4.5,
-  z: 6,
-  width: 5,
-  depth: 2,
-  texture: woodTexture,
-})
+for (const side of ["left", "right"] as const) {
+  new HouseRow({
+    scene,
+    ...houseRows,
+    startX: side === "left" ? -streetWidth / 2 : streetWidth / 2,
+    side,
+  })
+}
 
 // Landmarks
-new Platform(scene, {
-  x: -6,
-  y: 1,
-  z: -5,
-  width: 1,
-  depth: 1,
-  texture: woodTexture,
-})
+buildTempleBar(scene, TEMPLE_BAR_Z)
+buildStPauls(scene, -330)
+buildShopSigns(scene, shopSigns)
 
-new Platform(scene, {
-  x: 5,
-  y: 1,
-  z: 5,
-  width: 2,
-  depth: 1,
-  texture: woodTexture,
-})
-
-new HouseRow({
-  scene,
-  startX: -streetWidth / 2,
-  startZ: -70,
-  numHouses: 20,
-  spacing: 8,
-  side: "left",
-})
-
-new HouseRow({
-  scene,
-  startX: streetWidth / 2,
-  startZ: -70,
-  numHouses: 20,
-  spacing: 8,
-  side: "right",
-})
+const chamberPots = new ChamberPots(scene)
 
 // Plum Puddings
-const plumPuddings: PlumPudding[] = [
-  new PlumPudding({ scene, position: { x: 0, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 1, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 2, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 3, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 4, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 5, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: 6, y: 1, z: -15 } }),
-  new PlumPudding({ scene, position: { x: -4, y: 4.5, z: 3 } }),
-  new PlumPudding({ scene, position: { x: -6, y: 4.5, z: 3 } }),
-]
-
-// Staircase of platforms
-const stairCount = 6
-const stairWidth = 2
-const stairDepth = 2
-const stairHeight = 1.5
-const startX = 7
-const startY = 1
-const startZ = -10
-
-for (let i = 0; i < stairCount; i++) {
-  const platform = new Platform(scene, {
-    x: startX,
-    y: startY + i * stairHeight,
-    z: startZ + i * stairDepth,
-    width: stairWidth,
-    depth: stairDepth,
-    texture: woodTexture,
-  })
-
-  platforms.push(platform.mesh)
-
-  // Place a plum pudding on this platform
-  plumPuddings.push(
-    new PlumPudding({
-      scene,
-      position: {
-        x: startX,
-        y: startY + i * stairHeight + 1, // slightly above the platform
-        z: startZ + i * stairDepth,
-      },
-    })
+const plumPuddings = puddingPositions.map(
+  (position) => new PlumPudding({ scene, position })
+)
+if (plumPuddings.length !== PUDDINGS_TOTAL) {
+  console.warn(
+    `Expected ${PUDDINGS_TOTAL} plum puddings but placed ${plumPuddings.length}. The Rotund Lady will be furious.`
   )
 }
 
@@ -179,66 +103,55 @@ new SpriteEntity({
 
 const historian = new Character({
   scene,
+  name: "the Historian",
   texture: historianTexture,
-  position: {
-    x: 2,
-    y: 2,
-    z: 2.5,
-  },
+  position: { x: 2, y: 2, z: 2.5 },
   scale: { x: 3, y: 3 },
-  speech: dialogue.historian,
-  speechDuration: 9000, // set back to 9000
-  speechIsIntroductory: true,
 })
 
-const man = new Character({
-  scene,
-  texture: manTexture,
-  position: { x: -4, y: 2, z: -100 },
-  scale: { x: 3, y: 3 },
-  speech: dialogue.man,
-})
+const historianLines = (texts: string[]): Line[] =>
+  texts.map((text) => ({ speaker: "The Historian", text, portrait: HISTORIAN_PORTRAIT }))
 
-const aristo = new Character({
-  scene,
-  texture: aristoTexture,
-  position: { x: 0, y: 2, z: -100 },
-  scale: { x: 3, y: 3 },
-  speech: dialogue.aristo,
-})
+registerInteractive(historian, () => sayAll(historianLines(dialogue.historianReminder)))
 
-const woman = new Character({
-  scene,
-  texture: womanTexture,
-  position: { x: 2, y: 2, z: -100 },
-  scale: { x: 3, y: 3 },
-  speech: dialogue.woman,
-})
+const npcs: Character[] = []
 
-const rotundMan = new Character({
-  scene,
-  texture: rotundManTexture,
-  position: {
-    x: 8,
-    y: 2,
-    z: -5,
-  },
-  scale: { x: 3, y: 3 },
-  speech: dialogue.rotundMan,
-})
+const addNpc = (spec: NpcSpec, texture: Texture) => {
+  const npc = new Character({
+    scene,
+    name: spec.name,
+    texture,
+    position: spec.position,
+    scale: { x: spec.scale ?? 3, y: spec.scale ?? 3 },
+    patrol: spec.patrol,
+  })
 
-const rotundWoman = new Character({
-  scene,
-  texture: rotundWomanTexture,
-  position: {
-    x: -8,
-    y: 2,
-    z: -7,
-  },
-  scale: { x: 3, y: 3 },
-  speech: dialogue.rotundWoman,
-  speechDuration: 9000,
-})
+  const speaker = spec.name.charAt(0).toUpperCase() + spec.name.slice(1)
+  let visits = 0
+  registerInteractive(npc, () => {
+    const conversation = spec.conversations[Math.min(visits++, spec.conversations.length - 1)]
+    const texts = typeof conversation === "function" ? conversation() : conversation
+    return sayAll(texts.map((text) => ({ speaker, text, portrait: spec.sprite })))
+  })
+
+  npcs.push(npc)
+}
+
+for (const spec of npcSpecs) {
+  if (spec.optional) {
+    loadOptionalTexture(spec.sprite).then((texture) => texture && addNpc(spec, texture))
+  } else {
+    addNpc(spec, loader.load(spec.sprite))
+  }
+}
+
+npcs.push(...setupJohnsonsCourt(scene))
+
+/** The Historian's introduction, which plays as soon as the game starts */
+async function runIntroduction(): Promise<void> {
+  await converse(() => sayAll(historianLines(dialogue.historian)))
+  state.introductorySpeechComplete = true
+}
 
 // Animation loop
 function animate(): void {
@@ -250,30 +163,31 @@ function animate(): void {
     z: camera.position.z,
   }
 
-  historian.move(0, 0, 0, playerPosition)
+  historian.update(playerPosition)
 
   if (state.introductorySpeechComplete) {
-    rotundMan.move(-0.001, 0, 0, playerPosition)
-    rotundWoman.move(0.1, 0, 0, playerPosition)
-    man.move(0, 0, 0.02, playerPosition)
-    aristo.move(0, 0, 0.02, playerPosition)
-    woman.move(0, 0, 0.03, playerPosition)
+    npcs.forEach((npc) => npc.update(playerPosition))
   }
 
-  const move = getCameraRelativeMovement(keys, playerPhysics.speed, camera)
-  const newPos = camera.position.clone().add(move)
+  if (!state.inConversation && !state.gameComplete) {
+    const move = getCameraRelativeMovement(keys, playerPhysics.speed, camera)
+    const newPos = camera.position.clone().add(move)
 
-  if (checkCollision(newPos)) {
-    camera.position.x = newPos.x
-    camera.position.z = newPos.z
+    if (checkCollision(newPos)) {
+      camera.position.x = newPos.x
+      camera.position.z = newPos.z
+    }
   }
 
   applyGravity(camera, platforms)
 
-  // Plum Pudding Collection
   plumPuddings.forEach((plumPudding) =>
     plumPudding.checkCollection(playerPosition)
   )
+
+  chamberPots.update(playerPosition)
+
+  updateInteractions(playerPosition)
 
   renderer.render(scene, camera)
 }

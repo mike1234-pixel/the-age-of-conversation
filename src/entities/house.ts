@@ -31,6 +31,8 @@ export interface HouseOptions {
   depth?: number
   /** Optional texture for the house */
   texture?: Texture
+  /** Colour multiplied over the wall texture (default white) */
+  tint?: number
 }
 
 /**
@@ -46,6 +48,7 @@ export class House {
   private y: number
   private z: number
   private texture?: Texture
+  private tint: number
 
   /**
    * Creates a new House.
@@ -60,6 +63,7 @@ export class House {
     this.height = options.height ?? 11
     this.depth = options.depth ?? 6
     this.texture = options.texture
+    this.tint = options.tint ?? 0xffffff
 
     this.mesh = this.createMesh()
     this.scene.add(this.mesh)
@@ -69,6 +73,7 @@ export class House {
   private createMesh(): Mesh {
     const textureMaterial = new MeshBasicMaterial({
       map: this.texture ?? defaultHouseTexture,
+      color: this.tint,
     })
 
     const topMaterial = new MeshBasicMaterial({
@@ -146,6 +151,11 @@ export class HouseRow {
   /** Internal method to create all houses in the row */
   private createRow() {
     const offsetX = this.side === "left" ? -1 : 1
+    // A little variety, so the street isn't one house repeated forty times
+    const heights = [11, 12.5, 10, 13, 11.5]
+    const tints = [0xffffff, 0xf2e2cc, 0xdfe3ea, 0xeadbc8, 0xf7efe6, 0xd8d0c4]
+    const seed = this.side === "left" ? 0 : 3
+
     for (let i = 0; i < this.numHouses; i++) {
       const zPos = this.startZ + i * this.spacing
       new House({
@@ -153,6 +163,8 @@ export class HouseRow {
         x: this.startX + offsetX,
         y: 0,
         z: zPos,
+        height: heights[(i * 3 + seed) % heights.length],
+        tint: tints[(i * 5 + seed) % tints.length],
         texture: this.texture,
       })
     }

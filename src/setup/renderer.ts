@@ -1,5 +1,5 @@
 import { PerspectiveCamera, WebGLRenderer } from "three"
-import { rendererDimensions } from "../constants/renderer"
+import { PIXEL_SCALE } from "../constants/renderer"
 import { state } from "../state"
 import { setupAudio } from "./audio"
 import { setupControls } from "./controls"
@@ -12,19 +12,25 @@ export const setupRenderer = (
     antialias: false,
   })
 
-  renderer.setSize(rendererDimensions.width, rendererDimensions.height)
-  renderer.domElement.style.width = `${rendererDimensions.width * 2}px`
-  renderer.domElement.style.height = `${rendererDimensions.height * 2}px`
-  renderer.domElement.style.imageRendering = "pixelated"
-  renderer.domElement.style.display = "block"
-  renderer.domElement.style.margin = "0 auto"
-  renderer.domElement.style.position = "relative"
+  // Fill the window, rendering at a fraction of its resolution
+  const resize = () => {
+    const width = window.innerWidth
+    const height = window.innerHeight
+    renderer.setSize(
+      Math.ceil(width / PIXEL_SCALE),
+      Math.ceil(height / PIXEL_SCALE),
+      false
+    )
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+  }
+  resize()
+  window.addEventListener("resize", resize)
+
+  renderer.domElement.className = "game-canvas"
 
   const container = document.createElement("div")
-  container.style.position = "relative"
-  container.style.width = renderer.domElement.style.width
-  container.style.height = renderer.domElement.style.height
-  container.style.margin = "0 auto"
+  container.id = "game-container"
   container.appendChild(renderer.domElement)
 
   const playButton = document.createElement("button")

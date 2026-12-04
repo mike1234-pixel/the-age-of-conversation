@@ -1,5 +1,6 @@
 import { Scene, Sprite, SpriteMaterial, Texture, TextureLoader } from "three"
 import { state } from "../state"
+import { setPuddingCount } from "../ui/hud"
 
 const loader = new TextureLoader()
 const defaultTexture = loader.load("/assets/sprites/plum-pudding.png")
@@ -79,16 +80,7 @@ export class PlumPudding {
   collect() {
     this.collected = true
     state.plumPuddingCount++
-
-    const counterEl = document.getElementById(
-      "plum-pudding-count"
-    ) as HTMLSpanElement
-    const puddingProgressBar = document.getElementById(
-      "plum-puddings"
-    ) as HTMLProgressElement
-
-    counterEl.textContent = state.plumPuddingCount.toString()
-    puddingProgressBar.value = state.plumPuddingCount
+    setPuddingCount(state.plumPuddingCount)
 
     // Play collection sound
     this.audio.currentTime = 0

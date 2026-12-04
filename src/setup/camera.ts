@@ -1,10 +1,9 @@
 import { PerspectiveCamera } from "three"
-import { rendererDimensions } from "../constants/renderer"
 
 export const setupCamera = (): PerspectiveCamera => {
   const camera: PerspectiveCamera = new PerspectiveCamera(
     75,
-    rendererDimensions.width / rendererDimensions.height,
+    window.innerWidth / window.innerHeight,
     0.1,
     1000
   )

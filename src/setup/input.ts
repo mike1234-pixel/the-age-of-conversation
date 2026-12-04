@@ -1,11 +1,19 @@
 import { playerPhysics } from "../constants/playerPhysics"
 import { state } from "../state"
 
-export const setupInput = (): Record<string, boolean> => {
-  const keys: Record<string, boolean> = {}
+const keys: Record<string, boolean> = {}
 
+/** Releases every held key, e.g. when a conversation begins */
+export const clearKeys = (): void => {
+  for (const key in keys) keys[key] = false
+}
+
+const canAct = (): boolean =>
+  state.introductorySpeechComplete && !state.inConversation && !state.gameComplete
+
+export const setupInput = (): Record<string, boolean> => {
   window.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (state.introductorySpeechComplete) {
+    if (canAct()) {
       keys[e.key.toLowerCase()] = true
     }
   })
@@ -18,11 +26,7 @@ export const setupInput = (): Record<string, boolean> => {
 
   // Jump
   window.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (
-      state.introductorySpeechComplete &&
-      e.key === " " &&
-      playerPhysics.yVelocity === 0
-    ) {
+    if (canAct() && e.key === " " && playerPhysics.yVelocity === 0) {
       playerPhysics.yVelocity = playerPhysics.jumpStrength
     }
   })

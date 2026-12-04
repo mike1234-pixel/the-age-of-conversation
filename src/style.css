@@ -1,23 +1,31 @@
 body {
+  margin: 0;
+  overflow: hidden;
   background-color: #002c11;
 }
 
-#subtitles {
-  position: absolute;
-  bottom: 50px;
-  text-align: center;
-  font-family: sans-serif;
-  font-size: 24px;
-  color: white;
-  text-shadow: 2px 2px 4px #000;
-  pointer-events: none;
-  padding: 20px 90px;
+#game-container {
+  position: fixed;
+  inset: 0;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 
 .status-bar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 20px 90px;
   color: white;
   font-family: sans-serif;
-  padding: 20px 90px;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
 }
 
 .status-plum-pudding {
@@ -28,4 +36,446 @@ body {
 
 .plum-pudding-icon {
   width: 40px;
+}
+
+/* ───────────── Windows 98-flavoured UI chrome ───────────── */
+
+.win-window {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  font-family: Verdana, Tahoma, "MS Sans Serif", sans-serif;
+  font-size: 20px;
+  color: #000;
+}
+
+.win-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 3px 3px 6px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.win-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.win-control,
+.win-button {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+.win-control {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  font: bold 12px/1 Tahoma, sans-serif;
+}
+
+.win-button {
+  padding: 5px 12px;
+  text-align: left;
+}
+
+.win-button:hover,
+.win-button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+.win-control:active,
+.win-button:active {
+  border-color: #404040 #fff #fff #404040;
+}
+
+.win-input {
+  flex: 1;
+  padding: 4px 6px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  font: 22px Verdana, Tahoma, sans-serif;
+}
+
+/* Dialogue box */
+
+.dialogue-box {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10;
+  width: min(94%, 1100px);
+  transform: translateX(-50%);
+}
+
+.dialogue-body {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+}
+
+.dialogue-portrait {
+  flex: none;
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #000;
+}
+
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogue-speaker {
+  margin-bottom: 8px;
+  font-size: 22px;
+  color: #000080;
+  font-weight: bold;
+}
+
+.dialogue-text {
+  min-height: 96px;
+  font: 24px/1.4 Verdana, Tahoma, sans-serif;
+}
+
+.dialogue-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.dialogue-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.win-button-ok {
+  min-width: 80px;
+  text-align: center;
+}
+
+.dialogue-hint {
+  margin-top: 6px;
+  font-size: 15px;
+  text-align: right;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* PRESS E TO CONVERSE */
+
+.interact-prompt {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border: 2px solid #ff0;
+  background: #000080;
+  color: #ff0;
+  font: bold 22px Verdana, Tahoma, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* THE NEXT DAY… */
+
+.next-day {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #000;
+  color: #fff;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 48px;
+  text-align: center;
+}
+
+.next-day p {
+  margin: 0;
+}
+
+.next-day small {
+  font-size: 28px;
+}
+
+/* Certificate of Achievement */
+
+.certificate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: auto;
+  padding: 24px 16px;
+  background: #008080;
+}
+
+.certificate {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  border: 12px double #b8860b;
+  outline: 4px solid #8b0000;
+  outline-offset: -26px;
+  background: #fffdf0;
+  color: #222;
+  font: 18px/1.5 "Times New Roman", Georgia, serif;
+  text-align: center;
+}
+
+.certificate p {
+  margin: 8px 0;
+}
+
+.wordart {
+  margin: 0 0 4px;
+  font: italic 900 52px/1.1 Impact, "Arial Black", sans-serif;
+  background: linear-gradient(#ffd700, #ff8c00 50%, #b22222);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 3px 0 #555);
+  transform: perspective(400px) rotateX(14deg);
+}
+
+.certificate-subtitle {
+  font-style: italic;
+  color: #555;
+}
+
+.certificate-name {
+  display: inline-block;
+  padding: 0 24px;
+  border-bottom: 1px solid #333;
+  font: 44px "Brush Script MT", "Segoe Script", cursive;
+}
+
+.certificate-johnson {
+  font-size: 28px;
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+.certificate-grade {
+  font-size: 24px;
+}
+
+.certificate-note {
+  font-size: 15px;
+  font-style: italic;
+  color: #555;
+}
+
+.certificate-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  font-size: 14px;
+}
+
+.signature span:first-child {
+  padding-bottom: 2px;
+  border-bottom: 1px solid #333;
+  font-size: 20px;
+}
+
+.signature-scrawl {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+}
+
+.seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 110px;
+  height: 110px;
+  border: 4px dashed #fdd;
+  border-radius: 50%;
+  background: radial-gradient(#e33, #900);
+  color: #fff;
+  font: bold 12px/1.3 Tahoma, sans-serif;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+}
+
+.clipart {
+  position: absolute;
+  font-size: 40px;
+}
+
+.clipart-tl { top: 28px; left: 32px; }
+.clipart-tr { top: 28px; right: 32px; }
+.clipart-bl { bottom: 28px; left: 32px; }
+.clipart-br { bottom: 28px; right: 32px; }
+
+.certificate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .certificate,
+  .certificate * {
+    visibility: visible;
+  }
+
+  .certificate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* Chamber pots */
+
+.hazard-warning {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border: 2px solid #800000;
+  background: #ffef8a;
+  color: #800000;
+  font: bold 24px Verdana, Tahoma, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.splash {
+  position: absolute;
+  inset: 0;
+  background: rgba(92, 70, 30, 0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash.splashed {
+  animation: splash 2.5s ease-out;
+}
+
+@keyframes splash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* CRT monitor: scanlines, phosphor stripes, vignette and a faint flicker.
+   It sits over everything, including the dialogue box and certificate. */
+
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  border-radius: 28px / 22px;
+  box-shadow:
+    0 0 0 40px #000,
+    inset 0 0 120px rgba(0, 0, 0, 0.75);
+  animation: crt-flicker 0.15s steps(2) infinite;
+}
+
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.22) 0,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06) 0%, transparent 60%),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 0, 0, 0.04) 0,
+      rgba(0, 255, 0, 0.03) 1px,
+      rgba(0, 0, 255, 0.04) 2px,
+      transparent 3px
+    );
+}
+
+@keyframes crt-flicker {
+  0% {
+    opacity: 0.97;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Slight phosphor bloom and colour bleed on everything behind the glass */
+#game-container,
+.status-bar {
+  filter: saturate(1.15) contrast(1.05);
+}
+
+.dialogue-text,
+.dialogue-speaker,
+.interact-prompt,
+.hazard-warning {
+  text-shadow:
+    1px 0 rgba(255, 0, 0, 0.25),
+    -1px 0 rgba(0, 120, 255, 0.25);
+}
+
+@media print {
+  .crt {
+    display: none;
+  }
 }
