@@ -72,8 +72,12 @@ export interface SavedGame {
   /** Indices of collected puddings */
   puddings: number[]
   boswellApproved: boolean
+  metBoswell: boolean
+  aristocratFlattered: boolean
   /** Unlocked dictionary words */
   dictionary: string[]
+  /** Anachronisms found, by id */
+  anachronisms: string[]
 }
 
 export const loadGame = (): SavedGame | null => {
@@ -82,7 +86,10 @@ export const loadGame = (): SavedGame | null => {
   return {
     puddings: saved.puddings,
     boswellApproved: !!saved.boswellApproved,
+    metBoswell: !!saved.metBoswell,
+    aristocratFlattered: !!saved.aristocratFlattered,
     dictionary: Array.isArray(saved.dictionary) ? saved.dictionary : [],
+    anachronisms: Array.isArray(saved.anachronisms) ? saved.anachronisms : [],
   }
 }
 
@@ -95,3 +102,14 @@ export const clearGame = (): void => remove(SAVE_KEY)
 export const hasSeenIntro = (): boolean => read(INTRO_KEY) === true
 
 export const markIntroSeen = (): void => write(INTRO_KEY, true)
+
+// ── Dictionary Dash best time ────────────────────────────
+
+const DASH_KEY = "age-of-conversation:dash-best"
+
+export const bestDashTime = (): number | null => {
+  const value = read(DASH_KEY)
+  return typeof value === "number" ? value : null
+}
+
+export const saveDashTime = (seconds: number): void => write(DASH_KEY, seconds)

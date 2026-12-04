@@ -53,7 +53,7 @@ export const showCertificate = (result: Result): void => {
   const overlay = document.createElement("div")
   overlay.className = "certificate-overlay"
   overlay.innerHTML = `
-    <div class="certificate">
+    <div class="certificate print-target">
       <span class="clipart clipart-tl" aria-hidden="true">📜</span>
       <span class="clipart clipart-tr" aria-hidden="true">🎓</span>
       <span class="clipart clipart-bl" aria-hidden="true">✒️</span>

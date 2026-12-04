@@ -1,6 +1,7 @@
 import { DefaultLoadingManager } from "three"
 import { settings, saveSettings, type Quality, type TextSpeed } from "../state/persistence"
 import { button, createWindow, element, showModal } from "./win"
+import { showWorksheet } from "./worksheet"
 
 const LOADING_CAPTIONS = [
   "Copying files…",
@@ -134,6 +135,7 @@ export const showTitleScreen = (actions: TitleActions): (() => void) => {
       button({ label: "New Game", onClick: actions.onNewGame }),
       button({ label: "Continue", onClick: actions.onContinue, disabled: !actions.canContinue() }),
       button({ label: "Johnson's Dictionary", onClick: actions.onDictionary }),
+      button({ label: "For Teachers", onClick: showWorksheet }),
       button({ label: "Options", onClick: () => showOptions(actions.onOptionsChanged) }),
       button({ label: "Quit", onClick: () => confirmQuit() })
     )

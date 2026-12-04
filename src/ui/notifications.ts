@@ -17,12 +17,12 @@ export const toast = (text: string, ms = 1800): void => {
 }
 
 /** "Did You Know?" card in the top-right corner */
-export const showFactCard = (fact: string): void => {
+export const showFactCard = (fact: string, title = "Did You Know?", icon = "💡"): void => {
   const content = element("div", "fact-card-content")
-  content.append(element("span", "fact-card-icon", "💡"), element("p", "", fact))
+  content.append(element("span", "fact-card-icon", icon), element("p", "", fact))
 
   const { root } = createWindow({
-    title: "Did You Know?",
+    title,
     content,
     className: "fact-card",
     onClose: () => root.remove(),
@@ -58,4 +58,16 @@ export const showHint = (portrait: string, text: string, ms = 12000): void => {
 export const hideHint = (): void => {
   hint?.remove()
   hint = null
+}
+
+/** A parchment note on the left: "From the Journal of James Boswell" */
+export const showJournal = (text: string, ms = 9000): void => {
+  const { root } = createWindow({
+    title: "From the Journal of James Boswell",
+    content: element("p", "journal-text", text),
+    className: "journal-window",
+    onClose: () => root.remove(),
+  })
+  layer("journal-layer").replaceChildren(root)
+  window.setTimeout(() => root.remove(), ms)
 }

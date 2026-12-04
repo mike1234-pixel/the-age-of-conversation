@@ -100,3 +100,37 @@ export const playBell = (volume = 1): void => {
   bell.volume = Math.min(1, level)
   bell.play().catch(() => {})
 }
+
+/** The time machine materialising: a rising, wavering tone and a rush of air */
+export const playArrival = (): void => {
+  const a = audio()
+  if (!a) return
+  const { ctx, sfxBus } = a
+  const now = ctx.currentTime
+
+  const osc = ctx.createOscillator()
+  osc.type = "sawtooth"
+  osc.frequency.setValueAtTime(60, now)
+  osc.frequency.exponentialRampToValueAtTime(600, now + 2)
+  const wobble = ctx.createOscillator()
+  wobble.frequency.value = 7
+  const wobbleDepth = ctx.createGain()
+  wobbleDepth.gain.value = 25
+  wobble.connect(wobbleDepth).connect(osc.frequency)
+
+  const filter = ctx.createBiquadFilter()
+  filter.type = "lowpass"
+  filter.frequency.value = 1400
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.exponentialRampToValueAtTime(0.25, now + 1.6)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4)
+
+  osc.connect(filter).connect(gain).connect(sfxBus)
+  osc.start(now)
+  wobble.start(now)
+  osc.stop(now + 2.5)
+  wobble.stop(now + 2.5)
+
+  window.setTimeout(() => noiseHit("lowpass", 2500, 0.7, 0.8, 0.5, 200), 1900)
+}

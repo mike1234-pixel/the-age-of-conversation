@@ -46,6 +46,8 @@ export class ChamberPots {
   private target: Position = { x: 0, y: 0, z: 0 }
   private warning: HTMLDivElement
   private splash: HTMLDivElement
+  /** Called when the player is caught by the contents */
+  onHit?: () => void
 
   constructor(scene: Scene) {
     this.slops = new Sprite(new SpriteMaterial({ map: slopsTexture() }))
@@ -67,6 +69,7 @@ export class ChamberPots {
       state.introductorySpeechComplete &&
       !state.inConversation &&
       !state.gameComplete &&
+      !state.dashActive &&
       // Not by the time machine, and not in Johnson's Court
       player.z < -12 &&
       player.z > -155
@@ -106,6 +109,7 @@ export class ChamberPots {
       this.splash.classList.remove("splashed")
       void this.splash.offsetWidth // restart the animation
       this.splash.classList.add("splashed")
+      this.onHit?.()
     }
 
     this.slops.visible = false

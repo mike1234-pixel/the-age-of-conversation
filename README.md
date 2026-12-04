@@ -23,6 +23,14 @@ From there you wander Fleet Street and meet its residents:
 
 At the far end of Fleet Street is **Johnson's Court**. It's guarded by **James Boswell**, who writes down everything and won't present you until you've recovered at least 40 puddings. Once he lets you in, Dr Johnson sets you six questions on his Dictionary, using genuine definitions. Wrong answers earn a Johnsonian put-down and another try, because nobody fails an edutainment game. Then you find out who scattered the puddings, Johnson eats every one of them, and the Historian presents you with a printable **Certificate of Achievement**.
 
+Along the way:
+- **The Aristocrat** can be flattered (carefully) out of a pudding.
+- **The Bookseller** runs a spelling bee in Johnson's spellings.
+- **The townsfolk** may stop you with a history question.
+- **Boswell** keeps a journal of everything you do.
+- **The time machine** offers an A–Z Dictionary Dash against the clock.
+- **Teachers** get a printable worksheet from the title menu.
+
 ## Tone & Intent
 
 The joke depends on keeping a few things consistent:
@@ -47,6 +55,7 @@ When you add content, ask whether it could have appeared, unironically, on a dis
 | Converse                | `E` (when prompted)            |
 | Johnson's Dictionary    | `J`                            |
 | Mute                    | `M`                            |
+| Time machine controls   | `E` behind the time machine    |
 | Continue / answer       | `Space` / number keys, or click |
 | Look around             | Click the game window, move mouse (pointer lock) |
 | Release mouse           | `Esc`                          |
@@ -73,6 +82,12 @@ src/
     fleetStreet.ts        Platforms, all 50 pudding positions, NPCs and patrol routes
   story/
     johnsonsCourt.ts      Boswell, Dr Johnson, Hodge, the quiz and the ending
+    aristocrat.ts         The Flattery Duel
+    timeMachine.ts        Time machine controls and codes
+    journal.ts            From the Journal of James Boswell
+    anachronisms.ts       Modern objects hidden in 1775
+    arrival.ts            The time machine materialising
+  minigames/              Spelling Bee, A–Z Dictionary Dash, Pop Quiz Ambush
   constants/
     dialogue.ts           All dialogue: the heart of the project
     quiz.ts               Dr Johnson's six questions (real definitions)

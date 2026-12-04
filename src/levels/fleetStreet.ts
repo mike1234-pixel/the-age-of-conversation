@@ -137,7 +137,8 @@ export const puddingPositions: Position[] = [
   { x: 6, y: 1, z: -80 },
   ...crates.map(onTop),
   onTop(cart),
-  ...line({ x: 0, y: 1, z: -90 }, { x: 0, y: 1, z: -110 }, 5),
+  // (The 50th pudding is the one the Aristocrat is sitting on)
+  ...line({ x: 0, y: 1, z: -90 }, { x: 0, y: 1, z: -110 }, 4),
   ...line({ x: -2, y: 5, z: -120 }, { x: 2, y: 5, z: -120 }, 3),
   // The approach to Johnson's Court
   ...line({ x: 5, y: 1, z: -125 }, { x: 5, y: 1, z: -145 }, 4),

@@ -94,11 +94,9 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
     for (const text of texts) await say(line(speaker, text))
   }
 
-  let metBoswell = false
-
   registerInteractive(boswell, async () => {
-    if (!metBoswell) {
-      metBoswell = true
+    if (!state.metBoswell) {
+      state.metBoswell = true
       await sayAll("boswell", dialogue.boswell.introduction)
     }
 

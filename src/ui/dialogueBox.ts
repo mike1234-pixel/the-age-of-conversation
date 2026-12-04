@@ -247,7 +247,9 @@ export const askText = (line: Line, fallback: string): Promise<string> => {
   ok.textContent = "OK"
   row.append(input, ok)
   ui.choices.appendChild(row)
-  input.focus()
+  // Focus after the current key press has finished, or the number key that
+  // chose this option would be typed into the box
+  window.setTimeout(() => input.focus(), 0)
 
   return new Promise((resolve) => {
     const submit = () => {

@@ -1,4 +1,3 @@
-import type { Character } from "../entities/character"
 import { INTERACT_DISTANCE } from "../constants/gameplay"
 import { state } from "../state"
 import { beginConversation, endConversation } from "../ui/dialogueBox"
@@ -10,16 +9,24 @@ interface Position {
   z: number
 }
 
+/** Anything the player can walk up to and PRESS E on */
+export interface Interactable {
+  name: string
+  distanceTo: (point: Position) => number
+}
+
 interface Interactive {
-  character: Character
+  character: Interactable
   onInteract: () => Promise<void>
+  /** Prompt wording, e.g. "CONVERSE WITH" or "USE" */
+  verb: string
 }
 
 const interactives: Interactive[] = []
-const endListeners: ((character: Character) => void)[] = []
+const endListeners: ((character: Interactable) => void)[] = []
 
 /** Called after every conversation started with PRESS E */
-export const onConversationEnd = (listener: (character: Character) => void): void => {
+export const onConversationEnd = (listener: (character: Interactable) => void): void => {
   endListeners.push(listener)
 }
 let nearest: Interactive | null = null
@@ -37,10 +44,11 @@ const getPrompt = (): HTMLDivElement => {
 
 /** Lets the player PRESS E TO CONVERSE with a character */
 export const registerInteractive = (
-  character: Character,
-  onInteract: () => Promise<void>
+  character: Interactable,
+  onInteract: () => Promise<void>,
+  verb = "CONVERSE WITH"
 ): void => {
-  interactives.push({ character, onInteract })
+  interactives.push({ character, onInteract, verb })
 }
 
 /** Runs a scripted conversation in the dialogue box, freezing the player */
@@ -81,7 +89,7 @@ export const updateInteractions = (player: Position): void => {
   const el = getPrompt()
   el.hidden = !nearest
   if (nearest) {
-    el.textContent = `PRESS E TO CONVERSE WITH ${nearest.character.name.toUpperCase()}`
+    el.textContent = `PRESS E TO ${nearest.verb} ${nearest.character.name.toUpperCase()}`
   }
 }
 

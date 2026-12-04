@@ -75,3 +75,8 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 - Needed for the carriage hazard. A black hackney coach with tall spoked wheels, pulled by a single brown horse, seen **side-on** and travelling left to right.
 - A coachman in a caped greatcoat and hat on the box.
 - Same photoreal, felted style. Transparent background with a soft grey glow.
+
+### Anachronisms: `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png` (512 × 512)
+- Four modern objects for the anachronism hunt: a wristwatch, a ballpoint pen, a pocket calculator and a pair of sunglasses.
+- Each one is a single photorealistic object lying on its own, as if dropped. Use the same soft studio light, with a transparent background and a faint warm glow.
+- They're drawn small in the game, so keep each object large and clear in the frame.

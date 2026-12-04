@@ -48,6 +48,7 @@ Several characters have no sprite yet. Briefs matched to the existing sprites ar
 - [x] `hodge.png`: Hodge the cat
 - [ ] `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`: new street NPCs *(hidden until drawn)*
 - [ ] `carriage.png`: hackney carriage and horse, for the carriage hazard
+- [ ] `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png`: the anachronism hunt *(hidden until drawn)*
 
 ---
 
@@ -148,38 +149,43 @@ All new sounds are synthesised with the Web Audio API (`src/audio/`), so no new 
 
 ---
 
-## Milestone 5: Extras & Easter Eggs
+## Milestone 5: Extras
 
-More ideas, built on the existing pieces wherever possible.
+All of these are played straight, with the writing in `src/constants/extras.ts`.
 
 ### Using What's Already There
-- [ ] **The Time Machine Hint Line.** The time machine is a telephone box, so let the player use it. Step inside to call the *Age of Conversation Hint Line*, with a full-screen notice: *"Calls cost 50p per minute. Please ask the permission of the bill payer."* Then a hold-music Handel loop, and finally a vague hint read by the Historian.
-- [ ] **The Aristocrat's Flattery Duel.** He's already looking for "a rival bold enough to recognize, and meek enough to bow before" his elegance. Give him a compliment-off: he boasts, you pick a reply from three, and a "Vanity Meter" fills. Over-flatter him and he gets suspicious. Under-flatter him and he swoons with outrage. Winning earns a pudding he was sitting on.
-- [x] **Johnson eats the puddings.** Hand over all 50 and the cutscene shows them disappearing off-screen one at a time to the collection bell, faster and faster. Boswell gives a dry account of Johnson's legendary appetite (also historically true).
+- [x] **Time Machine controls.** *(This replaced the "Hint Line" idea, which joked about premium-rate phone lines.)* Walk round behind the time machine and PRESS E TO USE it:
+  - Consult the Historian
+  - Save your progress
+  - Begin the A–Z Dictionary Dash
+  - Enter a code
+  - Return to the present (main menu)
+- [x] **The Aristocrat's Flattery Duel.** He boasts three times (wig, waistcoat, buckles) and you pick a reply each time. Only the measured compliment counts: too little or too much and he starts again. A Vanity Meter (★☆☆) fills as you go. Winning earns the 50th pudding, which he was sitting on, so there are now 49 in the street.
+- [x] **Johnson eats the puddings.**
 
 ### Boswell, Biographer of Everything
-- [ ] **Boswell follows you around** once you've met him, scribbling. Now and then a parchment pop-up appears, *"From the Journal of James Boswell"*, giving a pompous account of whatever you just did: *"The young gentleman then fell from a barrel with uncommon dignity."* Trigger these from events such as jumping, falling, being hit by a carriage or collecting a pudding.
+- [x] **From the Journal of James Boswell.** Once you've met Boswell, a parchment note on the left now and then records what you've just done: collecting a pudding, jumping, falling from a height, being caught by a chamber pot, conversing, or reading the Dictionary. It shows at most one note every 40 seconds.
 
 ### Educational Mini-Games
-- [ ] **Johnson's Spelling Bee.** A typing mini-game run by the Bookseller, using Johnson's spellings, which differ from modern ones: *musick*, *publick*, *chymist*, *critick*. Typing the modern spelling counts as wrong, and he's very cross about it.
-- [ ] **A–Z Dictionary Dash.** A timed bonus round: run the length of Fleet Street collecting floating letters in alphabetical order, as Johnson did with his Dictionary over nine years. Each letter shows a real Dictionary entry as you grab it.
-- [ ] **Pop Quiz Ambush.** At random, an NPC blocks your path with *"A QUESTION, SIR!"* and a multiple-choice history question. You can't move until you answer.
+- [x] **Johnson's Spelling Bee** at the Bookseller's door, under the BOOKSELLER & STATIONER sign. You type five words as Johnson spelled them: MUSICK, PUBLICK, CRITICK, DOMESTICK, CHYMIST. The modern spelling gets its own correction. Finishing unlocks GRUBSTREET.
+- [x] **A–Z Dictionary Dash**, started from the time machine. Collect 26 gilt letters along Fleet Street in order, against the clock, with a HUD timer. Letters with a Dictionary entry show it as you collect them. Your best time is saved.
+- [x] **Pop Quiz Ambush.** Each street character may, once, stop you with *"A QUESTION, SIR!"* and a history question (at most one every 90 seconds).
 
 ### Anachronism Hunt
-- [ ] **Things fell out of the time machine.** Hide a handful of modern objects around 1775 London: a wristwatch, a ballpoint pen, a pocket calculator and a pair of sunglasses. Each find gets a Historian voice-over: *"That does not belong in 1775! Can YOU spot any more?"* Track them in a separate "Anachronisms: 0 of 4" counter.
+- [x] **Things fell out of the time machine**: a wristwatch, a ballpoint pen, a pocket calculator and sunglasses, with a Historian hint on each find and a HUD counter. *(The code is in place, but each object only appears once its sprite exists; see ART.md.)*
 
-### Cheat Codes
-- [ ] **Typed cheat codes**, entered at any time:
-  - `HARMLESSDRUDGE`: big-head mode for every NPC.
-  - `HODGE`: every NPC sprite becomes the cat.
-  - `MUSICK`: switches the soundtrack to a General MIDI rendition of the Handel.
-  - `PUDDINGTIME`: all 50 puddings.
-- [ ] **A secret developer room** behind one of the houses. Walk through the wall (we already allow this) to find a grey box with photos of "the development team" and a thank-you note to "everyone at the publisher".
+### Codes
+- [x] **Codes**, typed in at the time machine. *(Typing "at any time" would clash with the WASD, E, J and M keys.)*
+  - `HARMLESSDRUDGE`: every Dictionary entry. *(This replaced big-head mode, which isn't possible with flat sprites.)*
+  - `HODGE`: every character becomes Hodge.
+  - `MUSICK`: the harpsichord minuet instead of the Handel.
+  - `PUDDINGTIME`: every plum pudding in the street.
+- [ ] ~~A secret developer room~~ *(Dropped: it would be a joke about the game itself.)*
 
 ### Presentation
-- [ ] **FMV intro.** Before the Historian's speech, play a deliberately terrible full-motion-video clip: low-res, small and pixelated in the centre of a black screen. The time machine arrives on a cheesy green-screen backdrop with a "VWORP"-style sound.
-- [x] **Exam results epilogue.** After the certificate, a final card reads *"THE NEXT DAY…"* and shows your exam result. The grade comes from your quiz score, puddings and anachronisms. An A* comes with a gold-star animation.
-- [ ] **Teacher's Resource Pack.** A "For Teachers" menu item that opens a printable worksheet: a word search of Johnson's Dictionary words, a "match the definition" exercise, and the instruction *"Discuss: Was Dr Johnson a harmless drudge? (10 marks)"*.
+- [x] **The arrival.** *(This replaced the "deliberately terrible FMV".)* On a new game, the time machine and the Historian materialise in a flicker of light with a rising tone before the introduction.
+- [x] **Exam results epilogue.**
+- [x] **Teacher's Resource Pack**: "For Teachers" on the title menu. It's a printable worksheet with a word search of ten Dictionary words, a match-the-definition exercise, a discussion question ("Was Dr Johnson a harmless drudge? … (10 marks)") and an answer key.
 
 ---
 

@@ -71,6 +71,18 @@ import { buildShopSigns, buildStPauls, buildTempleBar } from "./entities/landmar
 import { ChamberPots } from "./entities/chamberPots"
 import { loadOptionalTexture } from "./art/placeholders"
 import { setupJohnsonsCourt } from "./story/johnsonsCourt"
+import { runFlatteryDuel } from "./story/aristocrat"
+import { recordInJournal } from "./story/journal"
+import { AnachronismHunt } from "./story/anachronisms"
+import { setupTimeMachine } from "./story/timeMachine"
+import { playArrivalSequence } from "./story/arrival"
+import { setupSpellingBee } from "./minigames/spellingBee"
+import { addAmbusher, updatePopQuiz } from "./minigames/popQuiz"
+import { DictionaryDash, type DashResult } from "./minigames/dictionaryDash"
+import { anachronismFound, cheats, dictionaryDash } from "./constants/extras"
+import { dictionaryEntries } from "./constants/dictionary"
+import { startMinuet } from "./audio/music"
+import { playBell } from "./audio/sfx"
 
 // Initial Setup
 const scene = setupScene()
@@ -118,14 +130,15 @@ const chamberPots = new ChamberPots(scene)
 const plumPuddings = puddingPositions.map(
   (position) => new PlumPudding({ scene, position })
 )
-if (plumPuddings.length !== PUDDINGS_TOTAL) {
+// One more is won from the Aristocrat
+if (plumPuddings.length + 1 !== PUDDINGS_TOTAL) {
   console.warn(
-    `Expected ${PUDDINGS_TOTAL} plum puddings but placed ${plumPuddings.length}.`
+    `Expected ${PUDDINGS_TOTAL - 1} plum puddings in the street but placed ${plumPuddings.length}.`
   )
 }
 
 // Time Machine
-new SpriteEntity({
+const timeMachine = new SpriteEntity({
   scene,
   texture: timeMachineTexture,
   position: new Vector3(1, 2.3, 1),
@@ -160,11 +173,21 @@ const addNpc = (spec: NpcSpec, texture: Texture) => {
   const speaker = spec.name.charAt(0).toUpperCase() + spec.name.slice(1)
   let visits = 0
   registerInteractive(npc, () => {
+    if (spec.name === "the Aristocrat") {
+      const opening = spec.conversations[0]
+      return runFlatteryDuel(
+        speaker,
+        spec.sprite,
+        typeof opening === "function" ? opening() : opening,
+        awardAristocratPudding
+      )
+    }
     const conversation = spec.conversations[Math.min(visits++, spec.conversations.length - 1)]
     const texts = typeof conversation === "function" ? conversation() : conversation
     return sayAll(texts.map((text) => ({ speaker, text, portrait: spec.sprite })))
   })
 
+  addAmbusher(npc, speaker, spec.sprite)
   npcs.push(npc)
 }
 
@@ -178,6 +201,22 @@ for (const spec of npcSpecs) {
 
 npcs.push(...setupJohnsonsCourt(scene))
 
+// The Bookseller's shop door, under the BOOKSELLER & STATIONER sign
+setupSpellingBee({ x: -7.5, y: 2.5, z: -76 })
+
+const anachronismHunt = new AnachronismHunt(scene, (found) => {
+  showHint(HISTORIAN_PORTRAIT, anachronismFound(found.name))
+  persist()
+})
+
+const dash = new DictionaryDash(scene, (result: DashResult) => {
+  converse(() =>
+    sayAll(historianLines(dictionaryDash.finished(result.time, result.best, result.isBest)))
+  )
+})
+
+chamberPots.onHit = () => recordInJournal("splash", { always: true })
+
 // ── Progress ─────────────────────────────────────────────
 
 const persist = () => {
@@ -185,7 +224,10 @@ const persist = () => {
   saveGame({
     puddings: plumPuddings.flatMap((pudding, i) => (pudding.collected ? [i] : [])),
     boswellApproved: state.boswellApproved,
+    metBoswell: state.metBoswell,
+    aristocratFlattered: state.aristocratFlattered,
     dictionary: unlockedWords(),
+    anachronisms: anachronismHunt.foundIds(),
   })
   toast("💾 Saving game…", 1400)
 }
@@ -199,7 +241,15 @@ const onPuddingCollected = () => {
     const next = puddingUnlockOrder.find((word) => !isUnlocked(word))
     if (next) unlockWord(next)
   }
+  recordInJournal("pudding")
   persist()
+}
+
+function awardAristocratPudding() {
+  state.plumPuddingCount++
+  setPuddingCount(state.plumPuddingCount)
+  playBell()
+  onPuddingCollected()
 }
 
 onConversationEnd((character) => {
@@ -209,6 +259,7 @@ onConversationEnd((character) => {
   }
   const word = conversationUnlocks[character.name]
   if (word) unlockWord(word)
+  if (character.name !== "Mr Boswell") recordInJournal("conversation")
   persist()
 })
 
@@ -238,9 +289,10 @@ const startPlaying = () => {
   }
 }
 
-const newGame = () => {
+const newGame = async () => {
   clearGame()
   startPlaying()
+  await playArrivalSequence([timeMachine.sprite!, historian.sprite])
   runIntroduction()
 }
 
@@ -251,7 +303,12 @@ const continueGame = () => {
   for (const index of saved.puddings) plumPuddings[index]?.collect(true)
   setPuddingCount(state.plumPuddingCount)
   state.boswellApproved = saved.boswellApproved
+  state.metBoswell = saved.metBoswell
+  state.aristocratFlattered = saved.aristocratFlattered
+  if (saved.aristocratFlattered) state.plumPuddingCount++
+  setPuddingCount(state.plumPuddingCount)
   restoreWords(saved.dictionary)
+  anachronismHunt.restore(saved.anachronisms)
   state.introductorySpeechComplete = true
   startPlaying()
   toast("💾 Game loaded.", 2000)
@@ -311,6 +368,7 @@ window.addEventListener("keydown", (e) => {
   clearKeys()
   document.exitPointerLock?.()
   hideHint()
+  recordInJournal("dictionary")
   openDictionary().then(() => (state.inConversation = false))
 })
 
@@ -323,20 +381,67 @@ for (const event of ["keydown", "mousemove", "mousedown"]) {
   window.addEventListener(event, () => (lastActivity = performance.now()))
 }
 
-const maybeShowHint = () => {
-  const now = performance.now()
-  if (now - lastActivity < IDLE_MS) return
-  if (!state.introductorySpeechComplete || state.inConversation || state.gameComplete) return
-  lastActivity = now
-
+/** The Historian's advice for the player's current progress */
+const currentHint = (): string => {
   const { searching, ready, approved } = dialogue.historianHints
   const pool = state.boswellApproved
     ? approved
     : state.plumPuddingCount >= PUDDINGS_REQUIRED
       ? ready
       : searching
-  showHint(HISTORIAN_PORTRAIT, pool[hintIndex++ % pool.length])
+  return pool[hintIndex++ % pool.length]
 }
+
+const maybeShowHint = () => {
+  const now = performance.now()
+  if (now - lastActivity < IDLE_MS) return
+  if (!state.introductorySpeechComplete || state.inConversation || state.gameComplete) return
+  if (state.dashActive) return
+  lastActivity = now
+  showHint(HISTORIAN_PORTRAIT, currentHint())
+}
+
+// ── The time machine's controls, and codes ───────────────
+
+const applyCode = (code: string): string | null => {
+  const description = cheats[code]
+  if (!description) return null
+
+  switch (code) {
+    case "HARMLESSDRUDGE":
+      restoreWords(dictionaryEntries.map((entry) => entry.word))
+      break
+    case "HODGE": {
+      const hodge = loader.load("/assets/sprites/hodge.png")
+      for (const character of [historian, ...npcs]) character.sprite.material.map = hodge
+      break
+    }
+    case "MUSICK":
+      startMinuet()
+      break
+    case "PUDDINGTIME":
+      for (const pudding of plumPuddings) if (!pudding.collected) pudding.collect(true)
+      setPuddingCount(state.plumPuddingCount)
+      break
+  }
+  persist()
+  return description
+}
+
+setupTimeMachine(
+  { x: 1, y: 2.5, z: 0 },
+  {
+    historianPortrait: HISTORIAN_PORTRAIT,
+    hint: currentHint,
+    save: persist,
+    startDash: () => dash.start(camera),
+    applyCode,
+    returnToPresent: () => {
+      persist()
+      location.reload()
+    },
+  }
+)
 
 // ── Footsteps ────────────────────────────────────────────
 
@@ -344,14 +449,25 @@ const STEP_INTERVAL_MS = 360
 let lastStep = 0
 let wasAirborne = false
 
+let peakHeight = 0
+
 const playMovementSounds = (moving: boolean) => {
   const grounded = playerPhysics.yVelocity === 0
   // Standing on the cobbles puts the camera at 2.5; anything higher is a platform
   const surface: Surface = camera.position.y > 3 ? "wood" : "cobbles"
   const now = performance.now()
 
+  if (!grounded) {
+    if (!wasAirborne) {
+      peakHeight = camera.position.y
+      if (playerPhysics.yVelocity > 0) recordInJournal("jump")
+    }
+    peakHeight = Math.max(peakHeight, camera.position.y)
+  }
+
   if (grounded && wasAirborne) {
     playLanding(surface)
+    if (peakHeight - camera.position.y > 4) recordInJournal("fall")
     lastStep = now
   } else if (grounded && moving && now - lastStep > STEP_INTERVAL_MS) {
     playFootstep(surface)
@@ -411,6 +527,9 @@ function animate(): void {
   }
 
   chamberPots.update(playerPosition)
+  dash.update(playerPosition)
+  anachronismHunt.update(playerPosition)
+  updatePopQuiz(playerPosition)
 
   updateInteractions(playerPosition)
 
