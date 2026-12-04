@@ -62,10 +62,33 @@ const defaultSettings: Settings = {
   crt: true,
 }
 
-export const settings: Settings = {
-  ...defaultSettings,
-  ...((read(SETTINGS_KEY) as Partial<Settings> | null) ?? {}),
+// Saved data is checked field by field, so a corrupted or hand-edited save
+// falls back to defaults instead of breaking the game
+const oneOf = <T>(value: unknown, options: readonly T[], fallback: T): T =>
+  options.includes(value as T) ? (value as T) : fallback
+
+const volume = (value: unknown, fallback: number): number =>
+  typeof value === "number" && value >= 0 && value <= 100 ? value : fallback
+
+const flag = (value: unknown, fallback: boolean): boolean =>
+  typeof value === "boolean" ? value : fallback
+
+const loadSettings = (): Settings => {
+  const saved = (read(SETTINGS_KEY) ?? {}) as Record<string, unknown>
+  const d = defaultSettings
+  return {
+    textSpeed: oneOf(saved.textSpeed, ["slow", "normal", "fast"] as const, d.textSpeed),
+    textSize: oneOf(saved.textSize, ["normal", "large", "extraLarge"] as const, d.textSize),
+    musicVolume: volume(saved.musicVolume, d.musicVolume),
+    sfxVolume: volume(saved.sfxVolume, d.sfxVolume),
+    voices: flag(saved.voices, d.voices),
+    muted: flag(saved.muted, d.muted),
+    quality: oneOf(saved.quality, ["low", "high"] as const, d.quality),
+    crt: flag(saved.crt, d.crt),
+  }
 }
+
+export const settings: Settings = loadSettings()
 
 export const saveSettings = (): void => write(SETTINGS_KEY, settings)
 
@@ -83,16 +106,21 @@ export interface SavedGame {
   anachronisms: string[]
 }
 
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []
+
 export const loadGame = (): SavedGame | null => {
-  const saved = read(SAVE_KEY) as SavedGame | null
-  if (!saved || !Array.isArray(saved.puddings)) return null
+  const saved = read(SAVE_KEY) as Record<string, unknown> | null
+  if (!saved || typeof saved !== "object" || !Array.isArray(saved.puddings)) return null
   return {
-    puddings: saved.puddings,
-    boswellApproved: !!saved.boswellApproved,
-    metBoswell: !!saved.metBoswell,
-    aristocratFlattered: !!saved.aristocratFlattered,
-    dictionary: Array.isArray(saved.dictionary) ? saved.dictionary : [],
-    anachronisms: Array.isArray(saved.anachronisms) ? saved.anachronisms : [],
+    puddings: saved.puddings.filter(
+      (index): index is number => Number.isInteger(index) && index >= 0
+    ),
+    boswellApproved: saved.boswellApproved === true,
+    metBoswell: saved.metBoswell === true,
+    aristocratFlattered: saved.aristocratFlattered === true,
+    dictionary: strings(saved.dictionary),
+    anachronisms: strings(saved.anachronisms),
   }
 }
 
@@ -112,7 +140,7 @@ const DASH_KEY = "age-of-conversation:dash-best"
 
 export const bestDashTime = (): number | null => {
   const value = read(DASH_KEY)
-  return typeof value === "number" ? value : null
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null
 }
 
 export const saveDashTime = (seconds: number): void => write(DASH_KEY, seconds)
