@@ -79,7 +79,16 @@ import { playArrivalSequence } from "./story/arrival"
 import { setupSpellingBee } from "./minigames/spellingBee"
 import { addAmbusher, updatePopQuiz } from "./minigames/popQuiz"
 import { DictionaryDash, type DashResult } from "./minigames/dictionaryDash"
-import { anachronismFound, cheats, dictionaryDash } from "./constants/extras"
+import {
+  anachronismFound,
+  cheats,
+  desktopNotice,
+  dictionaryDash,
+  hodgeCaught,
+} from "./constants/extras"
+import { HodgeSightings } from "./story/hodgeSightings"
+import { setupPauseMenu } from "./ui/pause"
+import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
 import { startMinuet } from "./audio/music"
 import { playBell } from "./audio/sfx"
@@ -217,6 +226,12 @@ const dash = new DictionaryDash(scene, (result: DashResult) => {
 
 chamberPots.onHit = () => recordInJournal("splash", { always: true })
 
+const hodgeSightings = new HodgeSightings(scene, () => {
+  showFactCard(hodgeCaught.fact)
+  unlockWord("Cat")
+  persist()
+})
+
 // ── Progress ─────────────────────────────────────────────
 
 const persist = () => {
@@ -319,8 +334,11 @@ const updateSoundIndicator = () => {
   if (el) el.textContent = settings.muted ? "🔇 Sound off: PRESS M" : "🔊 PRESS M TO MUTE"
 }
 
+const TEXT_SIZES = { normal: "24px", large: "28px", extraLarge: "34px" }
+
 const applySettings = () => {
   resize()
+  document.documentElement.style.setProperty("--dialogue-text-size", TEXT_SIZES[settings.textSize])
   applyAudioSettings()
   updateSoundIndicator()
   document.body.classList.toggle("no-crt", !settings.crt)
@@ -338,8 +356,48 @@ window.addEventListener("keydown", (e) => {
 
 let hideTitle: (() => void) | null = null
 
+/** Phones and tablets get a polite warning before anything else */
+const showDesktopNotice = (): Promise<void> => {
+  const touchOnly =
+    window.matchMedia("(pointer: coarse)").matches &&
+    !window.matchMedia("(any-pointer: fine)").matches
+  if (!touchOnly) return Promise.resolve()
+
+  return new Promise((resolve) => {
+    const screen = element("div", "desktop-notice")
+    const { root } = createWindow({
+      title: desktopNotice.title,
+      content: element("p", "", desktopNotice.text),
+      buttons: [
+        {
+          label: desktopNotice.button,
+          onClick: () => {
+            screen.remove()
+            resolve()
+          },
+        },
+      ],
+    })
+    screen.appendChild(root)
+    document.body.appendChild(screen)
+  })
+}
+
+setupPauseMenu({
+  openDictionary,
+  onOptionsChanged: applySettings,
+  save: persist,
+  quitToTitle: () => location.reload(),
+  onPause: () => {
+    dash.pause()
+    hideHint()
+  },
+  onResume: () => dash.resume(),
+})
+
 const boot = async () => {
   animate()
+  await showDesktopNotice()
   await showLoadingScreen()
   initAudio()
   startMusic()
@@ -529,6 +587,7 @@ function animate(): void {
   chamberPots.update(playerPosition)
   dash.update(playerPosition)
   anachronismHunt.update(playerPosition)
+  hodgeSightings.update(playerPosition, camera)
   updatePopQuiz(playerPosition)
 
   updateInteractions(playerPosition)

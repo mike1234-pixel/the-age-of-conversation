@@ -35,7 +35,7 @@ These are features now. Don't fix them by accident.
 ### Refactors (Only Where Features Need Them)
 - [x] Move level layout (platforms, puddings, NPCs) out of `main.ts` into a data file, e.g. `src/levels/fleetStreet.ts`. Needed before the street gets much bigger.
 - [ ] Add a `Collectible` base class and make `PlumPudding` extend it, so the new collectibles (oysters, anachronisms, letters) can reuse it.
-- [ ] Add a `THREE.LoadingManager` so the "installing" loading bar in Milestone 3 has real progress to show.
+- [x] Add a `THREE.LoadingManager` so the "installing" loading bar in Milestone 3 has real progress to show. *(Done with `DefaultLoadingManager`.)*
 
 ---
 
@@ -48,6 +48,7 @@ Several characters have no sprite yet. Briefs matched to the existing sprites ar
 - [x] `hodge.png`: Hodge the cat
 - [ ] `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`: new street NPCs *(hidden until drawn)*
 - [ ] `carriage.png`: hackney carriage and horse, for the carriage hazard
+- [ ] `docs/jewel-case.png`: jewel-case front cover for the README
 - [ ] `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png`: the anachronism hunt *(hidden until drawn)*
 
 ---
@@ -105,7 +106,7 @@ Give the street enough to do to justify 50 puddings.
   - A **Coffee House Gentleman** who explains the coffee-house culture of the "Age of Conversation", at great length.
   - A **Bookseller** who explains printing and how the Dictionary was sold.
   - A **Street Urchin** who sells you hints for puddings.
-- [ ] **Hodge sightings.** The cat appears briefly at the end of the street and darts away. The final pudding means chasing him down. *(Now unblocked: `hodge.png` exists.)*
+- [x] **Hodge sightings.** *(Done in Milestone 6. Catching him earns a fact and the CAT entry rather than the final pudding, which is now the Aristocrat's.)*
 
 ### Hazards *(gentle, never fatal)*
 - [ ] **Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. The coachman shouts *"Mind yourself, Sir!"* *(Blocked on art: `carriage.png`.)*
@@ -191,12 +192,13 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 
 ## Milestone 6: Polish & Release
 
-- [ ] **Desktop-only notice** on mobile or touch devices: *"The Age of Conversation requires a keyboard and mouse."*
-- [ ] **Pause menu.** Escape currently only releases pointer lock. Pause the game whenever pointer lock is released.
-- [ ] **Dialogue options:** adjustable text speed and size.
-- [ ] **Tidy `.gitignore`**, e.g. the `.DS_Store` files in `public/`.
-- [ ] **Deploy** to GitHub Pages or Netlify, and link it from the README.
-- [ ] **Fake jewel-case artwork** for the README and the social preview image.
+- [x] **Desktop-only notice.** On touch-only devices, a window says *"The Age of Conversation requires a keyboard and mouse."*, with a Continue Anyway button.
+- [x] **Pause menu.** Pressing Esc (or anything else that releases the mouse) during play pauses the game. Options are Resume, Johnson's Dictionary, Options, Save Game and Quit to Title. The Dictionary Dash clock stops while paused.
+- [x] **Dialogue text size**: Normal, Large or Extra Large, in Options. Text speed was already there.
+- [x] **Tidy `.gitignore`.** `.DS_Store` was already ignored. Your `*-original.png` sprites are now ignored too.
+- [x] **Hodge sightings** *(moved here from Milestone 2)*. Until Boswell lets you in, Hodge is now and then spotted up ahead in the street. He runs when you get close, but he's a little slower than you. Catch him and you get a fact about his oysters, plus the CAT dictionary entry.
+- [ ] **Jewel-case artwork** for the README and the social preview image. *(Blocked on art; brief in ART.md.)*
+- [ ] **Deploy.** *(You're handling the release.)*
 
 ---
 

@@ -55,6 +55,7 @@ export class DictionaryDash {
   private letters: Sprite[] = []
   private next = 0
   private startedAt = 0
+  private pausedAt: number | null = null
   private hud: HTMLDivElement
   private onFinish: (result: DashResult) => void
 
@@ -96,8 +97,19 @@ export class DictionaryDash {
     this.letters = []
   }
 
+  /** Stops the clock, e.g. while the game is paused */
+  pause(): void {
+    if (state.dashActive && this.pausedAt === null) this.pausedAt = performance.now()
+  }
+
+  resume(): void {
+    if (this.pausedAt === null) return
+    this.startedAt += performance.now() - this.pausedAt
+    this.pausedAt = null
+  }
+
   update(player: Position): void {
-    if (!state.dashActive) return
+    if (!state.dashActive || this.pausedAt !== null) return
     const elapsed = (performance.now() - this.startedAt) / 1000
     this.hud.textContent = `A–Z DICTIONARY DASH   Next letter: ${ALPHABET[this.next]}   ${formatTime(elapsed)}`
 

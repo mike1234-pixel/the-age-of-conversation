@@ -80,3 +80,17 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 - Four modern objects for the anachronism hunt: a wristwatch, a ballpoint pen, a pocket calculator and a pair of sunglasses.
 - Each one is a single photorealistic object lying on its own, as if dropped. Use the same soft studio light, with a transparent background and a faint warm glow.
 - They're drawn small in the game, so keep each object large and clear in the frame.
+
+---
+
+## Packaging
+
+### Jewel Case Front Cover: `docs/jewel-case.png` (1200 × 1200)
+- The front insert of a 1996 CD-ROM jewel case, for the README and the repository's social preview image.
+- **Title**, in the same orange-to-red WordArt as the title screen: *The Age of Conversation*, with *Words, Wit, & The City* underneath.
+- **Image**: a photorealistic collage in the same style as the sprites. Dr Johnson in the centre holding his Dictionary, the Historian and the time machine to one side, Fleet Street and the dome of St Paul's behind, and a plum pudding in the foreground.
+- **Badges and small print**:
+  - a starburst reading "Over 40 Dictionary Words!"
+  - "Ages 8 and up" and "Windows® 95 CD-ROM" in a strip along the bottom
+  - the Knowledge Avalanche Interactive logo (a rainbow compact disc) with "The Future of Learning, Today.™"
+- Played straight: it should look like something a parent would buy in good faith.

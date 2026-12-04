@@ -34,9 +34,11 @@ const remove = (key: string): void => {
 
 export type TextSpeed = "slow" | "normal" | "fast"
 export type Quality = "low" | "high"
+export type TextSize = "normal" | "large" | "extraLarge"
 
 export interface Settings {
   textSpeed: TextSpeed
+  textSize: TextSize
   /** 0–100 */
   musicVolume: number
   /** 0–100 */
@@ -51,6 +53,7 @@ export interface Settings {
 
 const defaultSettings: Settings = {
   textSpeed: "normal",
+  textSize: "normal",
   musicVolume: 50,
   sfxVolume: 70,
   voices: true,

@@ -269,3 +269,17 @@ export const cheats: Record<string, string> = {
   MUSICK: "harpsichord music",
   PUDDINGTIME: "every plum pudding",
 }
+
+// ── Hodge sightings ──────────────────────────────────────
+
+export const hodgeCaught = {
+  fact: "You caught Hodge! Dr Johnson bought oysters for Hodge himself, so that his servants would not come to resent the trouble of the cat.",
+}
+
+// ── Desktop-only notice ──────────────────────────────────
+
+export const desktopNotice = {
+  title: "The Age of Conversation",
+  text: "The Age of Conversation requires a keyboard and mouse.",
+  button: "Continue Anyway",
+}

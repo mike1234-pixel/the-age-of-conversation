@@ -1,5 +1,5 @@
 import { DefaultLoadingManager } from "three"
-import { settings, saveSettings, type Quality, type TextSpeed } from "../state/persistence"
+import { settings, saveSettings, type Quality, type TextSize, type TextSpeed } from "../state/persistence"
 import { button, createWindow, element, showModal } from "./win"
 import { showWorksheet } from "./worksheet"
 
@@ -227,6 +227,20 @@ export const showOptions = (onChange: () => void): Promise<void> => {
       settings.textSpeed,
       (value) => {
         settings.textSpeed = value
+        update()
+      }
+    ),
+    radioGroup<TextSize>(
+      "Text Size",
+      "text-size",
+      [
+        ["normal", "Normal"],
+        ["large", "Large"],
+        ["extraLarge", "Extra Large"],
+      ],
+      settings.textSize,
+      (value) => {
+        settings.textSize = value
         update()
       }
     ),

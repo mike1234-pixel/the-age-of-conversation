@@ -110,6 +110,7 @@ body {
 /* Dialogue box */
 
 .dialogue-box {
+  font-size: calc(var(--dialogue-text-size, 24px) * 0.85);
   position: absolute;
   left: 50%;
   bottom: 16px;
@@ -141,7 +142,7 @@ body {
 
 .dialogue-speaker {
   margin-bottom: 8px;
-  font-size: 22px;
+  font-size: calc(var(--dialogue-text-size, 24px) * 0.92);
   color: #000080;
   font-weight: bold;
 }
@@ -149,7 +150,7 @@ body {
 .dialogue-text {
   min-height: 96px;
   white-space: pre-line;
-  font: 24px/1.4 Verdana, Tahoma, sans-serif;
+  font: var(--dialogue-text-size, 24px) / 1.4 Verdana, Tahoma, sans-serif;
 }
 
 .dialogue-choices {
@@ -1148,4 +1149,45 @@ body {
   margin-top: 24px !important;
   color: #555;
   font-size: 13px;
+}
+
+/* ───────────── Milestone 6 ───────────── */
+
+.options-window .win-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.pause-window {
+  width: min(100%, 340px);
+}
+
+.pause-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pause-menu .win-button {
+  padding: 8px;
+  text-align: center;
+}
+
+.desktop-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #008080;
+}
+
+.desktop-notice .win-window {
+  width: min(100%, 440px);
+}
+
+.desktop-notice p {
+  margin: 0;
 }

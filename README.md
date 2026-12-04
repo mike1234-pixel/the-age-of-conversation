@@ -55,6 +55,7 @@ When you add content, ask whether it could have appeared, unironically, on a dis
 | Converse                | `E` (when prompted)            |
 | Johnson's Dictionary    | `J`                            |
 | Mute                    | `M`                            |
+| Pause                   | `Esc`                          |
 | Time machine controls   | `E` behind the time machine    |
 | Continue / answer       | `Space` / number keys, or click |
 | Look around             | Click the game window, move mouse (pointer lock) |

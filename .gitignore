@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original artwork kept alongside the transparent sprites
+public/assets/sprites/*-original.png
