@@ -119,7 +119,7 @@ The wrapping that makes it read as a real CD-ROM.
 
 - [x] **CRT monitor effect** over the whole screen: scanlines, phosphor stripes, rounded glass and a faint flicker.
 - [x] **Larger sans-serif dialogue font.**
-- [x] **Fake publisher splash screen**: a spinning CD with "Quill & Mouse Interactive". A web search found no real company with that name.
+- [x] **Fake publisher splash screen**: a spinning CD with "Knowledge Avalanche Interactive" and its slogan, "The Future of Learning, Today.™". A web search found no real company with that name.
 - [x] **"Installing" loading bar**: a blue installer screen driven by three.js's `DefaultLoadingManager`. It shows the files being "copied", rotating plain installer captions ("Copying files…", "Installing graphics…"), a minimum duration, and a final "Click here to begin" click, which also lets the browser start the music.
 - [x] **Title screen** over the live 3D street, with the camera drifting slowly above the rooftops and a menu:
   - **New Game**, **Continue** (only when a save exists), **Johnson's Dictionary**

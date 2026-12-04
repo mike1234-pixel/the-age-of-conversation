@@ -692,6 +692,13 @@ body {
   letter-spacing: 0.2em;
 }
 
+.splash-tagline {
+  margin: -8px 0 8px;
+  color: #c9a74a;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
 .splash-presents {
   margin: 0;
   color: #aaa;

@@ -91,7 +91,8 @@ export const showSplash = (): Promise<void> => {
   const screen = element("div", "splash-screen")
   screen.append(
     element("div", "splash-disc"),
-    element("p", "splash-publisher", "QUILL & MOUSE INTERACTIVE"),
+    element("p", "splash-publisher", "KNOWLEDGE AVALANCHE INTERACTIVE"),
+    element("p", "splash-tagline", "The Future of Learning, Today.™"),
     element("p", "splash-presents", "presents")
   )
   document.body.appendChild(screen)
@@ -174,7 +175,7 @@ export const showTitleScreen = (actions: TitleActions): (() => void) => {
     heading,
     menuWindow,
     requirementsWindow,
-    element("p", "title-copyright", "© 1996 Quill & Mouse Interactive. All rights reserved.")
+    element("p", "title-copyright", "© 1996 Knowledge Avalanche Interactive. All rights reserved.")
   )
   document.body.appendChild(screen)
 
