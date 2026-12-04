@@ -25,7 +25,7 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 
 ---
 
-## Essential
+## Essential (done)
 
 ### Dr Samuel Johnson: `johnson.png`
 - **Who**: lexicographer, aged 65 in 1775. Very large, heavy-set and tall, with a slight stoop.
@@ -46,7 +46,7 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 
 ## Optional
 
-### Hodge: `hodge.png` (1024 × 1024)
+### Hodge: `hodge.png` (done)
 - Dr Johnson's beloved cat. Make him **black**, solid and well-fed, sitting upright and looking very pleased with himself.
 - An empty oyster shell beside him, and perhaps a crumb of plum pudding.
 - **Glow**: warm sepia.

@@ -31,6 +31,9 @@ export const loadArt = (
   new ImageLoader().load(
     path,
     (image) => {
+      // The real art is a different size, and WebGL texture storage can't be
+      // resized in place, so free the old one before uploading the new image
+      texture.dispose()
       texture.image = image
       texture.needsUpdate = true
       portraitUrl = path

@@ -43,9 +43,9 @@ These are features now. Don't fix them by accident.
 
 Several characters have no sprite yet. Briefs matched to the existing sprites are in [`ART.md`](ART.md). Save each file in `public/assets/sprites/` and the game picks it up automatically.
 
-- [ ] `johnson.png`: Dr Johnson *(currently a crude stand-in)*
-- [ ] `boswell.png`: James Boswell *(currently a crude stand-in)*
-- [ ] `hodge.png`: Hodge the cat *(hidden until drawn)*
+- [x] `johnson.png`: Dr Johnson
+- [x] `boswell.png`: James Boswell
+- [x] `hodge.png`: Hodge the cat
 - [ ] `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`: new street NPCs *(hidden until drawn)*
 - [ ] `carriage.png`: hackney carriage and horse, for the carriage hazard
 
@@ -104,7 +104,7 @@ Give the street enough to do to justify 50 puddings.
   - A **Coffee House Gentleman** who explains the coffee-house culture of the "Age of Conversation", at great length.
   - A **Bookseller** who explains printing and how the Dictionary was sold.
   - A **Street Urchin** who sells you hints for puddings.
-- [ ] **Hodge sightings.** The cat appears briefly at the end of the street and darts away. The final pudding means chasing him down. *(Blocked on art: `hodge.png`.)*
+- [ ] **Hodge sightings.** The cat appears briefly at the end of the street and darts away. The final pudding means chasing him down. *(Now unblocked: `hodge.png` exists.)*
 
 ### Hazards *(gentle, never fatal)*
 - [ ] **Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. Played for laughs: *"Mind yourself, Sir!"* *(Blocked on art: `carriage.png`.)*

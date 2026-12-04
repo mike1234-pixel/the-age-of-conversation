@@ -102,7 +102,7 @@ public/assets/            Sprites, textures, music and sound effects
 
 The game can be played from start to finish: find the puddings, get past Boswell, survive Dr Johnson's examination and collect your certificate. The roadmap is in [`TASKS.md`](TASKS.md).
 
-Some characters are still waiting for art. [`ART.md`](ART.md) has a brief for each one, matched to the existing sprites. Dr Johnson and Boswell use crude stand-ins until then. The optional characters (Hodge, the Town Crier, the Coffee House Gentleman, the Bookseller and the Street Urchin) don't appear until their sprite file exists.
+Some characters are still waiting for art. [`ART.md`](ART.md) has a brief for each one, matched to the existing sprites. Until their sprite file exists, the optional characters (the Town Crier, the Coffee House Gentleman, the Bookseller and the Street Urchin) don't appear.
 
 Bugs are only fixed if they stop the game being played. The rest is authentic jank.
 
