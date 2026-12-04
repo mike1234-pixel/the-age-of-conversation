@@ -1,9 +1,8 @@
 # Art Briefs
 
-Character sprites the game needs but doesn't have yet. When you save a file at the path listed, the game picks it up automatically. There's no code to change.
+All the art the game needs is done (Dr Johnson, Boswell and Hodge).
 
-- **Dr Johnson** and **Boswell** are essential to the story. Until their art exists they appear as crude canvas-drawn stand-ins.
-- **Everyone else** on this list is optional. They don't appear in the game at all until their sprite exists, so you'll never see a stand-in for them.
+No more art is planned. These briefs are kept in case it's ever wanted: if you save a file at the path listed, the game picks it up automatically, with no code to change. Until then, the optional characters and objects below simply don't appear.
 
 ---
 

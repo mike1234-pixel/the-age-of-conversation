@@ -39,17 +39,13 @@ These are features now. Don't fix them by accident.
 
 ---
 
-## Art (Blocking)
+## Art
 
-Several characters have no sprite yet. Briefs matched to the existing sprites are in [`ART.md`](ART.md). Save each file in `public/assets/sprites/` and the game picks it up automatically.
+All the art the game needs is done: Dr Johnson, Boswell and Hodge joined the original sprites.
 
-- [x] `johnson.png`: Dr Johnson
-- [x] `boswell.png`: James Boswell
-- [x] `hodge.png`: Hodge the cat
-- [ ] `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`: new street NPCs *(hidden until drawn)*
-- [ ] `carriage.png`: hackney carriage and horse, for the carriage hazard
-- [ ] `docs/jewel-case.png`: jewel-case front cover for the README
-- [ ] `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png`: the anachronism hunt *(hidden until drawn)*
+No more art is planned. The features below are already coded but stay hidden, because nothing is spawned without its sprite file. If art is ever added (briefs are in [`ART.md`](ART.md)), they switch on automatically:
+- **Optional street NPCs:** `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`. Their dialogue is written. The Spelling Bee works without the Bookseller's sprite, at the shop door.
+- **Anachronism hunt:** `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png`.
 
 ---
 
@@ -101,7 +97,7 @@ Give the street enough to do to justify 50 puddings.
 ### Characters & Encounters
 - [x] **Make NPCs patrol** between two waypoints and turn around at the ends.
 - [x] **Give NPCs multiple lines** that cycle, so a second visit gets a different response.
-- [x] **Add new NPCs**, each with a tutorial or "educational" purpose: *(Dialogue and placement are done. Each one appears once its sprite exists; see ART.md.)*
+- [x] **Add new NPCs**, each with a tutorial or "educational" purpose: *(Dialogue and placement are done. They stay hidden, since no sprites are planned.)*
   - A **Town Crier** who reads out the game's objectives, in capitals.
   - A **Coffee House Gentleman** who explains the coffee-house culture of the "Age of Conversation", at great length.
   - A **Bookseller** who explains printing and how the Dictionary was sold.
@@ -109,7 +105,7 @@ Give the street enough to do to justify 50 puddings.
 - [x] **Hodge sightings.** *(Done in Milestone 6. Catching him earns a fact and the CAT entry rather than the final pudding, which is now the Aristocrat's.)*
 
 ### Hazards *(gentle, never fatal)*
-- [ ] **Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. The coachman shouts *"Mind yourself, Sir!"* *(Blocked on art: `carriage.png`.)*
+- [ ] ~~**Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. The coachman shouts *"Mind yourself, Sir!"*~~ *(Not planned: it would need a carriage sprite.)*
 - [x] **Chamber pots** emptied from upstairs windows, with a shouted warning first and a brief screen tint if you're hit.
 
 ---
@@ -173,7 +169,7 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 - [x] **Pop Quiz Ambush.** Each street character may, once, stop you with *"A QUESTION, SIR!"* and a history question (at most one every 90 seconds).
 
 ### Anachronism Hunt
-- [x] **Things fell out of the time machine**: a wristwatch, a ballpoint pen, a pocket calculator and sunglasses, with a Historian hint on each find and a HUD counter. *(The code is in place, but each object only appears once its sprite exists; see ART.md.)*
+- [x] **Things fell out of the time machine**: a wristwatch, a ballpoint pen, a pocket calculator and sunglasses, with a Historian hint on each find and a HUD counter. *(The code is in place but the hunt stays hidden, since no sprites are planned.)*
 
 ### Codes
 - [x] **Codes**, typed in at the time machine. *(Typing "at any time" would clash with the WASD, E, J and M keys.)*
@@ -197,8 +193,8 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 - [x] **Dialogue text size**: Normal, Large or Extra Large, in Options. Text speed was already there.
 - [x] **Tidy `.gitignore`.** `.DS_Store` was already ignored. Your `*-original.png` sprites are now ignored too.
 - [x] **Hodge sightings** *(moved here from Milestone 2)*. Until Boswell lets you in, Hodge is now and then spotted up ahead in the street. He runs when you get close, but he's a little slower than you. Catch him and you get a fact about his oysters, plus the CAT dictionary entry.
-- [ ] **Jewel-case artwork** for the README and the social preview image. *(Blocked on art; brief in ART.md.)*
-- [ ] **Deploy.** *(You're handling the release.)*
+- [ ] ~~**Jewel-case artwork**~~ *(Not planned. The brief stays in ART.md in case it's ever wanted.)*
+- [ ] **Deploy.** *(Release is handled by the project owner.)*
 
 ---
 
