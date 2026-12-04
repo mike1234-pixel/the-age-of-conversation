@@ -18,7 +18,7 @@ const write = (key: string, value: unknown): void => {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
-    // The floppy disk is write-protected
+    // Storage unavailable; carry on without saving
   }
 }
 

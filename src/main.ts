@@ -117,7 +117,7 @@ const plumPuddings = puddingPositions.map(
 )
 if (plumPuddings.length !== PUDDINGS_TOTAL) {
   console.warn(
-    `Expected ${PUDDINGS_TOTAL} plum puddings but placed ${plumPuddings.length}. The Rotund Lady will be furious.`
+    `Expected ${PUDDINGS_TOTAL} plum puddings but placed ${plumPuddings.length}.`
   )
 }
 
@@ -184,7 +184,7 @@ const persist = () => {
     boswellApproved: state.boswellApproved,
     dictionary: unlockedWords(),
   })
-  toast("💾 Saving to floppy disk… Do not remove the disk.", 1400)
+  toast("💾 Saving game…", 1400)
 }
 
 const onPuddingCollected = () => {
@@ -251,7 +251,7 @@ const continueGame = () => {
   restoreWords(saved.dictionary)
   state.introductorySpeechComplete = true
   startPlaying()
-  toast("💾 Game loaded from floppy disk.", 2000)
+  toast("💾 Game loaded.", 2000)
 }
 
 const applySettings = () => {

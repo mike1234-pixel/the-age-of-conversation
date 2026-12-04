@@ -79,7 +79,7 @@ These are all real and can be used freely:
   - Multiple-choice questions about his Dictionary (1755). Example: *"Define 'lexicographer'."* Correct answer: *"A writer of dictionaries; a harmless drudge."*
   - "Guess the definition" rounds using his funnier real entries: *oats*, *patron*, *pension*, *excise*, *dull* ("to make dictionaries is dull work").
   - Wrong answers get a withering Johnsonian put-down, and you try again. Nobody can fail an edutainment game.
-- [x] **Win state:** the Historian comes back, says something smug about you passing tomorrow's exam, and you leave in the time machine.
+- [x] **Win state:** the Historian comes back, congratulates you ahead of tomorrow's exam, and you leave in the time machine.
 - [x] **Ending screen:** a **Certificate of Achievement** with the player's name, a score, a fake seal and a "Print Certificate" button that calls `window.print()`.
 
 ---
@@ -107,7 +107,7 @@ Give the street enough to do to justify 50 puddings.
 - [ ] **Hodge sightings.** The cat appears briefly at the end of the street and darts away. The final pudding means chasing him down. *(Now unblocked: `hodge.png` exists.)*
 
 ### Hazards *(gentle, never fatal)*
-- [ ] **Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. Played for laughs: *"Mind yourself, Sir!"* *(Blocked on art: `carriage.png`.)*
+- [ ] **Horse-drawn carriages** run along the street and knock you back to the time machine if they hit you. The coachman shouts *"Mind yourself, Sir!"* *(Blocked on art: `carriage.png`.)*
 - [x] **Chamber pots** emptied from upstairs windows, with a shouted warning first and a brief screen tint if you're hit.
 
 ---
@@ -119,16 +119,16 @@ The wrapping that makes it read as a real CD-ROM.
 - [x] **CRT monitor effect** over the whole screen: scanlines, phosphor stripes, rounded glass and a faint flicker.
 - [x] **Larger sans-serif dialogue font.**
 - [x] **Fake publisher splash screen**: a spinning CD with "Quill & Mouse Interactive". A web search found no real company with that name.
-- [x] **"Installing" loading bar**: a blue installer screen driven by three.js's `DefaultLoadingManager`. It shows the files being "copied", rotating captions ("Powdering wigs…"), a minimum duration, and a final "Click here to begin" click, which also lets the browser start the music.
+- [x] **"Installing" loading bar**: a blue installer screen driven by three.js's `DefaultLoadingManager`. It shows the files being "copied", rotating plain installer captions ("Copying files…", "Installing graphics…"), a minimum duration, and a final "Click here to begin" click, which also lets the browser start the music.
 - [x] **Title screen** over the live 3D street, with the camera drifting slowly above the rooftops and a menu:
   - **New Game**, **Continue** (only when a save exists), **Johnson's Dictionary**
   - **Options**: text speed, music volume, graphics quality (Low renders at ⅓ resolution, High at ½) and the CRT monitor effect on or off. Settings are saved.
-  - **Quit**: asks *"Are you sure you wish to leave the 18th Century?"*, then shows "It is now safe to turn off your computer." Click to return.
+  - **Quit**: asks *"Are you sure you want to quit The Age of Conversation?"*, then shows "Thank you for playing The Age of Conversation." Click to return.
 - [x] **"Did You Know?" fact cards**: one every 3 puddings, from 17 historical facts in `src/constants/facts.ts`.
 - [x] **Johnson's Dictionary**: 21 real entries from the 1755 Dictionary in `src/constants/dictionary.ts`. Conversing with each character unlocks a word, and so does every fifth pudding. Browse it from the title menu, or PRESS J in game (the game pauses while it's open).
 - [x] **Hint helper**: after 60 idle seconds the Historian pops up in the corner with a hint suited to how far you've got.
 - [x] **Skip Introduction button**: shown in the dialogue box once you've seen the introduction before.
-- [x] **Save progress** in `localStorage` (puddings, Boswell's approval, dictionary words), with a *"Saving to floppy disk… Do not remove the disk."* notice. Finishing the game clears the save.
+- [x] **Save progress** in `localStorage` (puddings, Boswell's approval, dictionary words), with a *"Saving game…"* notice. Finishing the game clears the save.
 - [x] **"System requirements"** in a README.TXT window on the title screen.
 - [x] **Bevelled grey UI chrome** for every window, button, menu and progress bar.
 
@@ -160,10 +160,10 @@ More ideas, built on the existing pieces wherever possible.
 ### Educational Mini-Games
 - [ ] **Johnson's Spelling Bee.** A typing mini-game run by the Bookseller, using Johnson's spellings, which differ from modern ones: *musick*, *publick*, *chymist*, *critick*. Typing the modern spelling counts as wrong, and he's very cross about it.
 - [ ] **A–Z Dictionary Dash.** A timed bonus round: run the length of Fleet Street collecting floating letters in alphabetical order, as Johnson did with his Dictionary over nine years. Each letter shows a real Dictionary entry as you grab it.
-- [ ] **Pop Quiz Ambush.** At random, an NPC blocks your path with *"A QUESTION, SIR!"* and a multiple-choice history question. You can't move until you answer. Very annoying, very authentic.
+- [ ] **Pop Quiz Ambush.** At random, an NPC blocks your path with *"A QUESTION, SIR!"* and a multiple-choice history question. You can't move until you answer.
 
 ### Anachronism Hunt
-- [ ] **Things fell out of the time machine.** Hide a handful of 1990s objects around 1775 London: a Tamagotchi, a Walkman, a can of Tango and a floppy disk. Each find gets a smug Historian voice-over: *"That does not belong in 1775! Can YOU spot any more?"* Track them in a separate "Anachronisms: 0 of 8" counter.
+- [ ] **Things fell out of the time machine.** Hide a handful of modern objects around 1775 London: a wristwatch, a ballpoint pen, a pocket calculator and a pair of sunglasses. Each find gets a Historian voice-over: *"That does not belong in 1775! Can YOU spot any more?"* Track them in a separate "Anachronisms: 0 of 4" counter.
 
 ### Cheat Codes
 - [ ] **Typed cheat codes**, entered at any time:
@@ -175,14 +175,14 @@ More ideas, built on the existing pieces wherever possible.
 
 ### Presentation
 - [ ] **FMV intro.** Before the Historian's speech, play a deliberately terrible full-motion-video clip: low-res, small and pixelated in the centre of a black screen. The time machine arrives on a cheesy green-screen backdrop with a "VWORP"-style sound.
-- [x] **Exam results epilogue.** After the certificate, a final card reads *"THE NEXT DAY…"* and shows your exam result. The grade comes from your quiz score, puddings and anachronisms. A wholly undeserved A* comes with a gold-star animation.
+- [x] **Exam results epilogue.** After the certificate, a final card reads *"THE NEXT DAY…"* and shows your exam result. The grade comes from your quiz score, puddings and anachronisms. An A* comes with a gold-star animation.
 - [ ] **Teacher's Resource Pack.** A "For Teachers" menu item that opens a printable worksheet: a word search of Johnson's Dictionary words, a "match the definition" exercise, and the instruction *"Discuss: Was Dr Johnson a harmless drudge? (10 marks)"*.
 
 ---
 
 ## Milestone 6: Polish & Release
 
-- [ ] **Desktop-only notice** on mobile or touch devices: *"This program requires a keyboard and mouse. Please consult your system administrator."*
+- [ ] **Desktop-only notice** on mobile or touch devices: *"The Age of Conversation requires a keyboard and mouse."*
 - [ ] **Pause menu.** Escape currently only releases pointer lock. Pause the game whenever pointer lock is released.
 - [ ] **Dialogue options:** adjustable text speed and size.
 - [ ] **Tidy `.gitignore`**, e.g. the `.DS_Store` files in `public/`.

@@ -130,7 +130,7 @@ export const dictionaryEntries: DictionaryEntry[] = [
     word: "Whig",
     partOfSpeech: "n.s.",
     definition: "The name of a faction.",
-    note: "Johnson was not a Whig.",
+    note: "Johnson, a Tory, had little patience with Whigs. He once remarked that 'the first Whig was the Devil.'",
   },
 ]
 

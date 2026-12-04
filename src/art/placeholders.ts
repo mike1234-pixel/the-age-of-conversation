@@ -40,8 +40,7 @@ export const loadArt = (
     },
     undefined,
     () => {
-      // No real art yet. The placeholder stays, in the finest tradition of
-      // shipping whatever was on the disk at the deadline.
+      // No real art yet, so the placeholder stays
     }
   )
 

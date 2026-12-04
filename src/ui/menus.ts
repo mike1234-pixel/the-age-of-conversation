@@ -3,12 +3,12 @@ import { settings, saveSettings, type Quality, type TextSpeed } from "../state/p
 import { button, createWindow, element, showModal } from "./win"
 
 const LOADING_CAPTIONS = [
-  "Powdering wigs…",
-  "Steeping tea…",
-  "Sweeping the cobbles…",
-  "Baking plum puddings…",
-  "Consulting the Dictionary…",
-  "Lighting the lamps…",
+  "Copying files…",
+  "Installing graphics…",
+  "Installing sounds…",
+  "Installing program files…",
+  "Updating system configuration…",
+  "Registering components…",
 ]
 
 const MINIMUM_INSTALL_MS = 3500
@@ -281,14 +281,14 @@ export const showOptions = (onChange: () => void): Promise<void> => {
 const confirmQuit = () => {
   showModal((close) => ({
     title: "Quit",
-    content: element("p", "", "Are you sure you wish to leave the 18th Century?"),
+    content: element("p", "", "Are you sure you want to quit The Age of Conversation?"),
     className: "confirm-window",
     buttons: [
       {
         label: "Yes",
         onClick: () => {
           close()
-          showSafeToTurnOff()
+          showQuitScreen()
         },
       },
       { label: "No", onClick: close },
@@ -296,9 +296,9 @@ const confirmQuit = () => {
   }))
 }
 
-const showSafeToTurnOff = () => {
-  const screen = element("div", "safe-to-turn-off")
-  screen.appendChild(element("p", "", "It is now safe to turn off your computer."))
+const showQuitScreen = () => {
+  const screen = element("div", "quit-screen")
+  screen.appendChild(element("p", "", "Thank you for playing The Age of Conversation."))
   screen.addEventListener("click", () => screen.remove(), { once: true })
   document.body.appendChild(screen)
 }
