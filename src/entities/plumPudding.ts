@@ -1,6 +1,7 @@
 import { Scene, Sprite, SpriteMaterial, Texture, TextureLoader } from "three"
 import { state } from "../state"
 import { setPuddingCount } from "../ui/hud"
+import { playBell } from "../audio/sfx"
 
 const loader = new TextureLoader()
 const defaultTexture = loader.load("/assets/sprites/plum-pudding.png")
@@ -15,8 +16,6 @@ export interface PlumPuddingOptions {
   position: { x: number; y: number; z: number }
   /** Preloaded sprite texture (default: loads "/assets/sprites/plum-pudding.png") */
   texture?: Texture
-  /** Path to the audio file played on collection (default: "/assets/sprites/collect.mp3") */
-  audioUrl?: string
 }
 
 /**
@@ -25,7 +24,6 @@ export interface PlumPuddingOptions {
 export class PlumPudding {
   sprite: Sprite
   collected: boolean
-  private audio: HTMLAudioElement
 
   /**
    * Creates a new PlumPudding collectible.
@@ -33,7 +31,6 @@ export class PlumPudding {
    * @param options.scene - Three.js scene to add the sprite to
    * @param options.position - 3D position of the collectible
    * @param options.texture - Optional preloaded sprite texture
-   * @param options.audioUrl - Optional path to the collection sound
    */
   constructor(options: PlumPuddingOptions) {
     const texture = options.texture ?? defaultTexture
@@ -50,10 +47,6 @@ export class PlumPudding {
 
     options.scene.add(this.sprite)
     this.collected = false
-
-    // Preload audio
-    const audioUrl = options.audioUrl ?? "/assets/sfx/bell.mp3"
-    this.audio = new Audio(audioUrl)
   }
 
   /**
@@ -84,8 +77,7 @@ export class PlumPudding {
 
     // Play collection sound
     if (!silent) {
-      this.audio.currentTime = 0
-      this.audio.play().catch(() => {})
+      playBell()
     }
 
     this.sprite.parent?.remove(this.sprite)

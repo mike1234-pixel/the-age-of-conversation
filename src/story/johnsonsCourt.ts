@@ -10,6 +10,8 @@ import { state } from "../state"
 import { setPuddingCount } from "../ui/hud"
 import { askText, choose, narrate, say, wait, type Line } from "../ui/dialogueBox"
 import { showCertificate, showNextDay } from "../ui/certificate"
+import { playBell, playCorrect, playWrong } from "../audio/sfx"
+import { startMinuet } from "../audio/music"
 
 const HISTORIAN_PORTRAIT = "/assets/sprites/historian.png"
 
@@ -117,6 +119,7 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
     }
 
     const j = dialogue.johnson
+    startMinuet()
     await sayAll("johnson", j.greeting)
 
     const opening = await choose(
@@ -138,11 +141,13 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
         )
         if (answer === question.answer) {
           if (firstAttempt) score++
+          playCorrect()
           const praise = j.correct[i % j.correct.length]
           await say(line("johnson", `${praise} ${question.remark}`))
           break
         }
         firstAttempt = false
+        playWrong()
         await say(line("johnson", j.putDowns[putDown++ % j.putDowns.length]))
       }
     }
@@ -172,9 +177,7 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
 /** The puddings vanish one at a time, faster and faster */
 const eatPuddings = async (count: number) => {
   for (let remaining = count; remaining > 0; remaining--) {
-    const bell = new Audio("/assets/sfx/bell.mp3")
-    bell.volume = 0.4
-    bell.play().catch(() => {})
+    playBell(0.5)
     setPuddingCount(remaining - 1)
     await wait(Math.max(40, 400 - (count - remaining) * 20))
   }

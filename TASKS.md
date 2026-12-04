@@ -136,12 +136,15 @@ The wrapping that makes it read as a real CD-ROM.
 
 ## Milestone 4: Audio
 
-- [ ] Add a **mute/volume toggle**. Music currently autoplays at 0.5 with no way to change it.
-- [ ] **Footsteps on cobbles** at a slightly wrong tempo.
-- [ ] **Short NPC greetings** ("Hmm?", "Good day!") when a conversation starts, in the style of a voiced CD-ROM.
-- [ ] **Narrated voice-over** for the Historian's intro, either recorded or Web Speech API text-to-speech. TTS's flat delivery suits the tone.
-- [ ] **Quiz feedback stings:** a triumphant harpsichord flourish for a correct answer and a sad "wah-wah" for a wrong one.
-- [ ] A **second music track** for the Johnson scene, ideally more Handel or another public-domain Baroque piece. Credit it in the README.
+All new sounds are synthesised with the Web Audio API (`src/audio/`), so no new audio files are needed.
+
+- [x] **Mute and volume.** PRESS M to mute everything (shown in the HUD). Options has separate Music and Sound Effects volumes and a Voices on/off setting. All of them are saved.
+- [x] **Footsteps**: cobbles and wooden platforms sound different, and there's a thud when you land from a jump.
+- [x] **Voiced dialogue.** Every line in the dialogue box is spoken with the browser's text-to-speech, including the Historian's introduction. Each character has their own pitch and pace, and a British English voice is used where available.
+- [x] **Quiz sounds**: a rising harpsichord arpeggio for a correct answer, and two low falling notes for a wrong one.
+- [x] **Second music track.** Dr Johnson's scene switches from the Handel to the Minuet in G (BWV Anh. 114, Petzold, public domain), sequenced in code for a synthesised harpsichord.
+- [x] **Chamber pot splash** sound.
+- [x] The pudding bell now follows the Sound Effects volume and mute.
 
 ---
 

@@ -39,6 +39,12 @@ export interface Settings {
   textSpeed: TextSpeed
   /** 0–100 */
   musicVolume: number
+  /** 0–100 */
+  sfxVolume: number
+  /** Spoken dialogue (text-to-speech) */
+  voices: boolean
+  /** Silences everything (M key) */
+  muted: boolean
   quality: Quality
   crt: boolean
 }
@@ -46,6 +52,9 @@ export interface Settings {
 const defaultSettings: Settings = {
   textSpeed: "normal",
   musicVolume: 50,
+  sfxVolume: 70,
+  voices: true,
+  muted: false,
   quality: "high",
   crt: true,
 }

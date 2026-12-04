@@ -1,5 +1,6 @@
 import { state } from "../state"
 import { clearKeys } from "../setup/input"
+import { speakLine, stopSpeaking } from "../audio/voice"
 import { settings, type TextSpeed } from "../state/persistence"
 
 export interface Line {
@@ -149,6 +150,7 @@ export const beginConversation = (): void => {
 export const endConversation = (): void => {
   typing?.finish()
   handler = null
+  stopSpeaking()
   ensure().root.hidden = true
   state.inConversation = false
 }
@@ -156,6 +158,7 @@ export const endConversation = (): void => {
 /** Shows a line and waits for the player to continue */
 export const say = (line: Line): Promise<void> => {
   const ui = show(line)
+  speakLine(line.speaker, line.text)
   ui.hint.hidden = false
   return new Promise((resolve) => {
     handler = (action) => {
@@ -199,6 +202,7 @@ export const narrate = (line: Line): void => {
 /** Shows a question with numbered choices and resolves with the chosen index */
 export const choose = (line: Line, options: string[]): Promise<number> => {
   const ui = show(line)
+  speakLine(line.speaker, line.text)
   ui.hint.hidden = true
 
   return new Promise((resolve) => {

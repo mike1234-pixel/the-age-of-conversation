@@ -255,20 +255,41 @@ export const showOptions = (onChange: () => void): Promise<void> => {
     )
   )
 
-  const volume = element("fieldset", "win-fieldset")
-  volume.appendChild(element("legend", "", "Music Volume"))
-  const slider = element("input", "win-slider")
-  slider.type = "range"
-  slider.min = "0"
-  slider.max = "100"
-  slider.step = "5"
-  slider.value = String(settings.musicVolume)
-  slider.addEventListener("input", () => {
-    settings.musicVolume = Number(slider.value)
-    update()
-  })
-  volume.appendChild(slider)
-  content.appendChild(volume)
+  const volumeSlider = (legend: string, value: number, onInput: (value: number) => void) => {
+    const fieldset = element("fieldset", "win-fieldset")
+    fieldset.appendChild(element("legend", "", legend))
+    const slider = element("input", "win-slider")
+    slider.type = "range"
+    slider.min = "0"
+    slider.max = "100"
+    slider.step = "5"
+    slider.value = String(value)
+    slider.setAttribute("aria-label", legend)
+    slider.addEventListener("input", () => {
+      onInput(Number(slider.value))
+      update()
+    })
+    fieldset.appendChild(slider)
+    return fieldset
+  }
+
+  content.append(
+    volumeSlider("Music Volume", settings.musicVolume, (value) => (settings.musicVolume = value)),
+    volumeSlider("Sound Effects Volume", settings.sfxVolume, (value) => (settings.sfxVolume = value)),
+    radioGroup<"on" | "off">(
+      "Voices",
+      "voices",
+      [
+        ["on", "On"],
+        ["off", "Off"],
+      ],
+      settings.voices ? "on" : "off",
+      (value) => {
+        settings.voices = value === "on"
+        update()
+      }
+    )
+  )
 
   return showModal((close) => ({
     title: "Options",

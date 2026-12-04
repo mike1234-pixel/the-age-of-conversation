@@ -46,6 +46,7 @@ When you add content, ask whether it could have appeared, unironically, on a dis
 | Jump                    | `Space`                        |
 | Converse                | `E` (when prompted)            |
 | Johnson's Dictionary    | `J`                            |
+| Mute                    | `M`                            |
 | Continue / answer       | `Space` / number keys, or click |
 | Look around             | Click the game window, move mouse (pointer lock) |
 | Release mouse           | `Esc`                          |
@@ -88,6 +89,8 @@ src/
     platform.ts           Textured, jumpable boxes
     plumPudding.ts        Collectible puddings
     spriteEntity.ts       Static scenery sprites (e.g. the time machine)
+  audio/                  Web Audio engine, synthesised effects, harpsichord
+                          minuet, text-to-speech voices
   art/
     placeholders.ts       Canvas-drawn stand-ins for art that doesn't exist yet
   ui/                     Windows 98-style windows: dialogue box, menus, installer,
@@ -109,4 +112,6 @@ Bugs are only fixed if they stop the game being played. The rest is authentic ja
 ## Credits
 
 - Music: Handel, *Entrance of the Queen of Sheba*, performed by Advent Chamber Orchestra, licensed under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). Via [chosic.com](https://www.chosic.com/free-music/all/).
+- Dr Johnson's scene: Minuet in G major, BWV Anh. 114 (Christian Petzold, from the 1725 Notebook for Anna Magdalena Bach). The composition is public domain, and it's sequenced and synthesised in `src/audio/music.ts`.
+- Sound effects are synthesised with the Web Audio API, apart from the pudding bell. Voices use the browser's built-in speech synthesis.
 - Built with [three.js](https://threejs.org/), [TypeScript](https://www.typescriptlang.org/) and [Vite](https://vitejs.dev/).

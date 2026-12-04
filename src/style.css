@@ -508,7 +508,8 @@ body {
   display: none;
 }
 
-.hud-dictionary {
+.hud-dictionary,
+.hud-sound {
   margin-left: 16px;
   font-size: 15px;
 }

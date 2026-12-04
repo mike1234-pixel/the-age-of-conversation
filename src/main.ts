@@ -12,7 +12,9 @@ import {
   updateInteractions,
 } from "./setup/interactions"
 import { setupControls } from "./setup/controls"
-import { applyMusicVolume, startMusic } from "./setup/audio"
+import { startMusic } from "./audio/music"
+import { applyAudioSettings, initAudio } from "./audio/engine"
+import { playFootstep, playLanding, type Surface } from "./audio/sfx"
 import { clearKeys } from "./setup/input"
 import {
   clearGame,
@@ -20,6 +22,7 @@ import {
   loadGame,
   markIntroSeen,
   saveGame,
+  saveSettings,
   settings,
 } from "./state/persistence"
 import { showLoadingScreen, showSplash, showTitleScreen } from "./ui/menus"
@@ -254,18 +257,34 @@ const continueGame = () => {
   toast("💾 Game loaded.", 2000)
 }
 
+const updateSoundIndicator = () => {
+  const el = document.getElementById("hud-sound")
+  if (el) el.textContent = settings.muted ? "🔇 Sound off: PRESS M" : "🔊 PRESS M TO MUTE"
+}
+
 const applySettings = () => {
   resize()
-  applyMusicVolume()
+  applyAudioSettings()
+  updateSoundIndicator()
   document.body.classList.toggle("no-crt", !settings.crt)
 }
 applySettings()
+
+// Mute everything with M, from anywhere
+window.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "m" || e.repeat || e.target instanceof HTMLInputElement) return
+  settings.muted = !settings.muted
+  saveSettings()
+  applySettings()
+  toast(settings.muted ? "🔇 Sound off" : "🔊 Sound on", 1200)
+})
 
 let hideTitle: (() => void) | null = null
 
 const boot = async () => {
   animate()
   await showLoadingScreen()
+  initAudio()
   startMusic()
   await showSplash()
   hideTitle = showTitleScreen({
@@ -319,6 +338,28 @@ const maybeShowHint = () => {
   showHint(HISTORIAN_PORTRAIT, pool[hintIndex++ % pool.length])
 }
 
+// ── Footsteps ────────────────────────────────────────────
+
+const STEP_INTERVAL_MS = 360
+let lastStep = 0
+let wasAirborne = false
+
+const playMovementSounds = (moving: boolean) => {
+  const grounded = playerPhysics.yVelocity === 0
+  // Standing on the cobbles puts the camera at 2.5; anything higher is a platform
+  const surface: Surface = camera.position.y > 3 ? "wood" : "cobbles"
+  const now = performance.now()
+
+  if (grounded && wasAirborne) {
+    playLanding(surface)
+    lastStep = now
+  } else if (grounded && moving && now - lastStep > STEP_INTERVAL_MS) {
+    playFootstep(surface)
+    lastStep = now
+  }
+  wasAirborne = !grounded
+}
+
 // ── Animation loop ───────────────────────────────────────
 
 /** Before the game starts, the camera wanders slowly up the street */
@@ -350,17 +391,20 @@ function animate(): void {
     npcs.forEach((npc) => npc.update(playerPosition))
   }
 
+  let moving = false
   if (!state.inConversation && !state.gameComplete) {
     const move = getCameraRelativeMovement(keys, playerPhysics.speed, camera)
     const newPos = camera.position.clone().add(move)
 
     if (checkCollision(newPos)) {
+      moving = move.lengthSq() > 0
       camera.position.x = newPos.x
       camera.position.z = newPos.z
     }
   }
 
   applyGravity(camera, platforms)
+  playMovementSounds(moving)
 
   for (const plumPudding of plumPuddings) {
     if (plumPudding.checkCollection(playerPosition)) onPuddingCollected()

@@ -1,6 +1,7 @@
 import { CanvasTexture, Sprite, SpriteMaterial, type Scene } from "three"
 import { dialogue } from "../constants/dialogue"
 import { state } from "../state"
+import { playSplash } from "../audio/sfx"
 
 interface Position {
   x: number
@@ -98,6 +99,7 @@ export class ChamberPots {
     this.slops.position.y = 12 - 11.2 * t * t
     if (t < 1) return
 
+    playSplash()
     const dx = player.x - this.target.x
     const dz = player.z - this.target.z
     if (Math.hypot(dx, dz) < SPLASH_RADIUS && player.y < 6) {
