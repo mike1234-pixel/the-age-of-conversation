@@ -118,20 +118,19 @@ The wrapping that makes it read as a real CD-ROM.
 
 - [x] **CRT monitor effect** over the whole screen: scanlines, phosphor stripes, rounded glass and a faint flicker.
 - [x] **Larger sans-serif dialogue font.**
-- [ ] **Fake publisher splash screen** with a spinning logo, e.g. "Quill & Mouse Interactive". Make sure the name doesn't belong to a real company.
-- [ ] **"Installing" loading bar** driven by the `LoadingManager`, with captions like *"Powdering wigs…"*, *"Steeping tea…"*, *"Consulting the Dictionary…"*.
-- [ ] **Title screen** with a background image behind the Play button *(TODO in `main.ts`)* and a menu:
-  - **Play**
-  - **Encyclopaedia** (see below)
-  - **Options**: text speed, music volume and a "Graphics Quality" toggle that does nothing
-  - **Quit**, which asks *"Are you sure you wish to leave the 18th Century?"* before returning to the title screen
-- [ ] **"Did You Know?" fact cards.** Collecting a pudding sometimes shows a slightly over-long historical fact. This is the main way the game "teaches".
-- [ ] **Johnson's Dictionary Encyclopaedia.** Talking to NPCs and collecting puddings unlocks real Dictionary entries in a browsable glossary.
-- [ ] **Hint helper.** The Historian appears as a floating head in the corner with unhelpful hints when you've been idle for 60 seconds.
-- [ ] **Skip Introduction button** for returning players.
-- [ ] **Save progress** in `localStorage`, presented as *"Saving to floppy disk… do not remove disk."*
-- [ ] **"System requirements"** on the title screen: Pentium 133MHz, 16MB RAM, 4x CD-ROM, Sound Blaster compatible.
-- [ ] **Beveled grey UI chrome** (Windows 95/98 style) for menus, the dialogue box and the HUD.
+- [x] **Fake publisher splash screen**: a spinning CD with "Quill & Mouse Interactive". A web search found no real company with that name.
+- [x] **"Installing" loading bar**: a blue installer screen driven by three.js's `DefaultLoadingManager`. It shows the files being "copied", rotating captions ("Powdering wigs…"), a minimum duration, and a final "Click here to begin" click, which also lets the browser start the music.
+- [x] **Title screen** over the live 3D street, with the camera drifting slowly above the rooftops and a menu:
+  - **New Game**, **Continue** (only when a save exists), **Johnson's Dictionary**
+  - **Options**: text speed, music volume, graphics quality (Low renders at ⅓ resolution, High at ½) and the CRT monitor effect on or off. Settings are saved.
+  - **Quit**: asks *"Are you sure you wish to leave the 18th Century?"*, then shows "It is now safe to turn off your computer." Click to return.
+- [x] **"Did You Know?" fact cards**: one every 3 puddings, from 17 historical facts in `src/constants/facts.ts`.
+- [x] **Johnson's Dictionary**: 21 real entries from the 1755 Dictionary in `src/constants/dictionary.ts`. Conversing with each character unlocks a word, and so does every fifth pudding. Browse it from the title menu, or PRESS J in game (the game pauses while it's open).
+- [x] **Hint helper**: after 60 idle seconds the Historian pops up in the corner with a hint suited to how far you've got.
+- [x] **Skip Introduction button**: shown in the dialogue box once you've seen the introduction before.
+- [x] **Save progress** in `localStorage` (puddings, Boswell's approval, dictionary words), with a *"Saving to floppy disk… Do not remove the disk."* notice. Finishing the game clears the save.
+- [x] **"System requirements"** in a README.TXT window on the title screen.
+- [x] **Bevelled grey UI chrome** for every window, button, menu and progress bar.
 
 ---
 

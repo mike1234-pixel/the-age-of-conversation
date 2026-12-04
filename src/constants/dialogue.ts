@@ -13,6 +13,21 @@ export const dialogue = {
     "Should you wish to converse with the inhabitants of this fair city, simply approach them and PRESS E TO CONVERSE.",
     "Now go out and seek the acclaimed Dr, by USING THE ARROW KEYS OR WASD KEYS TO MOVE.",
   ],
+  historianHints: {
+    searching: [
+      "Have you thought to look upon the market stalls and crates? Puddings may be found in the most elevated of places.",
+      "Remember, you may PRESS SPACEBAR TO JUMP. The higher platforms often reward the persistent.",
+      "The good people of Fleet Street are a fount of knowledge. Approach them and PRESS E TO CONVERSE.",
+      "Have you looked behind my TIME MACHINE? It is very easily overlooked.",
+      "Johnson's Dictionary grows as you explore. PRESS J TO READ IT at any time.",
+    ],
+    ready: [
+      "You have recovered enough puddings! Make haste to JOHNSON'S COURT, at the far end of Fleet Street, and speak to Mr Boswell.",
+    ],
+    approved: [
+      "Mr Boswell has granted you an audience. Dr Johnson awaits you within JOHNSON'S COURT.",
+    ],
+  },
   historianReminder: [
     "Dr Johnson resides at the far end of Fleet Street, in JOHNSON'S COURT. Go forth! The examination waits for no man.",
   ],

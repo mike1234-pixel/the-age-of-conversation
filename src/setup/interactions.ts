@@ -2,6 +2,7 @@ import type { Character } from "../entities/character"
 import { INTERACT_DISTANCE } from "../constants/gameplay"
 import { state } from "../state"
 import { beginConversation, endConversation } from "../ui/dialogueBox"
+import { hideHint } from "../ui/notifications"
 
 interface Position {
   x: number
@@ -15,6 +16,12 @@ interface Interactive {
 }
 
 const interactives: Interactive[] = []
+const endListeners: ((character: Character) => void)[] = []
+
+/** Called after every conversation started with PRESS E */
+export const onConversationEnd = (listener: (character: Character) => void): void => {
+  endListeners.push(listener)
+}
 let nearest: Interactive | null = null
 let busy = false
 let prompt: HTMLDivElement | null = null
@@ -40,6 +47,7 @@ export const registerInteractive = (
 export const converse = async (script: () => Promise<void>): Promise<void> => {
   busy = true
   getPrompt().hidden = true
+  hideHint()
   beginConversation()
   try {
     await script()
@@ -84,6 +92,7 @@ export const setupInteractions = (): void => {
 
     // Don't let the same keypress also skip the first line of dialogue
     e.stopImmediatePropagation()
-    converse(nearest.onInteract)
+    const { character, onInteract } = nearest
+    converse(onInteract).then(() => endListeners.forEach((listener) => listener(character)))
   })
 }

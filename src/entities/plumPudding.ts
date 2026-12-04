@@ -77,14 +77,16 @@ export class PlumPudding {
   }
 
   /** Handles collection logic, updates state, removes the sprite, and plays audio */
-  collect() {
+  collect(silent = false) {
     this.collected = true
     state.plumPuddingCount++
     setPuddingCount(state.plumPuddingCount)
 
     // Play collection sound
-    this.audio.currentTime = 0
-    this.audio.play()
+    if (!silent) {
+      this.audio.currentTime = 0
+      this.audio.play().catch(() => {})
+    }
 
     this.sprite.parent?.remove(this.sprite)
   }

@@ -31,6 +31,7 @@ The joke depends on keeping a few things consistent:
 - **Earnest, over-written narration.** The Historian talks like the opening of a BBC documentary that has been told it is also a tutorial. Sentences pile up subordinate clauses and semicolons and then crash into instructions in ALL CAPS.
 - **Tutorials disguised as dialogue.** NPCs explain game mechanics (jumping, pointer lock, the ESC key) as if they were ordinary period conversation. Nobody in 1775 finds this odd.
 - **Cheerfully loose history.** The game sells itself as educational, but the period detail is a hazy mix of Georgian, Regency and Victorian-postcard England. Jane Austen gets quoted decades early. A telephone box is parked on the cobbles.
+- **The full CD-ROM wrapping.** A blue "Setup" installer, a publisher splash with a spinning disc, a title menu with a README.TXT of system requirements, Options, "Saving to floppy disk…", "Did You Know?" fact cards, and a Quit button that ends on "It is now safe to turn off your computer."
 - **Deliberately dated presentation.** The game renders at half resolution and is upscaled with pixelated filtering. All conversation happens in a Windows 98-style dialogue box, and the whole screen sits behind a CRT effect with scanlines and curved glass. Characters are flat billboard sprites that turn to face you. The houses are textured boxes. The background music is Handel's *Arrival of the Queen of Sheba* on a loop, and picking up a pudding plays a bell. The fake release year **(1996)** in the title is part of the bit.
 - **Collectathon logic.** In a game nominally about the English language's greatest lexicographer, most of your time goes to jumping across wooden platforms to collect puddings, because every edutainment title of the period needed a progress bar.
 
@@ -40,10 +41,11 @@ When you add content, ask whether it could have appeared, unironically, on a dis
 
 | Action                  | Input                          |
 | ----------------------- | ------------------------------ |
-| Start                   | Click **▶ Play**               |
+| Start                   | **New Game** or **Continue** on the title screen |
 | Move                    | `W` `A` `S` `D` / Arrow keys   |
 | Jump                    | `Space`                        |
 | Converse                | `E` (when prompted)            |
+| Johnson's Dictionary    | `J`                            |
 | Continue / answer       | `Space` / number keys, or click |
 | Look around             | Click the game window, move mouse (pointer lock) |
 | Release mouse           | `Esc`                          |
@@ -73,6 +75,8 @@ src/
   constants/
     dialogue.ts           All dialogue: the heart of the project
     quiz.ts               Dr Johnson's six questions (real definitions)
+    dictionary.ts         21 real entries from Johnson's 1755 Dictionary
+    facts.ts              "Did You Know?" facts
     gameplay.ts           Pudding totals, Boswell's demands, interaction range
     environment.ts        Street width and the shared platform list
     playerPhysics.ts      Speed, gravity, jump strength
@@ -86,10 +90,11 @@ src/
     spriteEntity.ts       Static scenery sprites (e.g. the time machine)
   art/
     placeholders.ts       Canvas-drawn stand-ins for art that doesn't exist yet
-  ui/                     Windows 98-style dialogue box, HUD, certificate
+  ui/                     Windows 98-style windows: dialogue box, menus, installer,
+                          dictionary, fact cards, hints, certificate
   physics/                Gravity, collision and camera-relative movement
   setup/                  Renderer, camera, scene, input, interactions, audio
-  state/                  Global game state
+  state/                  Game state, plus saved settings and progress (localStorage)
 public/assets/            Sprites, textures, music and sound effects
 ```
 

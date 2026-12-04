@@ -206,11 +206,12 @@ export const createSignTexture = (
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
   ctx.fillStyle = text
-  const longest = lines.reduce((a, b) => (a.length > b.length ? a : b))
-  do {
-    ctx.font = `bold ${size}px Georgia, 'Times New Roman', serif`
+  const widest = () => Math.max(...lines.map((line) => ctx.measureText(line).width))
+  ctx.font = `bold ${size}px Georgia, 'Times New Roman', serif`
+  while (widest() > width - 64 && size > 10) {
     size -= 2
-  } while (ctx.measureText(longest).width > width - 64 && size > 10)
+    ctx.font = `bold ${size}px Georgia, 'Times New Roman', serif`
+  }
 
   lines.forEach((line, i) => {
     ctx.fillText(line, width / 2, 24 + lineHeight * (i + 0.5) + 2)

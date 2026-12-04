@@ -168,8 +168,20 @@ body {
   text-align: center;
 }
 
-.dialogue-hint {
+.dialogue-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-top: 6px;
+}
+
+.dialogue-skip {
+  font-size: 15px;
+  padding: 3px 10px;
+}
+
+.dialogue-hint {
+  margin-left: auto;
   font-size: 15px;
   text-align: right;
   animation: blink 1s steps(1) infinite;
@@ -255,6 +267,7 @@ body {
 
 .wordart {
   margin: 0 0 4px;
+  padding: 0 0.15em;
   font: italic 900 52px/1.1 Impact, "Arial Black", sans-serif;
   background: linear-gradient(#ffd700, #ff8c00 50%, #b22222);
   -webkit-background-clip: text;
@@ -478,4 +491,475 @@ body {
   .crt {
     display: none;
   }
+}
+
+/* ───────────── Milestone 3: the CD-ROM wrapping ───────────── */
+
+.no-crt .crt {
+  display: none;
+}
+
+.no-crt #game-container,
+.no-crt .status-bar {
+  filter: none;
+}
+
+.on-title .status-bar {
+  display: none;
+}
+
+.hud-dictionary {
+  margin-left: 16px;
+  font-size: 15px;
+}
+
+/* Generic window parts */
+
+.win-body {
+  padding: 12px;
+}
+
+.win-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.win-actions .win-button {
+  min-width: 100px;
+  text-align: center;
+}
+
+.win-button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px #fff;
+  cursor: default;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.win-fieldset {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 2px groove #fff;
+}
+
+.win-fieldset legend {
+  padding: 0 4px;
+}
+
+.win-radio {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 18px;
+  cursor: pointer;
+}
+
+.win-slider {
+  width: 100%;
+}
+
+.win-progress {
+  height: 26px;
+  padding: 2px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #fff;
+}
+
+.win-progress-fill {
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #000080 0 14px, transparent 14px 17px);
+}
+
+/* Installer */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: linear-gradient(#0000b0, #000028);
+}
+
+.setup-title {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  right: 32px;
+  margin: 0;
+  color: #fff;
+  font: italic bold clamp(28px, 5vw, 48px) Verdana, Tahoma, sans-serif;
+  text-shadow: 4px 4px 0 #000;
+}
+
+.installer-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 32px), 540px);
+  transform: translate(-50%, -50%);
+}
+
+.installer-caption {
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+
+.installer-file {
+  margin: 0 0 12px;
+  overflow: hidden;
+  font-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.installer-percent {
+  margin: 6px 0 0;
+  font-size: 15px;
+  text-align: right;
+}
+
+.installer-begin {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 20px;
+  text-align: center;
+}
+
+/* Publisher splash */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+  background: #000;
+  color: #fff;
+  font-family: Verdana, Tahoma, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  perspective: 700px;
+  transition: opacity 0.5s;
+}
+
+.splash-out {
+  opacity: 0;
+}
+
+.splash-disc {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #000 0 9%, #ddd 9% 12%, transparent 12%),
+    conic-gradient(#c0c0c0, #f0f, #0ff, #ff0, #c0c0c0, #f0f, #0ff, #ff0, #c0c0c0);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+  animation: spin-disc 2.2s linear infinite;
+}
+
+@keyframes spin-disc {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.splash-publisher {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: bold;
+  letter-spacing: 0.2em;
+}
+
+.splash-presents {
+  margin: 0;
+  color: #aaa;
+  font-size: 22px;
+  font-style: italic;
+}
+
+/* Title screen */
+
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px;
+}
+
+.title-wordart {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 88px);
+  text-align: center;
+}
+
+.title-subtitle {
+  margin: 8px 0 0;
+  color: #fff;
+  font: italic bold clamp(20px, 3vw, 34px) Verdana, Tahoma, sans-serif;
+  text-align: center;
+  text-shadow: 3px 3px 0 #000;
+}
+
+.title-menu-window {
+  width: min(100%, 360px);
+}
+
+.title-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title-menu .win-button {
+  padding: 8px;
+  text-align: center;
+}
+
+.requirements-window {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 310px;
+  font-size: 14px;
+}
+
+.requirements ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.title-copyright {
+  position: absolute;
+  left: 24px;
+  bottom: 16px;
+  margin: 0;
+  color: #fff;
+  font: 14px Verdana, Tahoma, sans-serif;
+  text-shadow: 1px 1px 2px #000;
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  .requirements-window {
+    display: none;
+  }
+}
+
+/* Options, confirmation, shutdown */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: min(380px, 80vw);
+}
+
+.confirm-window {
+  width: min(100%, 440px);
+}
+
+.confirm-window p {
+  margin: 4px 0;
+}
+
+.safe-to-turn-off {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #000;
+  color: #ff8c00;
+  font: bold clamp(24px, 4vw, 44px) Verdana, Tahoma, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Johnson's Dictionary */
+
+.dictionary-window {
+  width: min(100%, 900px);
+}
+
+.dictionary-counter {
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+
+.dictionary {
+  display: flex;
+  gap: 12px;
+  height: min(55vh, 440px);
+}
+
+.dictionary-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 210px;
+  overflow-y: auto;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #fff;
+}
+
+.dictionary-item {
+  padding: 3px 8px;
+  border: none;
+  background: none;
+  font: 18px Verdana, Tahoma, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dictionary-item:disabled {
+  color: #9a9a9a;
+  cursor: default;
+}
+
+.dictionary-item.selected {
+  background: #000080;
+  color: #fff;
+}
+
+.dictionary-page {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #fffdf0;
+}
+
+.dictionary-word {
+  margin: 0 0 10px;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+.dictionary-pos {
+  font-size: 18px;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.dictionary-definition {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.dictionary-note {
+  padding-top: 8px;
+  border-top: 1px solid #ccc;
+  color: #444;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.dictionary-hint,
+.dictionary-empty {
+  color: #444;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .dictionary {
+    flex-direction: column;
+  }
+
+  .dictionary-list {
+    width: auto;
+    height: 140px;
+  }
+}
+
+/* Toasts, fact cards and hints */
+
+.toast-layer {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 6px 10px;
+  border: 1px solid #000;
+  background: #ffffe1;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  font: 16px Verdana, Tahoma, sans-serif;
+}
+
+.fact-layer {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  z-index: 15;
+  width: min(400px, calc(100% - 48px));
+}
+
+.fact-card-content,
+.hint-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fact-card-icon {
+  font-size: 34px;
+}
+
+.fact-card p,
+.hint-window p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.hint-layer {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 15;
+  width: min(440px, calc(100% - 48px));
+}
+
+.hint-portrait {
+  flex: none;
+  width: 64px;
+  height: 96px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #000;
+  object-fit: cover;
 }

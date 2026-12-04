@@ -62,12 +62,16 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
   // Hodge only appears once his sprite exists (see ART.md)
   loadOptionalTexture("/assets/sprites/hodge.png").then((texture) => {
     if (!texture) return
+    // Keep the image's own proportions, with his feet on the cobbles
+    const image = texture.image as { width: number; height: number }
+    const width = 1.6
+    const height = (width * image.height) / image.width
     new Character({
       scene,
       name: "Hodge",
       texture,
-      position: { x: 2.6, y: 1.2, z: -171 },
-      scale: { x: 1.4, y: 1.4 },
+      position: { x: 2.6, y: 0.5 + height / 2, z: -171 },
+      scale: { x: width, y: height },
     })
   })
 

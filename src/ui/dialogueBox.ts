@@ -1,5 +1,6 @@
 import { state } from "../state"
 import { clearKeys } from "../setup/input"
+import { settings, type TextSpeed } from "../state/persistence"
 
 export interface Line {
   speaker: string
@@ -8,7 +9,7 @@ export interface Line {
   portrait?: string
 }
 
-type Action = "advance" | "submit" | { choice: number }
+type Action = "advance" | "submit" | "skip" | { choice: number }
 
 interface Elements {
   root: HTMLDivElement
@@ -18,13 +19,15 @@ interface Elements {
   text: HTMLDivElement
   choices: HTMLDivElement
   hint: HTMLDivElement
+  skip: HTMLButtonElement
 }
 
 const TITLE = "The Age of Conversation"
-const TYPE_SPEED_MS = 18
+const TYPE_SPEED_MS: Record<TextSpeed, number> = { slow: 40, normal: 18, fast: 6 }
 
 let elements: Elements | null = null
 let handler: ((action: Action) => void) | null = null
+let skipRequested = false
 let typing: { finish: () => void; done: () => boolean } | null = null
 
 const ensure = (): Elements => {
@@ -47,7 +50,10 @@ const ensure = (): Elements => {
         <div class="dialogue-speaker"></div>
         <div class="dialogue-text"></div>
         <div class="dialogue-choices"></div>
-        <div class="dialogue-hint">Click or PRESS SPACE to continue ▸</div>
+        <div class="dialogue-footer">
+          <button type="button" class="win-button dialogue-skip" hidden>Skip Introduction ▸▸</button>
+          <div class="dialogue-hint">Click or PRESS SPACE to continue ▸</div>
+        </div>
       </div>
     </div>`
 
@@ -63,7 +69,12 @@ const ensure = (): Elements => {
     text: q(".dialogue-text"),
     choices: q(".dialogue-choices"),
     hint: q(".dialogue-hint"),
+    skip: q(".dialogue-skip"),
   }
+  elements.skip.addEventListener("click", () => {
+    skipRequested = true
+    handler?.("skip")
+  })
   elements.title.textContent = TITLE
 
   // The window controls are decorative
@@ -103,7 +114,7 @@ const typewrite = (el: HTMLElement, text: string) => {
     shown++
     el.textContent = text.slice(0, shown)
     if (shown >= text.length) window.clearInterval(interval)
-  }, TYPE_SPEED_MS)
+  }, TYPE_SPEED_MS[settings.textSpeed])
 
   return {
     finish: () => {
@@ -148,6 +159,10 @@ export const say = (line: Line): Promise<void> => {
   ui.hint.hidden = false
   return new Promise((resolve) => {
     handler = (action) => {
+      if (action === "skip") {
+        handler = null
+        return resolve()
+      }
       if (action !== "advance") return
       if (typing && !typing.done()) return typing.finish()
       handler = null
@@ -156,9 +171,22 @@ export const say = (line: Line): Promise<void> => {
   })
 }
 
-/** Shows several lines in turn */
-export const sayAll = async (lines: Line[]): Promise<void> => {
-  for (const line of lines) await say(line)
+/**
+ * Shows several lines in turn. A skippable sequence shows a
+ * Skip button that jumps straight to the end.
+ */
+export const sayAll = async (lines: Line[], { skippable = false } = {}): Promise<void> => {
+  const ui = ensure()
+  skipRequested = false
+  ui.skip.hidden = !skippable
+  try {
+    for (const line of lines) {
+      if (skipRequested) break
+      await say(line)
+    }
+  } finally {
+    ui.skip.hidden = true
+  }
 }
 
 /** Shows a line with no way to continue; used during cutscenes */

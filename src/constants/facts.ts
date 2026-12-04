@@ -1,0 +1,20 @@
+/** "Did You Know?" cards, shown as puddings are collected */
+export const facts: string[] = [
+  "Dr Johnson's Dictionary of the English Language was published on 15 April 1755.",
+  "The Dictionary defined around 42,000 words, illustrated with some 114,000 quotations from English writers.",
+  "Johnson compiled the Dictionary with the help of six assistants, called amanuenses. Five of them were Scottish.",
+  "In 1775, the year of your visit, the University of Oxford awarded Johnson an honorary Doctorate of Civil Law.",
+  "Plum puddings seldom contained plums. In the 18th century, 'plum' meant raisins, currants or other dried fruit.",
+  "Coffee houses were nicknamed 'penny universities', because for the price of a penny cup of coffee anyone could join the conversation.",
+  "Lloyd's of London, the famous insurance market, began in Edward Lloyd's coffee house in the 1680s.",
+  "Fleet Street takes its name from the River Fleet, which still flows beneath London today.",
+  "London's first daily newspaper, the Daily Courant, was printed beside Fleet Bridge in 1702.",
+  "Temple Bar marked the western boundary of the City of London. It was completed in 1672 to a design from Sir Christopher Wren's office.",
+  "St Paul's Cathedral, designed by Sir Christopher Wren, was declared complete in 1711.",
+  "The Cheshire Cheese tavern was rebuilt shortly after the Great Fire of London in 1666, and is still serving today.",
+  "The American War of Independence began in April 1775, with the battles of Lexington and Concord.",
+  "The King in 1775 was George III, who reigned for almost sixty years, from 1760 to 1820.",
+  "Johnson's house at 17 Gough Square, where he wrote much of the Dictionary, still stands and is now a museum.",
+  "James Boswell published The Life of Samuel Johnson in 1791, seven years after Johnson's death. It is often called the greatest biography in the English language.",
+  "Johnson's Dictionary remained the pre-eminent English dictionary until the Oxford English Dictionary was completed in 1928.",
+]

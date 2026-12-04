@@ -1,0 +1,88 @@
+// Browser storage can be unavailable (private windows, blocked site data),
+// so every read and write is wrapped and the game works without it.
+
+const SETTINGS_KEY = "age-of-conversation:settings"
+const SAVE_KEY = "age-of-conversation:save"
+const INTRO_KEY = "age-of-conversation:intro-seen"
+
+const read = (key: string): unknown => {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
+const write = (key: string, value: unknown): void => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // The floppy disk is write-protected
+  }
+}
+
+const remove = (key: string): void => {
+  try {
+    localStorage.removeItem(key)
+  } catch {
+    // Nothing to remove
+  }
+}
+
+// ── Options ──────────────────────────────────────────────
+
+export type TextSpeed = "slow" | "normal" | "fast"
+export type Quality = "low" | "high"
+
+export interface Settings {
+  textSpeed: TextSpeed
+  /** 0–100 */
+  musicVolume: number
+  quality: Quality
+  crt: boolean
+}
+
+const defaultSettings: Settings = {
+  textSpeed: "normal",
+  musicVolume: 50,
+  quality: "high",
+  crt: true,
+}
+
+export const settings: Settings = {
+  ...defaultSettings,
+  ...((read(SETTINGS_KEY) as Partial<Settings> | null) ?? {}),
+}
+
+export const saveSettings = (): void => write(SETTINGS_KEY, settings)
+
+// ── Saved game ───────────────────────────────────────────
+
+export interface SavedGame {
+  /** Indices of collected puddings */
+  puddings: number[]
+  boswellApproved: boolean
+  /** Unlocked dictionary words */
+  dictionary: string[]
+}
+
+export const loadGame = (): SavedGame | null => {
+  const saved = read(SAVE_KEY) as SavedGame | null
+  if (!saved || !Array.isArray(saved.puddings)) return null
+  return {
+    puddings: saved.puddings,
+    boswellApproved: !!saved.boswellApproved,
+    dictionary: Array.isArray(saved.dictionary) ? saved.dictionary : [],
+  }
+}
+
+export const saveGame = (game: SavedGame): void => write(SAVE_KEY, game)
+
+export const clearGame = (): void => remove(SAVE_KEY)
+
+// ── Introduction ─────────────────────────────────────────
+
+export const hasSeenIntro = (): boolean => read(INTRO_KEY) === true
+
+export const markIntroSeen = (): void => write(INTRO_KEY, true)
