@@ -8,8 +8,8 @@ import {
 } from "three"
 
 const loader = new TextureLoader()
-const defaultHouseTexture = loader.load("/assets/textures/house.png")
-const defaultRoofTexture = loader.load("/assets/textures/wood.jpg")
+const defaultHouseTexture = loader.load("assets/textures/house.png")
+const defaultRoofTexture = loader.load("assets/textures/wood.jpg")
 
 /**
  * Options for creating a single house
@@ -97,76 +97,5 @@ export class House {
 
     houseMesh.position.set(this.x, this.y + this.height / 2, this.z)
     return houseMesh
-  }
-}
-
-/**
- * Options for creating a row of houses
- */
-export interface HouseRowOptions {
-  /** Scene to add houses to */
-  scene: Scene
-  /** Starting X position */
-  startX: number
-  /** Starting Z position */
-  startZ: number
-  /** Number of houses in the row */
-  numHouses: number
-  /** Spacing between houses */
-  spacing: number
-  /** Side of the street ("left" or "right") */
-  side: "left" | "right"
-  /** Optional texture for all houses in this row */
-  texture?: Texture
-}
-
-/**
- * Represents a row of houses in the scene.
- */
-export class HouseRow {
-  private scene: Scene
-  private startX: number
-  private startZ: number
-  private numHouses: number
-  private spacing: number
-  private side: "left" | "right"
-  private texture?: Texture
-
-  /**
-   * Creates a row of houses.
-   * @param options - Configuration object for the row
-   */
-  constructor(options: HouseRowOptions) {
-    this.scene = options.scene
-    this.startX = options.startX
-    this.startZ = options.startZ
-    this.numHouses = options.numHouses
-    this.spacing = options.spacing
-    this.side = options.side
-    this.texture = options.texture
-
-    this.createRow()
-  }
-
-  /** Internal method to create all houses in the row */
-  private createRow() {
-    const offsetX = this.side === "left" ? -1 : 1
-    // A little variety, so the street isn't one house repeated forty times
-    const heights = [11, 12.5, 10, 13, 11.5]
-    const tints = [0xffffff, 0xf2e2cc, 0xdfe3ea, 0xeadbc8, 0xf7efe6, 0xd8d0c4]
-    const seed = this.side === "left" ? 0 : 3
-
-    for (let i = 0; i < this.numHouses; i++) {
-      const zPos = this.startZ + i * this.spacing
-      new House({
-        scene: this.scene,
-        x: this.startX + offsetX,
-        y: 0,
-        z: zPos,
-        height: heights[(i * 3 + seed) % heights.length],
-        tint: tints[(i * 5 + seed) % tints.length],
-        texture: this.texture,
-      })
-    }
   }
 }

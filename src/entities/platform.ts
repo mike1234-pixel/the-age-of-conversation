@@ -68,9 +68,10 @@ export class Platform {
     this.repeatZ = options.repeatZ ?? 1
     this.texture = options.texture
 
+    // Repeat by scaling this platform's UVs, not the texture's own repeat,
+    // because the texture is shared by every platform made from it
     this.texture.wrapS = RepeatWrapping
     this.texture.wrapT = RepeatWrapping
-    this.texture.repeat.set(this.repeatX, this.repeatZ)
 
     this.mesh = this.createMesh()
     this.scene.add(this.mesh)
@@ -83,10 +84,12 @@ export class Platform {
    */
   private createMesh(): PlatformMesh {
     const material = new MeshBasicMaterial({ map: this.texture })
-    const platformMesh = new Mesh(
-      new BoxGeometry(this.width, 1, this.depth),
-      material
-    )
+    const geometry = new BoxGeometry(this.width, 1, this.depth)
+    const uv = geometry.attributes.uv
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, uv.getX(i) * this.repeatX, uv.getY(i) * this.repeatZ)
+    }
+    const platformMesh = new Mesh(geometry, material)
     platformMesh.position.set(this.x, this.y, this.z)
 
     return platformMesh

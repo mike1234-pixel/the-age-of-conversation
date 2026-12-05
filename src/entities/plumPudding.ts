@@ -4,7 +4,7 @@ import { setPuddingCount } from "../ui/hud"
 import { playBell } from "../audio/sfx"
 
 const loader = new TextureLoader()
-const defaultTexture = loader.load("/assets/sprites/plum-pudding.png")
+const defaultTexture = loader.load("assets/sprites/plum-pudding.png")
 
 /**
  * Options for creating a PlumPudding collectible
@@ -14,7 +14,7 @@ export interface PlumPuddingOptions {
   scene: Scene
   /** Position of the collectible in 3D space */
   position: { x: number; y: number; z: number }
-  /** Preloaded sprite texture (default: loads "/assets/sprites/plum-pudding.png") */
+  /** Preloaded sprite texture (default: loads "assets/sprites/plum-pudding.png") */
   texture?: Texture
 }
 

@@ -235,25 +235,25 @@ export const anachronisms: Anachronism[] = [
   {
     id: "wristwatch",
     name: "a wristwatch",
-    sprite: "/assets/sprites/anachronism-wristwatch.png",
+    sprite: "assets/sprites/anachronism-wristwatch.png",
     position: { x: -7, y: 1, z: -58 },
   },
   {
     id: "pen",
     name: "a ballpoint pen",
-    sprite: "/assets/sprites/anachronism-pen.png",
+    sprite: "assets/sprites/anachronism-pen.png",
     position: { x: 6, y: 4, z: -88 },
   },
   {
     id: "calculator",
     name: "a pocket calculator",
-    sprite: "/assets/sprites/anachronism-calculator.png",
+    sprite: "assets/sprites/anachronism-calculator.png",
     position: { x: -5, y: 2.5, z: -100 },
   },
   {
     id: "sunglasses",
     name: "a pair of sunglasses",
-    sprite: "/assets/sprites/anachronism-sunglasses.png",
+    sprite: "assets/sprites/anachronism-sunglasses.png",
     position: { x: 3, y: 1, z: 22 },
   },
 ]

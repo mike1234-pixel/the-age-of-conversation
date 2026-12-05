@@ -2,6 +2,11 @@ import { Sprite, SpriteMaterial, type PerspectiveCamera, type Scene, Vector3 } f
 import { loadOptionalTexture } from "../art/placeholders"
 import { playCorrect } from "../audio/sfx"
 import { state } from "../state"
+import { inside, isWalkable, johnsonsCourtYard } from "../levels/fleetStreet"
+
+/** Somewhere Hodge may be seen: in the streets, away from home and the time machine */
+const canAppearAt = (x: number, z: number) =>
+  isWalkable(x, z) && !inside(johnsonsCourtYard, x, z) && Math.hypot(x, z) > 15
 
 interface Position {
   x: number
@@ -15,7 +20,6 @@ const FLEE_DISTANCE = 9
 const CATCH_DISTANCE = 1.8
 /** A little slower than the player, so he can be caught by the determined */
 const FLEE_SPEED = 0.24
-const STREET_LIMITS = { minZ: -150, maxZ: -15, maxX: 6 }
 
 const randomBetween = ([min, max]: [number, number]) => min + Math.random() * (max - min)
 
@@ -33,7 +37,7 @@ export class HodgeSightings {
 
   constructor(scene: Scene, onCaught: () => void) {
     this.onCaught = onCaught
-    loadOptionalTexture("/assets/sprites/hodge.png").then((texture) => {
+    loadOptionalTexture("assets/sprites/hodge.png").then((texture) => {
       if (!texture) return
       const image = texture.image as { width: number; height: number }
       this.sprite = new Sprite(new SpriteMaterial({ map: texture }))
@@ -71,12 +75,12 @@ export class HodgeSightings {
       forward.y = 0
       if (forward.lengthSq() === 0) return
       forward.normalize().multiplyScalar(APPEAR_DISTANCE)
+      const x = player.x + forward.x
       const z = player.z + forward.z
-      if (z < STREET_LIMITS.minZ || z > STREET_LIMITS.maxZ) {
+      if (!canAppearAt(x, z)) {
         this.nextAt = now + 5000
         return
       }
-      const x = Math.max(-STREET_LIMITS.maxX, Math.min(STREET_LIMITS.maxX, player.x + forward.x))
       sprite.position.x = x
       sprite.position.z = z
       sprite.visible = true
@@ -110,9 +114,18 @@ export class HodgeSightings {
     }
 
     // Fleeing: run directly away, and give up the chase after a few seconds
-    sprite.position.x += (dx / distance) * FLEE_SPEED
-    sprite.position.z += (dz / distance) * FLEE_SPEED
-    sprite.position.x = Math.max(-STREET_LIMITS.maxX, Math.min(STREET_LIMITS.maxX, sprite.position.x))
+    // He keeps to the streets, sliding along the walls if he must
+    const stepX = (dx / distance) * FLEE_SPEED
+    const stepZ = (dz / distance) * FLEE_SPEED
+    const { x, z } = sprite.position
+    if (isWalkable(x + stepX, z + stepZ)) {
+      sprite.position.x += stepX
+      sprite.position.z += stepZ
+    } else if (isWalkable(x + stepX, z)) {
+      sprite.position.x += stepX
+    } else if (isWalkable(x, z + stepZ)) {
+      sprite.position.z += stepZ
+    }
     if (now - this.phaseStart > 4500 || distance > 30) this.hide()
   }
 }

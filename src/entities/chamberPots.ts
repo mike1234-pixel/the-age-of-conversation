@@ -2,6 +2,7 @@ import { CanvasTexture, Sprite, SpriteMaterial, type Scene } from "three"
 import { dialogue } from "../constants/dialogue"
 import { state } from "../state"
 import { playSplash } from "../audio/sfx"
+import { inside, isWalkable, johnsonsCourtYard } from "../levels/fleetStreet"
 
 interface Position {
   x: number
@@ -70,9 +71,10 @@ export class ChamberPots {
       !state.inConversation &&
       !state.gameComplete &&
       !state.dashActive &&
-      // Not by the time machine, and not in Johnson's Court
-      player.z < -12 &&
-      player.z > -155
+      // Only out of doors, not by the time machine, and not in Johnson's Court
+      isWalkable(player.x, player.z) &&
+      Math.hypot(player.x, player.z) > 14 &&
+      !inside(johnsonsCourtYard, player.x, player.z)
     )
   }
 

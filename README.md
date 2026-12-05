@@ -16,12 +16,12 @@ The Historian opens with a long monologue about coal smoke, horse manure, gilded
 From there you wander Fleet Street and meet its residents:
 
 - **The Rotund Gentleman** points out that Fleet Street is "a peculiar place, containing many platforms that must be vaulted over therein," and teaches you to jump.
-- **The Rotund Lady** made 50 splendid **plum puddings** for Dr Johnson, but "a ruinous cat" ran off with them and scattered them across town. Collecting them is your side quest. She also explains pointer lock controls in full period diction.
+- **The Rotund Lady** made 70 splendid **plum puddings** for Dr Johnson, but "a ruinous cat" ran off with them and scattered them across town. Collecting them is your side quest. She also explains pointer lock controls in full period diction.
 - **The Gentleman** would like to know your country of origin, as your dress is most peculiar.
 - **The Lady** paraphrases Jane Austen about forty years early.
 - **The Aristocrat** wants to tell you about his wig.
 
-At the far end of Fleet Street is **Johnson's Court**. It's guarded by **James Boswell**, who writes down everything and won't present you until you've recovered at least 40 puddings. Once he lets you in, Dr Johnson sets you six questions on his Dictionary, using genuine definitions. Wrong answers earn a Johnsonian put-down and another try, because nobody fails an edutainment game. Then you find out who scattered the puddings, Johnson eats every one of them, and the Historian presents you with a printable **Certificate of Achievement**.
+Fleet Street is laid out as it was in 1775, from Temple Bar to Ludgate Hill and St Paul's, with Chancery Lane, Fetter Lane, Whitefriars Street, Bride Lane, Shoe Lane and Fleet Market leading off it, and St Dunstan's clock and St Bride's steeple along the way. The streets are busy with passers-by, who will give you directions, and a compass in the corner always points the way to Dr Johnson. You can go inside the **Cheshire Cheese** (a low, dark chop-house with sawdust on the floor, settles, a fire and a bar), the **Bookseller's** (where the Spelling Bee is held), the **Grecian Coffee House**, a **printing house** with its hand presses, and Wren's **St Bride's Church**. Through a narrow passage on the north side of Fleet Street, close by the Cheshire Cheese in Wine Office Court, is **Johnson's Court**. Dr Johnson is at home in his parlour at No. 7. It's guarded by **James Boswell**, who writes down everything and won't present you until you've recovered at least 30 of the 70 puddings. Once he lets you in, Dr Johnson sets you six questions on his Dictionary, using genuine definitions. Wrong answers earn a Johnsonian put-down and another try, because nobody fails an edutainment game. Then you find out who scattered the puddings, Johnson eats every one of them, and the Historian presents you with a printable **Certificate of Achievement**.
 
 Along the way:
 - **The Aristocrat** can be flattered (carefully) out of a pudding.
@@ -80,9 +80,10 @@ npm run preview   # preview the production build
 src/
   main.ts                 Builds the scene from level data; the game loop
   levels/
-    fleetStreet.ts        Platforms, all 50 pudding positions, NPCs and patrol routes
+    fleetStreet.ts        Platforms, all 70 pudding positions, NPCs and patrol routes
   story/
     johnsonsCourt.ts      Boswell, Dr Johnson, Hodge, the quiz and the ending
+    interiors.ts          Going in and out of doors
     aristocrat.ts         The Flattery Duel
     timeMachine.ts        Time machine controls and codes
     journal.ts            From the Journal of James Boswell
@@ -100,8 +101,10 @@ src/
     renderer.ts           Pixel scale for the chunky low-res look
   entities/
     character.ts          Patrolling NPC sprites that stop to converse
-    johnsonsCourt.ts      The archway and court at the end of the street
-    house.ts              Houses and rows of houses lining the street
+    streets.ts            Lays the cobbles and lines every street and court with houses
+    door.ts               Street doors
+    rooms.ts              Dr Johnson's parlour and the Cheshire Cheese, inside
+    house.ts              A single house
     platform.ts           Textured, jumpable boxes
     plumPudding.ts        Collectible puddings
     spriteEntity.ts       Static scenery sprites (e.g. the time machine)

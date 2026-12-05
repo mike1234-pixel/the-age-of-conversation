@@ -686,24 +686,20 @@ body {
   }
 }
 
+/* Set like a newspaper masthead */
 .splash-publisher {
   margin: 0;
-  font-size: clamp(22px, 4vw, 38px);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(24px, 4.4vw, 44px);
   font-weight: bold;
-  letter-spacing: 0.2em;
-}
-
-.splash-tagline {
-  margin: -8px 0 8px;
-  color: #c9a74a;
-  font-size: 18px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
 }
 
 .splash-presents {
   margin: 0;
   color: #aaa;
-  font-size: 22px;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 24px;
   font-style: italic;
 }
 
@@ -721,16 +717,20 @@ body {
   padding: 16px;
 }
 
+/* The WordArt, in a bold, old-fashioned serif */
 .title-wordart {
   margin: 0;
+  font-family: "Bookman Old Style", "Book Antiqua", Palatino, "Palatino Linotype", Georgia, serif;
   font-size: clamp(36px, 7vw, 88px);
+  font-weight: bold;
+  letter-spacing: 0.01em;
   text-align: center;
 }
 
 .title-subtitle {
   margin: 8px 0 0;
   color: #fff;
-  font: italic bold clamp(20px, 3vw, 34px) Verdana, Tahoma, sans-serif;
+  font: italic bold clamp(20px, 3vw, 34px) "Bookman Old Style", "Book Antiqua", Palatino, "Palatino Linotype", Georgia, serif;
   text-align: center;
   text-shadow: 3px 3px 0 #000;
 }
@@ -1190,4 +1190,97 @@ body {
 
 .desktop-notice p {
   margin: 0;
+}
+
+/* ───────────── Going through a door ───────────── */
+
+.door-fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: door-fade-in 0.28s ease-in forwards;
+}
+
+.door-fade-out {
+  animation: door-fade-out 0.28s ease-out forwards;
+}
+
+@keyframes door-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes door-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ───────────── The compass ───────────── */
+
+/* Beside the "Did you know?" card, and below the PRESS E prompt */
+.compass {
+  position: fixed;
+  top: 72px;
+  right: calc(24px + min(400px, 100vw - 48px) + 16px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 1px 1px 0 #000;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #000;
+  pointer-events: none;
+}
+
+.compass[hidden] {
+  display: none;
+}
+
+.compass-dial {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5ecd0 55%, #d9c79a 100%);
+  border: 3px solid #8a6a2a;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.compass-arrow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a1f1f;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.compass-label strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.no-crt .compass {
+  filter: none;
+}
+
+.on-title .compass {
+  display: none;
 }

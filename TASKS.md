@@ -116,7 +116,7 @@ The wrapping that makes it read as a real CD-ROM.
 
 - [x] **CRT monitor effect** over the whole screen: scanlines, phosphor stripes, rounded glass and a faint flicker.
 - [x] **Larger sans-serif dialogue font.**
-- [x] **Fake publisher splash screen**: a spinning CD with "Knowledge Avalanche Interactive" and its slogan, "The Future of Learning, Today.™". A web search found no real company with that name.
+- [x] **Fake publisher splash screen**: a spinning CD with "The Times of the World on Sunday Scholastic Supplement" (the educational arm of a made-up Sunday newspaper). A web search found no real newspaper with that name.
 - [x] **"Installing" loading bar**: a blue installer screen driven by three.js's `DefaultLoadingManager`. It shows the files being "copied", rotating plain installer captions ("Copying files…", "Installing graphics…"), a minimum duration, and a final "Click here to begin" click, which also lets the browser start the music.
 - [x] **Title screen** over the live 3D street, with the camera drifting slowly above the rooftops and a menu:
   - **New Game**, **Continue** (only when a save exists), **Johnson's Dictionary**
@@ -209,3 +209,16 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 7. Title screen, loading bar and fact cards
 8. Pick from the extras: the Hint Line and Flattery Duel are good first choices, since they reuse what's already built
 9. Audio, polish and deployment
+
+## Milestone 7: The Real Fleet Street
+
+- [x] **Replace the single long street with a map of Fleet Street as it was in 1775.** Temple Bar in the west, then east to the Fleet valley (Fleet Market to the north, New Bridge Street to the south) and up Ludgate Hill to St Paul's.
+- [x] **Side streets and courts:** Chancery Lane, Inner Temple Lane, Fetter Lane, Whitefriars Street, Bride Lane, Shoe Lane, and Gough Square behind the north side. Each one has puddings in it. Houses are placed automatically along every street, with gaps where streets meet, and you can only walk where there are cobbles.
+- [x] **Johnson's Court** is now where it should be: down a covered passage on the north side of Fleet Street. It also connects through Gough Square to Wine Office Court, where the Cheshire Cheese is. Dr Johnson stands at his door, No. 7.
+- [x] **Landmarks:** St Dunstan-in-the-West with its clock and giants, St Bride's steeple, painted street-name boards on the corners, and named archways over the courts. The Historian explains St Dunstan's clock, St Bride's and No. 17 Gough Square (PRESS E TO LOOK AT).
+- [x] **A compass** in the corner always points the way to Dr Johnson, along the streets rather than through the houses.
+- [x] **Busier streets:** about thirty passers-by, reusing the existing sprites. Each has a remark about 1775 London, then gives directions to Johnson's Court.
+- [x] **Indoors:** Dr Johnson is now at home in his parlour, through the door of No. 7 (Boswell won't let you in until he's approved you). The Cheshire Cheese can be entered from Wine Office Court, with a Landlord, customers, and one pudding on a table.
+- [x] **More to go into:** the Bookseller's (the Spelling Bee moved inside, run by the Bookseller), the Grecian Coffee House, a printing house with two hand presses and cases of type, and St Bride's Church, with box pews, a pulpit and the altarpiece. Each has its own people and two puddings.
+- [x] **70 puddings, 30 needed.** Boswell now asks for 30. Twenty more puddings are scattered about the side streets, Ludgate Hill and the new rooms.
+

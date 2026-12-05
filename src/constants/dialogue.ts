@@ -11,6 +11,7 @@ export const dialogue = {
     "He is the creator of the first Dictionary of the English Language. A Giant of his time. By convening with Dr Johnson you will be prepared to flourish in your history exam tomorrow.",
     "Welcome to The Age of Conversation: Words, Wit & The City.",
     "Should you wish to converse with the inhabitants of this fair city, simply approach them and PRESS E TO CONVERSE.",
+    "Should you lose your way, consult the COMPASS in the corner of the screen. It will always point you towards Dr Johnson.",
     "Now go out and seek the acclaimed Dr, by USING THE ARROW KEYS OR WASD KEYS TO MOVE.",
   ],
   historianHints: {
@@ -20,23 +21,25 @@ export const dialogue = {
       "The good people of Fleet Street are a fount of knowledge. Approach them and PRESS E TO CONVERSE.",
       "Have you looked behind my TIME MACHINE? It is very easily overlooked.",
       "Johnson's Dictionary grows as you explore. PRESS J TO READ IT at any time.",
+      "Fleet Street has many lanes and courts leading off it. Puddings may be found in any of them.",
+      "Should you lose your way, the COMPASS in the corner of the screen will always point you towards Dr Johnson.",
     ],
     ready: [
-      "You have recovered enough puddings! Make haste to JOHNSON'S COURT, at the far end of Fleet Street, and speak to Mr Boswell.",
+      "You have recovered enough puddings! Make haste to JOHNSON'S COURT, through the narrow passage on the left-hand side of Fleet Street, a little beyond the bookseller's, and speak to Mr Boswell.",
     ],
     approved: [
-      "Mr Boswell has granted you an audience. Dr Johnson awaits you within JOHNSON'S COURT.",
+      "Mr Boswell has granted you an audience. Dr Johnson awaits you inside his house, No. 7 JOHNSON'S COURT.",
     ],
   },
   historianReminder: [
-    "Dr Johnson resides at the far end of Fleet Street, in JOHNSON'S COURT. Go forth! The examination waits for no man.",
+    "Dr Johnson resides in JOHNSON'S COURT, through a narrow passage on the left-hand side of Fleet Street. It may also be reached by way of Wine Office Court, beside the Cheshire Cheese. Go forth! The examination waits for no man.",
   ],
   // Each NPC has a list of conversations. Talking to them again moves on to
   // the next one, and the last one repeats.
   man: [
     ["Sir! Might I ask your country of origin? For your dress is most peculiar."],
     [
-      "I am told Dr Johnson takes his dinner at the Cheshire Cheese, near the far end of the street. Though I confess I have never seen him there myself.",
+      "I am told Dr Johnson takes his dinner at the Cheshire Cheese, in Wine Office Court. Though I confess I have never seen him there myself.",
     ],
   ],
   woman: [
@@ -57,13 +60,13 @@ export const dialogue = {
   ],
   rotundWoman: {
     first: [
-      "Good morning Sir. With great care, I assembled 50 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
+      "Good morning Sir. With great care, I assembled 70 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
       "Pray, observe your surroundings by ENABLING POINTER LOCK CONTROLS, simply CLICK ON THE GAME WINDOW and MOVE YOUR MOUSE. And permit me to offer a word of counsel Sir, you can PRESS THE ESC KEY TO DISABLE POINTER LOCK CONTROLS.",
     ],
     progress: (count: number) =>
       count >= PUDDINGS_REQUIRED
         ? [
-            `${count} puddings! The Doctor will be in raptures, Sir. You will find him at JOHNSON'S COURT, at the far end of Fleet Street. Mind Mr Boswell; he writes everything down.`,
+            `${count} puddings! The Doctor will be in raptures, Sir. You will find him at JOHNSON'S COURT, through the passage on the left-hand side of Fleet Street. Mind Mr Boswell; he writes everything down.`,
           ]
         : [
             `You have found ${count} of my puddings, Sir. I am told Mr Boswell will not admit anybody to the Doctor with fewer than ${PUDDINGS_REQUIRED}. He is a most particular gentleman.`,
@@ -123,11 +126,13 @@ export const dialogue = {
     ],
     approval: (count: number) => [
       `${count} puddings! Upon my word, Sir. The Doctor's appetite is equal to the task, I assure you.`,
-      "Pray, go through the arch into JOHNSON'S COURT, and PRESS E TO CONVERSE with the Doctor. Do not interrupt him. Do not contradict him. And mind the cat.",
+      "The Doctor is at home, Sir. Pray, go in at the door of No. 7, and PRESS E TO CONVERSE with him. Do not interrupt him. Do not contradict him. And mind the cat.",
     ],
     reminder: [
-      "The Doctor awaits you through the arch, Sir. I shall be listening. And writing.",
+      "The Doctor awaits you within, Sir. I shall be listening at the door. And writing.",
     ],
+    doorRefusal:
+      "SIR! You may not enter the Doctor's house unannounced! Kindly speak to ME first. I am standing just here. Writing.",
     intercept:
       "SIR! You may not approach the Doctor unannounced! Kindly speak to ME first. I am just outside the arch. Writing.",
   },

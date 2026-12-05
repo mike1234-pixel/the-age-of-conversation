@@ -2,6 +2,7 @@ import { INTERACT_DISTANCE } from "../constants/gameplay"
 import { state } from "../state"
 import { beginConversation, endConversation } from "../ui/dialogueBox"
 import { hideHint } from "../ui/notifications"
+import { clearKeys } from "./input"
 
 interface Position {
   x: number
@@ -20,6 +21,8 @@ interface Interactive {
   onInteract: () => Promise<void>
   /** Prompt wording, e.g. "CONVERSE WITH" or "USE" */
   verb: string
+  /** Doors and the like: freeze the player but open no dialogue box */
+  silent: boolean
 }
 
 const interactives: Interactive[] = []
@@ -46,9 +49,10 @@ const getPrompt = (): HTMLDivElement => {
 export const registerInteractive = (
   character: Interactable,
   onInteract: () => Promise<void>,
-  verb = "CONVERSE WITH"
+  verb = "CONVERSE WITH",
+  { silent = false }: { silent?: boolean } = {}
 ): void => {
-  interactives.push({ character, onInteract, verb })
+  interactives.push({ character, onInteract, verb, silent })
 }
 
 /** Runs a scripted conversation in the dialogue box, freezing the player */
@@ -100,7 +104,20 @@ export const setupInteractions = (): void => {
 
     // Don't let the same keypress also skip the first line of dialogue
     e.stopImmediatePropagation()
-    const { character, onInteract } = nearest
+    const { character, onInteract, silent } = nearest
+
+    if (silent) {
+      busy = true
+      getPrompt().hidden = true
+      hideHint()
+      state.inConversation = true
+      clearKeys()
+      onInteract().finally(() => {
+        state.inConversation = false
+        busy = false
+      })
+      return
+    }
     converse(onInteract).then(() => endListeners.forEach((listener) => listener(character)))
   })
 }

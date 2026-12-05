@@ -96,7 +96,7 @@ export const playWrong = (): void => {
 export const playBell = (volume = 1): void => {
   const level = sfxLevel() * volume
   if (level <= 0) return
-  const bell = new Audio("/assets/sfx/bell.mp3")
+  const bell = new Audio("assets/sfx/bell.mp3")
   bell.volume = Math.min(1, level)
   bell.play().catch(() => {})
 }
@@ -133,4 +133,13 @@ export const playArrival = (): void => {
   wobble.stop(now + 2.5)
 
   window.setTimeout(() => noiseHit("lowpass", 2500, 0.7, 0.8, 0.5, 200), 1900)
+}
+
+/** A heavy street door: the latch, and the door closing behind you */
+export const playDoor = (): void => {
+  noiseHit("bandpass", 2400, 4, 0.05, 0.25)
+  window.setTimeout(() => {
+    noiseHit("lowpass", 500, 0.8, 0.25, 0.5)
+    thump(80, 0.25, 0.5)
+  }, 380)
 }

@@ -1,11 +1,11 @@
 import type { Scene } from "three"
 import { loadArt, drawGentleman, loadOptionalTexture, type Art } from "../art/placeholders"
 import { Character } from "../entities/character"
-import { buildJohnsonsCourt, COURT_ARCH_Z } from "../entities/johnsonsCourt"
+import { johnsonsCourtCast as cast } from "../levels/fleetStreet"
 import { dialogue } from "../constants/dialogue"
 import { PUDDINGS_REQUIRED } from "../constants/gameplay"
 import { quiz } from "../constants/quiz"
-import { registerInteractive } from "../setup/interactions"
+import { converse, registerInteractive } from "../setup/interactions"
 import { state } from "../state"
 import { setPuddingCount } from "../ui/hud"
 import { askText, choose, narrate, say, wait, type Line } from "../ui/dialogueBox"
@@ -13,15 +13,19 @@ import { showCertificate, showNextDay } from "../ui/certificate"
 import { playBell, playCorrect, playWrong } from "../audio/sfx"
 import { startMinuet } from "../audio/music"
 
-const HISTORIAN_PORTRAIT = "/assets/sprites/historian.png"
+const HISTORIAN_PORTRAIT = "assets/sprites/historian.png"
 
-/** Builds the court, its residents, and everything that happens there */
-export const setupJohnsonsCourt = (scene: Scene): Character[] => {
-  buildJohnsonsCourt(scene)
+/**
+ * Sets up the people of Johnson's Court, and everything that happens there.
+ * Dr Johnson and Hodge are inside the house; Boswell is outside the door.
+ */
+export const setupJohnsonsCourt = (
+  scene: Scene
+): { characters: Character[]; mayEnterHouse: () => Promise<boolean> } => {
 
   const art = {
     johnson: loadArt(
-      "/assets/sprites/johnson.png",
+      "assets/sprites/johnson.png",
       drawGentleman({
         coat: "#5b3d24",
         waistcoat: "#4a3320",
@@ -32,7 +36,7 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
       })
     ),
     boswell: loadArt(
-      "/assets/sprites/boswell.png",
+      "assets/sprites/boswell.png",
       drawGentleman({
         coat: "#2f3e5c",
         waistcoat: "#8c2a24",
@@ -49,7 +53,7 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
     scene,
     name: "Mr Boswell",
     texture: art.boswell.texture,
-    position: { x: -3, y: 2, z: COURT_ARCH_Z + 4 },
+    position: { x: cast.boswell.x, y: 2, z: cast.boswell.z },
     scale: { x: 3, y: 3 },
   })
 
@@ -57,12 +61,12 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
     scene,
     name: "Dr Johnson",
     texture: art.johnson.texture,
-    position: { x: 0, y: 2.1, z: -172 },
+    position: { x: cast.johnson.x, y: 2.1, z: cast.johnson.z },
     scale: { x: 3.2, y: 3.2 },
   })
 
   // Hodge only appears once his sprite exists (see ART.md)
-  loadOptionalTexture("/assets/sprites/hodge.png").then((texture) => {
+  loadOptionalTexture("assets/sprites/hodge.png").then((texture) => {
     if (!texture) return
     // Keep the image's own proportions, with his feet on the cobbles
     const image = texture.image as { width: number; height: number }
@@ -72,7 +76,7 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
       scene,
       name: "Hodge",
       texture,
-      position: { x: 2.6, y: 0.5 + height / 2, z: -171 },
+      position: { x: cast.hodge.x, y: 0.5 + height / 2, z: cast.hodge.z },
       scale: { x: width, y: height },
     })
   })
@@ -169,7 +173,14 @@ export const setupJohnsonsCourt = (scene: Scene): Character[] => {
     showCertificate(result)
   })
 
-  return [boswell, johnson]
+  /** Boswell lets nobody into the house until he has approved them */
+  const mayEnterHouse = async () => {
+    if (state.boswellApproved) return true
+    await converse(() => say(line("boswell", dialogue.boswell.doorRefusal)))
+    return false
+  }
+
+  return { characters: [boswell, johnson], mayEnterHouse }
 }
 
 /** The puddings vanish one at a time, faster and faster */

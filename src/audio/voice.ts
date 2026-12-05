@@ -28,6 +28,12 @@ const profiles: Record<string, VoiceProfile> = {
   "The Street Urchin": { pitch: 1.7, rate: 1.15 },
 }
 
+/** Anyone without their own voice: ladies and women get a lady's voice */
+const defaultProfile = (speaker: string): VoiceProfile =>
+  /\b(lady|woman|madam)\b/i.test(speaker)
+    ? { pitch: /stout/i.test(speaker) ? 1.25 : 1.4, rate: 1.0, female: true }
+    : { pitch: /stout/i.test(speaker) ? 0.7 : 1, rate: /stout/i.test(speaker) ? 0.9 : 1 }
+
 const synth: SpeechSynthesis | null =
   typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null
 
@@ -54,7 +60,7 @@ export const speakLine = (speaker: string, text: string): void => {
   synth.cancel()
   if (!settings.voices || settings.muted) return
 
-  const profile = profiles[speaker] ?? { pitch: 1, rate: 1 }
+  const profile = profiles[speaker] ?? defaultProfile(speaker)
   const utterance = new SpeechSynthesisUtterance(text)
   const voice = pickVoice(profile.female)
   if (voice) utterance.voice = voice

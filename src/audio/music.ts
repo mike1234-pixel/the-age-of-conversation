@@ -9,7 +9,7 @@ let handel: HTMLAudioElement | null = null
 /** Starts the main theme. Must be called from a user gesture. */
 export const startMusic = (): void => {
   if (!handel) {
-    handel = new Audio("/assets/music/handel-arrival-of-the-queen-of-sheba.mp3")
+    handel = new Audio("assets/music/handel-arrival-of-the-queen-of-sheba.mp3")
     handel.loop = true
   }
   handel.volume = musicLevel()

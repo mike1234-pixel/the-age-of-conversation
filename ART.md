@@ -91,5 +91,5 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 - **Badges and small print**:
   - a starburst reading "Over 40 Dictionary Words!"
   - "Ages 8 and up" and "Windows® 95 CD-ROM" in a strip along the bottom
-  - the Knowledge Avalanche Interactive logo (a rainbow compact disc) with "The Future of Learning, Today.™"
+  - the Times of the World on Sunday Scholastic Supplement logo (a rainbow compact disc)
 - Played straight: it should look like something a parent would buy in good faith.

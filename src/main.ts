@@ -45,7 +45,7 @@ import {
 import { PUDDINGS_REQUIRED } from "./constants/gameplay"
 import { sayAll, type Line } from "./ui/dialogueBox"
 import { checkCollision } from "./physics/checkCollision"
-import { platforms, streetWidth } from "./constants/environment"
+import { isObstructed, platforms } from "./constants/environment"
 import { PUDDINGS_TOTAL } from "./constants/gameplay"
 import { setPuddingCount } from "./ui/hud"
 import { Character } from "./entities/character"
@@ -53,21 +53,43 @@ import { getCameraRelativeMovement } from "./physics/getCameraRelativeMovement"
 import { applyGravity } from "./physics/applyGravity"
 import { dialogue } from "./constants/dialogue"
 import { PlumPudding } from "./entities/plumPudding"
-import { HouseRow } from "./entities/house"
+import { buildStreets } from "./entities/streets"
+import { Spot } from "./entities/spot"
 import { SpriteEntity } from "./entities/spriteEntity"
 import { TextureLoader, Vector3, type Texture } from "three"
 import { state } from "./state"
 import {
-  ground,
-  houseRows,
+  archways,
+  crowdSpecs,
+  FLEET_STREET_HALF_WIDTH,
+  interiorAt,
+  interiors,
+  johnsonsCourtCast,
+  routeToJohnson,
+  bookseller,
+  indoorPeople,
+  groundStyle,
+  landmarkSpots,
+  nameBoards,
   npcSpecs,
   platformSpecs,
   puddingPositions,
+  reservedGround,
   shopSigns,
+  ST_DUNSTANS,
+  streetList,
   TEMPLE_BAR_Z,
   type NpcSpec,
 } from "./levels/fleetStreet"
-import { buildShopSigns, buildStPauls, buildTempleBar } from "./entities/landmarks"
+import {
+  buildArchways,
+  buildNameBoards,
+  buildShopSigns,
+  buildStBrides,
+  buildStDunstans,
+  buildStPauls,
+  buildTempleBar,
+} from "./entities/landmarks"
 import { ChamberPots } from "./entities/chamberPots"
 import { loadOptionalTexture } from "./art/placeholders"
 import { setupJohnsonsCourt } from "./story/johnsonsCourt"
@@ -88,6 +110,9 @@ import {
 } from "./constants/extras"
 import { HodgeSightings } from "./story/hodgeSightings"
 import { setupPauseMenu } from "./ui/pause"
+import { createCompass } from "./ui/compass"
+import { setupInteriors } from "./story/interiors"
+import { crowdDirections, crowdLines } from "./constants/crowd"
 import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
 import { startMinuet } from "./audio/music"
@@ -106,32 +131,31 @@ setupInteractions()
 
 // Textures (preload textures for better performance)
 const loader = new TextureLoader()
-const cobblesTexture = loader.load("/assets/textures/cobbles.png")
-const woodTexture = loader.load("/assets/textures/wood.jpg")
-const HISTORIAN_PORTRAIT = "/assets/sprites/historian.png"
+const cobblesTexture = loader.load("assets/textures/cobbles.png")
+const woodTexture = loader.load("assets/textures/wood.jpg")
+const HISTORIAN_PORTRAIT = "assets/sprites/historian.png"
 const historianTexture = loader.load(HISTORIAN_PORTRAIT)
-const timeMachineTexture = loader.load("/assets/sprites/time-machine.png")
+const timeMachineTexture = loader.load("assets/sprites/time-machine.png")
 
-// Fleet Street
-new Platform(scene, { ...ground, texture: cobblesTexture })
+// Fleet Street and the streets and courts off it
+buildStreets(scene, streetList, {
+  cobbles: cobblesTexture,
+  ...groundStyle,
+  reserved: reservedGround,
+})
 
 for (const spec of platformSpecs) {
   new Platform(scene, { ...spec, texture: woodTexture })
 }
 
-for (const side of ["left", "right"] as const) {
-  new HouseRow({
-    scene,
-    ...houseRows,
-    startX: side === "left" ? -streetWidth / 2 : streetWidth / 2,
-    side,
-  })
-}
-
 // Landmarks
 buildTempleBar(scene, TEMPLE_BAR_Z)
-buildStPauls(scene, -330)
+buildStPauls(scene, -335)
+buildStDunstans(scene, ST_DUNSTANS)
+buildStBrides(scene, 27, -178)
 buildShopSigns(scene, shopSigns)
+buildNameBoards(scene, nameBoards)
+buildArchways(scene, archways, FLEET_STREET_HALF_WIDTH)
 
 const chamberPots = new ChamberPots(scene)
 
@@ -169,6 +193,17 @@ registerInteractive(historian, () => sayAll(historianLines(dialogue.historianRem
 
 const npcs: Character[] = []
 
+/** Many people share a sprite, so each texture is only loaded once */
+const textures = new Map<string, Texture>()
+const textureFor = (path: string): Texture => {
+  let texture = textures.get(path)
+  if (!texture) {
+    texture = loader.load(path)
+    textures.set(path, texture)
+  }
+  return texture
+}
+
 const addNpc = (spec: NpcSpec, texture: Texture) => {
   const npc = new Character({
     scene,
@@ -204,14 +239,68 @@ for (const spec of npcSpecs) {
   if (spec.optional) {
     loadOptionalTexture(spec.sprite).then((texture) => texture && addNpc(spec, texture))
   } else {
-    addNpc(spec, loader.load(spec.sprite))
+    addNpc(spec, textureFor(spec.sprite))
   }
 }
 
-npcs.push(...setupJohnsonsCourt(scene))
+const johnsonsCourt = setupJohnsonsCourt(scene)
+npcs.push(...johnsonsCourt.characters)
 
-// The Bookseller's shop door, under the BOOKSELLER & STATIONER sign
-setupSpellingBee({ x: -7.5, y: 2.5, z: -76 })
+// Dr Johnson's house and the Cheshire Cheese
+const updateInteriors = setupInteriors(scene, camera, {
+  johnsonsHouse: johnsonsCourt.mayEnterHouse,
+})
+
+// Passers-by, in the streets and in the Cheshire Cheese
+crowdSpecs.forEach((spec, i) =>
+  addNpc(
+    {
+      ...spec,
+      conversations: [
+        [crowdLines[i % crowdLines.length]],
+        [crowdDirections[i % crowdDirections.length]],
+      ],
+    },
+    textureFor(spec.sprite)
+  )
+)
+for (const spec of indoorPeople) addNpc(spec, textureFor(spec.sprite))
+
+const compass = createCompass()
+
+// The Bookseller, in his shop, runs the Spelling Bee. He uses his own
+// sprite if there is one (see ART.md), or a gentleman's.
+{
+  let portrait = bookseller.fallbackSprite
+  const character = new Character({
+    scene,
+    name: "the Bookseller",
+    texture: textureFor(portrait),
+    position: bookseller.position,
+    scale: { x: 3, y: 3 },
+  })
+  loadOptionalTexture(bookseller.sprite).then((texture) => {
+    if (!texture) return
+    character.sprite.material.map = texture
+    portrait = bookseller.sprite
+  })
+  npcs.push(character)
+  let chats = 0
+  setupSpellingBee(
+    character,
+    () => portrait,
+    () => dialogue.bookseller[chats++ % dialogue.bookseller.length]
+  )
+}
+
+// Places of interest, explained by the Historian
+for (const spot of landmarkSpots) {
+  registerInteractive(
+    new Spot(spot.name, spot.position),
+    () => sayAll(historianLines(spot.lines)),
+    "LOOK AT"
+  )
+}
 
 const anachronismHunt = new AnachronismHunt(scene, (found) => {
   showHint(HISTORIAN_PORTRAIT, anachronismFound(found.name))
@@ -470,7 +559,7 @@ const applyCode = (code: string): string | null => {
       restoreWords(dictionaryEntries.map((entry) => entry.word))
       break
     case "HODGE": {
-      const hodge = loader.load("/assets/sprites/hodge.png")
+      const hodge = loader.load("assets/sprites/hodge.png")
       for (const character of [historian, ...npcs]) character.sprite.material.map = hodge
       break
     }
@@ -534,6 +623,26 @@ const playMovementSounds = (moving: boolean) => {
   wasAirborne = !grounded
 }
 
+// ── The compass ──────────────────────────────────────────
+
+const updateCompass = () => {
+  if (!state.introductorySpeechComplete || state.gameComplete) return compass.hide()
+  const { x, z } = camera.position
+  const room = interiorAt(x, z)
+  if (room === "johnsonsHouse") {
+    compass.update(camera, johnsonsCourtCast.johnson, johnsonsCourtCast.johnson)
+    return
+  }
+  // In any other room, measure from its street door
+  const from = room ? interiors[room].streetDoor : { x, z }
+  const { johnsonsHouse } = interiors
+  const door = johnsonsHouse.streetDoor
+  compass.update(camera, routeToJohnson(x, z), {
+    x: door.x + (x - from.x),
+    z: door.z + (z - from.z),
+  })
+}
+
 // ── Animation loop ───────────────────────────────────────
 
 /** Before the game starts, the camera wanders slowly up the street */
@@ -568,12 +677,16 @@ function animate(): void {
   let moving = false
   if (!state.inConversation && !state.gameComplete) {
     const move = getCameraRelativeMovement(keys, playerPhysics.speed, camera)
-    const newPos = camera.position.clone().add(move)
-
-    if (checkCollision(newPos)) {
-      moving = move.lengthSq() > 0
-      camera.position.x = newPos.x
-      camera.position.z = newPos.z
+    // If the way ahead is blocked, slide along the wall instead
+    for (const step of [move, new Vector3(move.x, 0, 0), new Vector3(0, 0, move.z)]) {
+      if (step.lengthSq() === 0) continue
+      const newPos = camera.position.clone().add(step)
+      if (checkCollision(newPos) && !isObstructed(newPos.x, newPos.z)) {
+        moving = true
+        camera.position.x = newPos.x
+        camera.position.z = newPos.z
+        break
+      }
     }
   }
 
@@ -591,6 +704,8 @@ function animate(): void {
   updatePopQuiz(playerPosition)
 
   updateInteractions(playerPosition)
+  updateInteriors()
+  updateCompass()
 
   maybeShowHint()
 
