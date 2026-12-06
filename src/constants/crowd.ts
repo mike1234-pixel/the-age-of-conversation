@@ -166,3 +166,23 @@ export const stDunstans = {
     ["The giants above our clock strike the hours with their clubs, Sir. People come from all over London to watch them."],
   ],
 }
+
+export const stPauls = {
+  canon: [
+    [
+      "Welcome to the Cathedral Church of St Paul, Sir. Sir Christopher Wren began it in 1675, after the Great Fire destroyed the old cathedral, and it was finished in 1710.",
+      "He lived to see his son set the last stone on the lantern, at the very top of the dome.",
+    ],
+    [
+      "The paintings in the dome are by Sir James Thornhill, Sir. They show the life of St Paul, painted in browns and greys to look like carved stone.",
+      "Climb the stair to the WHISPERING GALLERY. Whisper against the wall, and you will be heard on the far side of the dome.",
+    ],
+    [
+      "The organ was built by Father Smith, and its case was carved by Mr Grinling Gibbons, as were the stalls in the quire.",
+      "Two years ago Sir Joshua Reynolds and the gentlemen of the Royal Academy offered to paint pictures for the cathedral, without charge. The Bishop of London would not allow it.",
+    ],
+    [
+      "Sir Christopher lies in the crypt below us. His tablet reads: LECTOR, SI MONUMENTUM REQUIRIS, CIRCUMSPICE. Reader, if you seek his monument, look around you.",
+    ],
+  ],
+}

@@ -37,7 +37,7 @@ import {
   sawdustTexture,
   windowTexture,
 } from "../art/interiorTextures"
-import type { InteriorKey, InteriorSpec } from "../levels/fleetStreet"
+import type { InteriorSpec } from "../levels/fleetStreet"
 
 /** The top of the floor, the same height as the cobbles outside */
 const FLOOR = 0.5
@@ -51,7 +51,7 @@ const scaleUvs = (geometry: BufferGeometry, x: number, y: number) => {
  * No lighting in this game, so each face of a box gets a slightly different
  * tint to fake some depth. Box face order: +x, -x, +y, -y, +z, -z
  */
-const shaded = (color: number, map?: Texture): MeshBasicMaterial[] =>
+export const shaded = (color: number, map?: Texture): MeshBasicMaterial[] =>
   [0.8, 0.8, 1.0, 0.55, 0.9, 0.9].map((shade) => {
     const material = new MeshBasicMaterial({ color, map })
     material.color.multiplyScalar(shade)
@@ -69,7 +69,7 @@ const planeAngle: Record<Facing, number> = {
 }
 
 /** Helpers for furnishing a room, in world coordinates with y measured up from the floor */
-class Furnisher {
+export class Furnisher {
   private scene: Scene
   constructor(scene: Scene) {
     this.scene = scene
@@ -983,16 +983,4 @@ export const buildStDunstansInside = (scene: Scene, spec: InteriorSpec): (() => 
     }
   }
   return () => {}
-}
-
-/** Builds each room's furniture; returns its per-frame update */
-export const roomBuilders: Record<InteriorKey, (scene: Scene, spec: InteriorSpec) => () => void> = {
-  johnsonsHouse: buildJohnsonsParlour,
-  cheshireCheese: buildCheshireCheese,
-  bookseller: buildBookseller,
-  coffeeHouse: buildCoffeeHouse,
-  printer: buildPrinter,
-  stBrides: buildStBridesInside,
-  oldBailey: buildOldBailey,
-  stDunstans: buildStDunstansInside,
 }

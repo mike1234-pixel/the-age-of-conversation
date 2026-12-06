@@ -1,7 +1,7 @@
 import type { Patrol } from "../entities/character"
 import { dialogue } from "../constants/dialogue"
 import { state } from "../state"
-import { bookshop, church, coffeeHouse, printer, stDunstans, tavern } from "../constants/crowd"
+import { bookshop, church, coffeeHouse, printer, stDunstans, stPauls, tavern } from "../constants/crowd"
 
 export interface Position {
   x: number
@@ -260,6 +260,17 @@ export const interiors = {
     exit: { name: "Bride Lane", x: 618, z: -176.6 },
     door: { colour: 0x2a2622, sign: "ST BRIDE'S CHURCH" },
   },
+  stPauls: {
+    name: "St Paul's Cathedral",
+    // The cross-shaped church: nave, transepts, quire and apse fit in this box
+    floor: { x0: 960, x1: 1040, z0: -1135, z1: -1000 },
+    height: 22,
+    streetDoor: { x: 0, z: -310, facing: "+z" },
+    inside: { x: 1000, z: -1001.6, yaw: 0 },
+    outside: { x: 0, z: -307.6, yaw: Math.PI },
+    exit: { name: "Ludgate Hill", x: 1000, z: -1000.6 },
+    door: { colour: 0x2a2622, scale: 1.6 },
+  },
   stDunstans: {
     name: "St Dunstan-in-the-West",
     floor: { x0: 700, x1: 722, z0: 14, z1: 26 },
@@ -419,6 +430,42 @@ export const platformSpecs: PlatformSpec[] = [
   ...ludgateCrates,
 ]
 
+/**
+ * St Paul's, inside. Local coordinates run from the west door (0, 0)
+ * eastwards to -z; the dome stands over the crossing.
+ */
+export const stPaulsPlan = {
+  origin: { x: 1000, z: -1000 },
+  /** Half the width of the nave and quire */
+  naveHalf: 15,
+  /** Half the length of the transepts, end to end */
+  transeptHalf: 40,
+  crossing: { z0: -85, z1: -55, centre: -70 },
+  quireEnd: -120,
+  /** The walls rise this high; the dome above */
+  wallHeight: 22,
+  dome: { radius: 14.5 },
+  /** The Whispering Gallery: a ring round the base of the dome */
+  gallery: { radius: 13.6, top: 22.5 },
+  /** The spiral stair up to the gallery, in the north transept */
+  stair: { x: -18.5, z: -64, radius: 3, steps: 16 },
+}
+
+/** A pudding on the far side of the Whispering Gallery from the stair */
+const stPaulsPudding: Position[] = (() => {
+  const { origin, crossing, gallery, stair } = stPaulsPlan
+  const dx = stair.x
+  const dz = stair.z - crossing.centre
+  const length = Math.hypot(dx, dz)
+  return [
+    {
+      x: origin.x - (dx / length) * gallery.radius,
+      y: gallery.top + 0.5,
+      z: origin.z + crossing.centre - (dz / length) * gallery.radius,
+    },
+  ]
+})()
+
 export const puddingPositions: Position[] = [
   // Near the time machine
   ...line({ x: 0, y: 1, z: -15 }, { x: 6, y: 1, z: -15 }, 5),
@@ -464,7 +511,6 @@ export const puddingPositions: Position[] = [
   onTop(fleetMarketStalls[0]),
   { x: 55, y: 1, z: -208 }, // New Bridge Street
   onTop(ludgateCrates[1]), // Ludgate Hill
-  { x: -4, y: 1, z: -270 },
 
   // Indoors
   { x: 506.8, y: 1.9, z: -78.9 }, // the Bookseller's: on the new publications
@@ -477,6 +523,7 @@ export const puddingPositions: Position[] = [
   { x: 624.5, y: 1, z: -195 }, // and by the pews
   { x: 657, y: 2.05, z: -238.6 }, // the Old Bailey: produced in evidence
   { x: 720.8, y: 1, z: 15.2 }, // St Dunstan's: beside the font
+  ...stPaulsPudding, // St Paul's: round the Whispering Gallery
 ]
 
 export const npcSpecs: NpcSpec[] = [
@@ -587,6 +634,9 @@ export const shopSigns: ShopSign[] = [
 ]
 
 // ── The crowd ────────────────────────────────────────────
+
+/** The clergy, in all the churches */
+const VICAR = "assets/sprites/vicar.png"
 
 const passerBy = {
   gentleman: { name: "a Gentleman", sprite: "assets/sprites/man.png" },
@@ -705,17 +755,24 @@ export const indoorPeople: NpcSpec[] = [
   },
   // St Dunstan's
   {
-    name: "the Sexton",
-    sprite: passerBy.gentleman.sprite,
+    name: "the Vicar",
+    sprite: VICAR,
     position: { x: 712, y: 2, z: 20 },
     conversations: stDunstans.sexton,
   },
   // St Bride's
   {
-    name: "the Verger",
-    sprite: passerBy.gentleman.sprite,
+    name: "the Vicar",
+    sprite: VICAR,
     position: { x: 618, y: 2, z: -192 },
     conversations: church.verger,
+  },
+  // St Paul's
+  {
+    name: "the Canon",
+    sprite: VICAR,
+    position: { x: 1003, y: 2, z: -1048 },
+    conversations: stPauls.canon,
   },
   { ...passerBy.stoutLady, position: { x: 622.6, y: 2, z: -178.6 }, conversations: church.worshipper },
 ]

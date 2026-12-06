@@ -702,7 +702,8 @@ function animate(): void {
     for (const step of [move, new Vector3(move.x, 0, 0), new Vector3(0, 0, move.z)]) {
       if (step.lengthSq() === 0) continue
       const newPos = camera.position.clone().add(step)
-      if (checkCollision(newPos) && !isObstructed(newPos.x, newPos.z)) {
+      const feet = newPos.y - playerPhysics.height
+      if (checkCollision(newPos) && !isObstructed(newPos.x, newPos.z, feet)) {
         moving = true
         camera.position.x = newPos.x
         camera.position.z = newPos.z

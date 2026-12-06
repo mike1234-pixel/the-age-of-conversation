@@ -1,6 +1,6 @@
 import type { PerspectiveCamera, Scene } from "three"
 import { interiors, type Edge, type InteriorKey, type InteriorSpec } from "../levels/fleetStreet"
-import { roomBuilders } from "../entities/rooms"
+import { roomBuilders } from "../entities/roomBuilders"
 import { buildDoor, buildWayOut } from "../entities/door"
 import { playerPhysics } from "../constants/playerPhysics"
 import { playDoor } from "../audio/sfx"
