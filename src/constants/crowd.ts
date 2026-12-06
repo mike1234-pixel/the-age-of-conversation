@@ -186,3 +186,11 @@ export const stPauls = {
     ],
   ],
 }
+
+/** What the passers-by say once every pudding has been found, and the fireworks have gone up */
+export const crowdAfterFireworks: string[] = [
+  "Did you see the fireworks, Sir? Rockets over St Paul's! They say it was in honour of somebody who found a great many puddings.",
+  "I have not seen such fireworks since the Royal Fireworks in the Green Park, Sir, in the year 'forty-nine. Mr Handel wrote the music.",
+  "The whole street came out to see the fireworks. My wife says they were finer than Vauxhall.",
+  "They say a young gentleman found every one of Dr Johnson's plum puddings. Every one! There ought to be a statue.",
+]

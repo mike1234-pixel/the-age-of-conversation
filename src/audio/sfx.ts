@@ -211,3 +211,38 @@ export const playFail = (): void => {
     tone("sawtooth", frequency, t + at, length, 0.1, slide)
   }
 }
+
+/** A grand fanfare, for a great achievement: a rising call, then a long chord */
+export const playGrandFanfare = (): void => {
+  const a = audio()
+  if (!a) return
+  const t = a.ctx.currentTime + 0.05
+  const G4 = 392, C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5, D5 = 587.33, B4 = 493.88
+  const tune: [number, number, number][] = [
+    [G4, 0, 0.14], [C5, 0.15, 0.14], [E5, 0.3, 0.14], [G5, 0.45, 0.4],
+    [E5, 0.9, 0.14], [G5, 1.05, 0.7],
+    [D5, 1.85, 0.14], [B4, 2.0, 0.14], [D5, 2.15, 0.14], [G5, 2.3, 0.4],
+    [E5, 2.75, 0.14], [G5, 2.9, 0.14], [C6, 3.05, 1.6],
+  ]
+  for (const [frequency, at, length] of tune) {
+    tone("square", frequency, t + at, length, 0.08)
+    tone("triangle", frequency * 2, t + at, length, 0.04)
+  }
+  for (const frequency of [C5 / 2, E5 / 2, G5 / 2, C5]) tone("triangle", frequency, t + 3.05, 1.6, 0.07)
+}
+
+/** A firework: the whistle of the rocket going up, then the bang and crackle */
+export const playFirework = (distance = 1): void => {
+  const a = audio()
+  if (!a) return
+  const t = a.ctx.currentTime
+  const level = 0.5 / Math.max(1, distance)
+  tone("sine", 900, t, 0.7, 0.03 * level * 2, 2200)
+  window.setTimeout(() => {
+    noiseHit("lowpass", 900, 0.7, 0.7, level)
+    thump(55, 0.5, level)
+    for (let i = 0; i < 6; i++) {
+      window.setTimeout(() => noiseHit("highpass", 3000 + Math.random() * 2000, 1, 0.05, level * 0.35), 150 + i * 70 + Math.random() * 60)
+    }
+  }, 750)
+}

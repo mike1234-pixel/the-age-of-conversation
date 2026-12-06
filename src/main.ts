@@ -6,6 +6,7 @@ import { setupScene } from "./setup/scene"
 import { setupCamera } from "./setup/camera"
 import {
   converse,
+  interactWith,
   onConversationEnd,
   registerInteractive,
   setupInteractions,
@@ -115,9 +116,10 @@ import { HodgeSightings } from "./story/hodgeSightings"
 import { setupPauseMenu } from "./ui/pause"
 import { createCompass } from "./ui/compass"
 import { showAlert } from "./ui/alert"
+import { Fireworks } from "./story/fireworks"
 import { setupInteriors } from "./story/interiors"
 import { setupOldBailey } from "./story/oldBailey"
-import { crowdDirections, crowdLines } from "./constants/crowd"
+import { crowdAfterFireworks, crowdDirections, crowdLines } from "./constants/crowd"
 import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
 import { startMinuet } from "./audio/music"
@@ -240,6 +242,18 @@ const addNpc = (spec: NpcSpec, texture: Texture) => {
 
   addAmbusher(npc, speaker, spec.sprite)
   npcs.push(npc)
+  if (spec.greets) greeters.push(npc)
+}
+
+/** People who hail the player as they come near, the first time */
+const greeters: Character[] = []
+const GREET_DISTANCE = 4.5
+const updateGreeters = (player: { x: number; y: number; z: number }) => {
+  for (const [i, npc] of greeters.entries()) {
+    if (npc.distanceTo(player) > GREET_DISTANCE) continue
+    if (interactWith(npc)) greeters.splice(i, 1)
+    return
+  }
 }
 
 for (const spec of npcSpecs) {
@@ -263,9 +277,13 @@ crowdSpecs.forEach((spec, i) =>
   addNpc(
     {
       ...spec,
+      // Once every pudding is found, everybody is talking about the fireworks
       conversations: [
-        [crowdLines[i % crowdLines.length]],
-        [crowdDirections[i % crowdDirections.length]],
+        () => (allPuddingsCelebrated ? [crowdAfterFireworks[i % crowdAfterFireworks.length]] : [crowdLines[i % crowdLines.length]]),
+        () =>
+          allPuddingsCelebrated
+            ? [crowdAfterFireworks[(i + 1) % crowdAfterFireworks.length]]
+            : [crowdDirections[i % crowdDirections.length]],
       ],
     },
     textureFor(spec.sprite)
@@ -349,12 +367,20 @@ const persist = () => {
 /** Set when the player first has enough puddings; shown once they're free */
 let enoughPuddingsAlertDue = false
 let enoughPuddingsAlertShown = false
+/** And when they have every last one */
+let allPuddingsDue = false
+let allPuddingsCelebrated = false
+const fireworks = new Fireworks(scene, camera)
 
 const onPuddingCollected = () => {
   const count = state.plumPuddingCount
   if (count >= PUDDINGS_REQUIRED && !enoughPuddingsAlertShown && !state.boswellApproved) {
     enoughPuddingsAlertShown = true
     enoughPuddingsAlertDue = true
+  }
+  if (count >= PUDDINGS_TOTAL && !allPuddingsCelebrated) {
+    allPuddingsCelebrated = true
+    allPuddingsDue = true
   }
   if (count % PUDDINGS_PER_FACT === 0) {
     showFactCard(facts[(count / PUDDINGS_PER_FACT - 1) % facts.length])
@@ -430,6 +456,7 @@ const continueGame = () => {
   if (saved.aristocratFlattered) state.plumPuddingCount++
   setPuddingCount(state.plumPuddingCount)
   enoughPuddingsAlertShown = state.plumPuddingCount >= PUDDINGS_REQUIRED
+  allPuddingsCelebrated = state.plumPuddingCount >= PUDDINGS_TOTAL
   restoreWords(saved.dictionary)
   anachronismHunt.restore(saved.anachronisms)
   state.introductorySpeechComplete = true
@@ -725,6 +752,7 @@ function animate(): void {
   hodgeSightings.update(playerPosition, camera)
   updatePopQuiz(playerPosition)
 
+  if (state.introductorySpeechComplete) updateGreeters(playerPosition)
   updateInteractions(playerPosition)
   updateInteriors()
   updateCompass()
@@ -735,7 +763,12 @@ function animate(): void {
     enoughPuddingsAlertDue = false
     hideHint()
     showAlert(alerts.enoughPuddings(PUDDINGS_REQUIRED))
+  } else if (allPuddingsDue && !state.inConversation && !state.gameComplete) {
+    allPuddingsDue = false
+    hideHint()
+    showAlert(alerts.allPuddings(PUDDINGS_TOTAL)).then(() => fireworks.start(60))
   }
+  fireworks.update()
 
   renderer.render(scene, camera)
 }

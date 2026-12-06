@@ -31,6 +31,8 @@ export interface NpcSpec {
   scale?: number
   /** Only appears once its sprite exists (see ART.md) */
   optional?: boolean
+  /** Speaks to the player the first time they come near, without PRESS E */
+  greets?: boolean
 }
 
 
@@ -468,31 +470,29 @@ const stPaulsPudding: Position[] = (() => {
 
 export const puddingPositions: Position[] = [
   // Near the time machine
-  ...line({ x: 0, y: 1, z: -15 }, { x: 6, y: 1, z: -15 }, 5),
+  ...line({ x: 0, y: 1, z: -15 }, { x: 6, y: 1, z: -15 }, 2),
   { x: -4, y: 4.5, z: 3 },
-  { x: -6, y: 4.5, z: 3 },
-  ...stairs.map(onTop),
+  ...stairs.filter((_, i) => i % 2 === 1).map(onTop),
   // Behind you, towards Temple Bar
-  ...line({ x: -3, y: 1, z: 15 }, { x: 3, y: 1, z: 15 }, 2),
+  { x: 0, y: 1, z: 15 },
   // Up the street
-  ...line({ x: 0, y: 1, z: -22 }, { x: 0, y: 1, z: -48 }, 3),
-  ...marketStalls.map(onTop),
-  ...floatingHops.map(onTop),
+  { x: 0, y: 1, z: -35 },
+  ...marketStalls.filter((_, i) => i !== 0).map(onTop),
+  ...floatingHops.filter((_, i) => i % 2 === 1).map(onTop),
   { x: -4, y: 12, z: -68 }, // a leap of faith
   { x: 6, y: 1, z: -80 },
-  ...crates.map(onTop),
+  onTop(crates[1]),
   onTop(cart),
-  // (The 70th pudding is the one the Aristocrat is sitting on)
+  // (The 50th pudding is the one the Aristocrat is sitting on)
   { x: 0, y: 1, z: -98 },
-  ...line({ x: -2, y: 5, z: -120 }, { x: 2, y: 5, z: -120 }, 3),
+  { x: 0, y: 5, z: -120 },
 
   // The side streets
-  ...line({ x: -22, y: 1, z: 70 }, { x: -52, y: 1, z: 70 }, 3), // Chancery Lane
+  { x: -37, y: 1, z: 70 }, // Chancery Lane
   { x: 26, y: 1, z: 78 }, // Inner Temple Lane
   onTop(fetterLaneBarrels[1]),
   { x: -66, y: 1, z: -50 }, // the far end of Fetter Lane
-  { x: 40, y: 1, z: -70 }, // Whitefriars Street
-  { x: 56, y: 1, z: -70 },
+  { x: 56, y: 1, z: -70 }, // Whitefriars Street
   { x: -55, y: 1, z: -145 }, // Gough Square
   { x: -55, y: 1, z: -133 },
   { x: 36, y: 1, z: -165 }, // Bride Lane
@@ -503,7 +503,6 @@ export const puddingPositions: Position[] = [
 
   // Further afield
   { x: -66, y: 1, z: 70 }, // the far end of Chancery Lane
-  { x: 24, y: 1, z: -70 }, // Whitefriars Street
   { x: -36, y: 1, z: -116 }, // Johnson's Court
   { x: -48, y: 1, z: -148 }, // Gough Square
   { x: -30, y: 1, z: -140 }, // Wine Office Court
@@ -551,19 +550,20 @@ export const npcSpecs: NpcSpec[] = [
   {
     name: "the Rotund Gentleman",
     sprite: "assets/sprites/rotund-man.png",
-    position: { x: 8, y: 2, z: -5 },
+    // In plain view, straight ahead as you set off. He hails you as you come up.
+    position: { x: -2.5, y: 2, z: -7 },
     conversations: dialogue.rotundMan,
-    patrol: { axis: "z", min: -8, max: -2, speed: 0.01 },
+    greets: true,
   },
   {
     name: "the Rotund Lady",
     sprite: "assets/sprites/rotund-woman.png",
-    position: { x: -8, y: 2, z: -7 },
+    position: { x: -5, y: 2, z: -11 },
     conversations: [
       dialogue.rotundWoman.first,
       () => dialogue.rotundWoman.progress(state.plumPuddingCount),
     ],
-    patrol: { axis: "x", min: -8, max: -3, speed: 0.03 },
+    patrol: { axis: "x", min: -6, max: -2, speed: 0.02 },
   },
 
   // These appear once their sprites exist (see ART.md)

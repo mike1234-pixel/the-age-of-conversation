@@ -1,7 +1,7 @@
 import { button, createWindow, element } from "./win"
 import { clearKeys } from "../setup/input"
 import { state } from "../state"
-import { playFail, playSuccess } from "../audio/sfx"
+import { playFail, playGrandFanfare, playSuccess } from "../audio/sfx"
 
 export interface AlertOptions {
   title: string
@@ -10,8 +10,8 @@ export interface AlertOptions {
   body: (string | string[])[]
   /** A big line at the bottom, e.g. "BEHIND YOU" */
   footer?: string
-  /** Good news gets a fanfare; bad news a buzzer */
-  sound: "success" | "fail"
+  /** Good news gets a fanfare (a grand one for the greatest news); bad news a buzzer */
+  sound: "success" | "grand" | "fail"
 }
 
 const LOCKED_MS = 3000
@@ -27,6 +27,7 @@ export const showAlert = ({ title, heading, body, footer, sound }: AlertOptions)
     clearKeys()
     document.exitPointerLock?.()
     if (sound === "success") playSuccess()
+    else if (sound === "grand") playGrandFanfare()
     else playFail()
 
     const content = element("div", "alert-content")

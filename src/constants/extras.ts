@@ -303,6 +303,17 @@ export const alerts = {
       "If you lose your way, follow the COMPASS in the corner of the screen. You may continue to collect puddings if you wish.",
     ],
   }),
+  allPuddings: (total: number) => ({
+    title: "CONGRATULATIONS",
+    sound: "grand" as const,
+    heading: `You have recovered all ${total} plum puddings!`,
+    body: [
+      "Every last one of Dr Johnson's PLUM PUDDINGS has been recovered from the streets of London. Not one has been left behind.",
+      "In honour of this remarkable achievement, a display of FIREWORKS will now be given over the City, such as may be seen at the pleasure gardens of Vauxhall and Ranelagh. Go out of doors and LOOK UP!",
+      "Your Certificate of Achievement will be awarded WITH SPECIAL DISTINCTION.",
+    ],
+    footer: "★ ALL PLUM PUDDINGS RECOVERED ★",
+  }),
   boswellFirst: (count: number, required: number) => ({
     title: "ACCESS DENIED",
     sound: "fail" as const,

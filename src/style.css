@@ -1401,3 +1401,51 @@ body {
     animation: none;
   }
 }
+
+/* ───────────── All the plum puddings ───────────── */
+
+.certificate-distinction {
+  margin: 10px auto;
+  padding: 6px 18px;
+  display: inline-block;
+  border: 3px double #b8923a;
+  color: #8a6a10;
+  font: bold italic 22px Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.certificate-distinction span {
+  font-size: 15px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seal-gold {
+  background: radial-gradient(circle, #ffe680 0%, #d4af37 60%, #9a7a1a 100%);
+  color: #4a3400;
+  box-shadow: 0 0 0 4px #d4af37, 0 0 18px rgba(212, 175, 55, 0.8);
+}
+
+/* The Gold Certificate, for every pudding recovered */
+.certificate-gold {
+  border-color: #d4af37;
+  outline-color: #9a7a1a;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+    linear-gradient(135deg, #fff4c2 0%, #f3d77a 45%, #fff0b0 60%, #e9c65a 100%);
+  box-shadow: 0 0 0 6px #fff4c2, 0 0 0 10px #d4af37, 0 0 40px rgba(212, 175, 55, 0.6);
+}
+
+.certificate-gold .wordart {
+  background: linear-gradient(#fff6c8, #d4af37 45%, #8a6a10);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(2px 2px 0 #6a4a00);
+}
+
+@media print {
+  .certificate-gold {
+    box-shadow: none;
+  }
+}

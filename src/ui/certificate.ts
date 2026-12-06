@@ -52,13 +52,15 @@ export const showCertificate = (result: Result): void => {
 
   const overlay = document.createElement("div")
   overlay.className = "certificate-overlay"
+  /** Every pudding recovered: the certificate is awarded in gold */
+  const gold = result.puddings >= PUDDINGS_TOTAL
   overlay.innerHTML = `
-    <div class="certificate print-target">
+    <div class="certificate print-target${gold ? " certificate-gold" : ""}">
       <span class="clipart clipart-tl" aria-hidden="true">📜</span>
       <span class="clipart clipart-tr" aria-hidden="true">🎓</span>
       <span class="clipart clipart-bl" aria-hidden="true">✒️</span>
       <span class="clipart clipart-br" aria-hidden="true">🍮</span>
-      <h1 class="wordart">Certificate of Achievement</h1>
+      <h1 class="wordart">${gold ? "Gold Certificate of Achievement" : "Certificate of Achievement"}</h1>
       <p class="certificate-subtitle">The Age of Conversation: Words, Wit, &amp; The City (1996)</p>
       <p>This is to certify that</p>
       <p class="certificate-name">${escape(result.name)}</p>
@@ -67,11 +69,16 @@ export const showCertificate = (result: Result): void => {
       and did converse with</p>
       <p class="certificate-johnson">Dr Samuel Johnson</p>
       <p>answering <strong>${result.score} of ${result.questions}</strong> questions correctly at the first attempt.</p>
+      ${
+        gold
+          ? `<p class="certificate-distinction">★ With Special Distinction ★<br /><span>Every plum pudding recovered</span></p>`
+          : ""
+      }
       <p class="certificate-grade">History Exam Result: <strong>${grade}</strong></p>
       <p class="certificate-note">${note}</p>
       <div class="certificate-footer">
         <div class="signature"><span class="signature-scrawl">The Historian</span><span>Signed</span></div>
-        <div class="seal">Officially<br />Certified<br />★</div>
+        <div class="seal${gold ? " seal-gold" : ""}">Officially<br />Certified<br />★</div>
         <div class="signature"><span>${date}</span><span>Date</span></div>
       </div>
     </div>

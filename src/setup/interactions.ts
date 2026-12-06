@@ -97,6 +97,35 @@ export const updateInteractions = (player: Position): void => {
   }
 }
 
+/** Runs an interaction, just as if the player had pressed E */
+const run = ({ character, onInteract, silent }: Interactive) => {
+  if (silent) {
+    busy = true
+    getPrompt().hidden = true
+    hideHint()
+    state.inConversation = true
+    clearKeys()
+    onInteract().finally(() => {
+      state.inConversation = false
+      busy = false
+    })
+    return
+  }
+  converse(onInteract).then(() => endListeners.forEach((listener) => listener(character)))
+}
+
+/**
+ * Starts a conversation with this character without waiting for PRESS E,
+ * e.g. when someone hails the player as they walk up.
+ * @returns false if the player is busy, so it can be tried again later
+ */
+export const interactWith = (character: Interactable): boolean => {
+  const interactive = interactives.find((i) => i.character === character)
+  if (!interactive || !canInteract()) return false
+  run(interactive)
+  return true
+}
+
 export const setupInteractions = (): void => {
   window.addEventListener("keydown", (e) => {
     if (e.key.toLowerCase() !== "e" || e.repeat) return
@@ -104,20 +133,6 @@ export const setupInteractions = (): void => {
 
     // Don't let the same keypress also skip the first line of dialogue
     e.stopImmediatePropagation()
-    const { character, onInteract, silent } = nearest
-
-    if (silent) {
-      busy = true
-      getPrompt().hidden = true
-      hideHint()
-      state.inConversation = true
-      clearKeys()
-      onInteract().finally(() => {
-        state.inConversation = false
-        busy = false
-      })
-      return
-    }
-    converse(onInteract).then(() => endListeners.forEach((listener) => listener(character)))
+    run(nearest)
   })
 }

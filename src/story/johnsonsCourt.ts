@@ -3,7 +3,7 @@ import { loadArt, drawGentleman, loadOptionalTexture, type Art } from "../art/pl
 import { Character } from "../entities/character"
 import { johnsonsCourtCast as cast } from "../levels/fleetStreet"
 import { dialogue } from "../constants/dialogue"
-import { PUDDINGS_REQUIRED } from "../constants/gameplay"
+import { PUDDINGS_REQUIRED, PUDDINGS_TOTAL } from "../constants/gameplay"
 import { quiz } from "../constants/quiz"
 import { converse, registerInteractive } from "../setup/interactions"
 import { state } from "../state"
@@ -161,6 +161,11 @@ export const setupJohnsonsCourt = (
     const puddings = state.plumPuddingCount
 
     await say(line("johnson", j.puddingsDemand))
+    if (puddings >= PUDDINGS_TOTAL) {
+      playCorrect()
+      await sayAll("johnson", j.allPuddings(PUDDINGS_TOTAL))
+      await say(line("boswell", "I have written it down, Sir. Every word."))
+    }
     narrate(line("johnson", j.puddingsEating))
     await eatPuddings(puddings)
     await sayAll("johnson", j.puddingsEaten)

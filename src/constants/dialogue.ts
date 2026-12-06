@@ -1,4 +1,4 @@
-import { PUDDINGS_REQUIRED } from "./gameplay"
+import { PUDDINGS_REQUIRED, PUDDINGS_TOTAL } from "./gameplay"
 
 export const dialogue = {
   historian: [
@@ -60,11 +60,16 @@ export const dialogue = {
   ],
   rotundWoman: {
     first: [
-      "Good morning Sir. With great care, I assembled 70 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
+      "Good morning Sir. With great care, I assembled 50 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
       "Pray, observe your surroundings by ENABLING POINTER LOCK CONTROLS, simply CLICK ON THE GAME WINDOW and MOVE YOUR MOUSE. And permit me to offer a word of counsel Sir, you can PRESS THE ESC KEY TO DISABLE POINTER LOCK CONTROLS.",
     ],
     progress: (count: number) =>
-      count >= PUDDINGS_REQUIRED
+      count >= PUDDINGS_TOTAL
+        ? [
+            `ALL ${PUDDINGS_TOTAL} of my puddings, Sir! Every single one! I never thought to see them all again.`,
+            "You have a true eye for a pudding, Sir. I shall tell everybody in Fleet Street. Now make haste to JOHNSON'S COURT, before the Doctor's dinner goes cold.",
+          ]
+        : count >= PUDDINGS_REQUIRED
         ? [
             `${count} puddings! The Doctor will be in raptures, Sir. You will find him at JOHNSON'S COURT, through the passage on the left-hand side of Fleet Street. Mind Mr Boswell; he writes everything down.`,
           ]
@@ -182,6 +187,12 @@ export const dialogue = {
       "Sir, a man who answers thus would answer anything. Again, and with less invention.",
     ],
     puddingsDemand: "Enough. You have earned your examination. Now, Sir. THE PUDDINGS.",
+    /** Said only to a visitor who has brought every last pudding */
+    allPuddings: (total: number) => [
+      `Upon my word. ${total}. Every pudding that was lost, Sir, recovered and returned. Not one missing.`,
+      "Sir, most men begin a task with vigour and abandon it with relief. I spent nine years upon my Dictionary, and I know what it is to finish a thing. You have finished this one.",
+      "Mr Boswell! Write this down. Write that the young gentleman did his work completely. It is the rarest thing in London.",
+    ],
     puddingsEating: "Dr Johnson is eating the puddings. Please wait...",
     puddingsEaten: [
       "Ah. Excellent puddings. A man seldom thinks with more earnestness of anything than he does of his dinner.",
