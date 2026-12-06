@@ -12,6 +12,8 @@ import { askText, choose, narrate, say, wait, type Line } from "../ui/dialogueBo
 import { showCertificate, showNextDay } from "../ui/certificate"
 import { playBell, playCorrect, playWrong } from "../audio/sfx"
 import { startMinuet } from "../audio/music"
+import { showAlert } from "../ui/alert"
+import { alerts } from "../constants/extras"
 
 const HISTORIAN_PORTRAIT = "assets/sprites/historian.png"
 
@@ -177,6 +179,7 @@ export const setupJohnsonsCourt = (
   const mayEnterHouse = async () => {
     if (state.boswellApproved) return true
     await converse(() => say(line("boswell", dialogue.boswell.doorRefusal)))
+    await showAlert(alerts.boswellFirst(state.plumPuddingCount, PUDDINGS_REQUIRED))
     return false
   }
 

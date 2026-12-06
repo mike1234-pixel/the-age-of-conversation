@@ -102,6 +102,7 @@ import { setupSpellingBee } from "./minigames/spellingBee"
 import { addAmbusher, updatePopQuiz } from "./minigames/popQuiz"
 import { DictionaryDash, type DashResult } from "./minigames/dictionaryDash"
 import {
+  alerts,
   anachronismFound,
   cheats,
   desktopNotice,
@@ -111,6 +112,7 @@ import {
 import { HodgeSightings } from "./story/hodgeSightings"
 import { setupPauseMenu } from "./ui/pause"
 import { createCompass } from "./ui/compass"
+import { showAlert } from "./ui/alert"
 import { setupInteriors } from "./story/interiors"
 import { crowdDirections, crowdLines } from "./constants/crowd"
 import { createWindow, element } from "./ui/win"
@@ -336,8 +338,16 @@ const persist = () => {
   toast("💾 Saving game…", 1400)
 }
 
+/** Set when the player first has enough puddings; shown once they're free */
+let enoughPuddingsAlertDue = false
+let enoughPuddingsAlertShown = false
+
 const onPuddingCollected = () => {
   const count = state.plumPuddingCount
+  if (count >= PUDDINGS_REQUIRED && !enoughPuddingsAlertShown && !state.boswellApproved) {
+    enoughPuddingsAlertShown = true
+    enoughPuddingsAlertDue = true
+  }
   if (count % PUDDINGS_PER_FACT === 0) {
     showFactCard(facts[(count / PUDDINGS_PER_FACT - 1) % facts.length])
   }
@@ -411,6 +421,7 @@ const continueGame = () => {
   state.aristocratFlattered = saved.aristocratFlattered
   if (saved.aristocratFlattered) state.plumPuddingCount++
   setPuddingCount(state.plumPuddingCount)
+  enoughPuddingsAlertShown = state.plumPuddingCount >= PUDDINGS_REQUIRED
   restoreWords(saved.dictionary)
   anachronismHunt.restore(saved.anachronisms)
   state.introductorySpeechComplete = true
@@ -637,10 +648,12 @@ const updateCompass = () => {
   const from = room ? interiors[room].streetDoor : { x, z }
   const { johnsonsHouse } = interiors
   const door = johnsonsHouse.streetDoor
-  compass.update(camera, routeToJohnson(x, z), {
-    x: door.x + (x - from.x),
-    z: door.z + (z - from.z),
-  })
+  compass.update(
+    camera,
+    routeToJohnson(x, z),
+    { x: door.x + (x - from.x), z: door.z + (z - from.z) },
+    "At his door."
+  )
 }
 
 // ── Animation loop ───────────────────────────────────────
@@ -708,6 +721,12 @@ function animate(): void {
   updateCompass()
 
   maybeShowHint()
+
+  if (enoughPuddingsAlertDue && !state.inConversation && !state.gameComplete) {
+    enoughPuddingsAlertDue = false
+    hideHint()
+    showAlert(alerts.enoughPuddings(PUDDINGS_REQUIRED))
+  }
 
   renderer.render(scene, camera)
 }

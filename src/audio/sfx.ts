@@ -143,3 +143,71 @@ export const playDoor = (): void => {
     thump(80, 0.25, 0.5)
   }, 380)
 }
+
+/** A synthesised note: an oscillator with a quick attack and a decay */
+const tone = (
+  type: OscillatorType,
+  frequency: number,
+  start: number,
+  length: number,
+  level: number,
+  slideTo?: number
+) => {
+  const a = audio()
+  if (!a) return
+  const { ctx, sfxBus } = a
+  const osc = ctx.createOscillator()
+  osc.type = type
+  osc.frequency.setValueAtTime(frequency, start)
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, start + length)
+  const filter = ctx.createBiquadFilter()
+  filter.type = "lowpass"
+  filter.frequency.value = 3200
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(level, start + 0.015)
+  gain.gain.setValueAtTime(level, start + length * 0.7)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length)
+  osc.connect(filter).connect(gain).connect(sfxBus)
+  osc.start(start)
+  osc.stop(start + length + 0.05)
+}
+
+const NOTE: Record<string, number> = {
+  C5: 523.25, E5: 659.25, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, E6: 1318.5, G6: 1568,
+  C4: 261.63, E4: 329.63, G4: 392,
+}
+
+/** A bright little fanfare, for good news */
+export const playSuccess = (): void => {
+  const a = audio()
+  if (!a) return
+  const t = a.ctx.currentTime + 0.05
+  const tune: [string, number, number][] = [
+    ["C5", 0, 0.12], ["E5", 0.12, 0.12], ["G5", 0.24, 0.12], ["C6", 0.36, 0.24],
+    ["G5", 0.62, 0.12], ["C6", 0.76, 0.9],
+  ]
+  for (const [note, at, length] of tune) {
+    tone("square", NOTE[note], t + at, length, 0.09)
+    tone("triangle", NOTE[note] * 2, t + at, length, 0.05)
+  }
+  // The final chord underneath
+  for (const note of ["C4", "E4", "G4"]) tone("triangle", NOTE[note], t + 0.76, 0.9, 0.08)
+}
+
+/** A rude buzzer, then three falling notes, for being refused */
+export const playFail = (): void => {
+  const a = audio()
+  if (!a) return
+  const t = a.ctx.currentTime + 0.05
+  tone("square", 98, t, 0.35, 0.12)
+  tone("sawtooth", 104, t, 0.35, 0.08)
+  const falling: [number, number, number, number?][] = [
+    [233.08, 0.5, 0.28],
+    [220, 0.8, 0.28],
+    [207.65, 1.1, 0.9, 185],
+  ]
+  for (const [frequency, at, length, slide] of falling) {
+    tone("sawtooth", frequency, t + at, length, 0.1, slide)
+  }
+}

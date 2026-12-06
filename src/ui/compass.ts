@@ -21,9 +21,15 @@ export const createCompass = () => {
   return {
     /**
      * @param waypoint - The next place to head for
-     * @param destination - Dr Johnson himself, for the distance
+     * @param destination - Dr Johnson himself, or his door, for the distance
+     * @param arrived - Shown on reaching the destination
      */
-    update(camera: Camera, waypoint: { x: number; z: number }, destination: { x: number; z: number }) {
+    update(
+      camera: Camera,
+      waypoint: { x: number; z: number },
+      destination: { x: number; z: number },
+      arrived = "He is here."
+    ) {
       root.hidden = false
       camera.getWorldDirection(forward)
       const dx = waypoint.x - camera.position.x
@@ -35,7 +41,7 @@ export const createCompass = () => {
       arrow.style.transform = `rotate(${angle}rad)`
 
       const yards = Math.hypot(destination.x - camera.position.x, destination.z - camera.position.z)
-      distance.textContent = yards < 5 ? "He is here." : `${Math.round(yards)} yards`
+      distance.textContent = yards < 5 ? arrived : `${Math.round(yards)} yards`
     },
     hide() {
       root.hidden = true

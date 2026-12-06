@@ -283,3 +283,37 @@ export const desktopNotice = {
   text: "The Age of Conversation requires a keyboard and mouse.",
   button: "Continue Anyway",
 }
+
+// ── Urgent alerts ────────────────────────────────────────
+
+export const alerts = {
+  enoughPuddings: (required: number) => ({
+    title: "IMPORTANT MESSAGE",
+    sound: "success" as const,
+    heading: `Congratulations! You have collected ${required} plum puddings!`,
+    body: [
+      "You now have enough PLUM PUDDINGS to be presented to DR SAMUEL JOHNSON. You must find him at once.",
+      "HOW TO FIND DR JOHNSON:",
+      [
+        "Return to FLEET STREET.",
+        "Walk towards ST PAUL'S CATHEDRAL and look on your LEFT for a narrow passage with the sign JOHNSON'S COURT. It is between the BOOKSELLER'S and the CHESHIRE CHEESE.",
+        "Go through the passage into the court and PRESS E TO CONVERSE with MR BOSWELL.",
+        "Then PRESS E at the green door of No. 7 to ENTER DR JOHNSON'S HOUSE.",
+      ],
+      "If you lose your way, follow the COMPASS in the corner of the screen. You may continue to collect puddings if you wish.",
+    ],
+  }),
+  boswellFirst: (count: number, required: number) => ({
+    title: "ACCESS DENIED",
+    sound: "fail" as const,
+    heading: "You must speak to Mr Boswell first!",
+    body: [
+      "Dr Johnson does not receive visitors unannounced. MR BOSWELL must present you.",
+      "TURN AROUND and PRESS E TO CONVERSE with MR BOSWELL.",
+      count >= required
+        ? `You have ${count} PLUM PUDDINGS, which is enough.`
+        : `He will not present you until you have collected at least ${required} PLUM PUDDINGS. You have ${count}.`,
+    ],
+    footer: "▼ MR BOSWELL IS BEHIND YOU ▼",
+  }),
+}

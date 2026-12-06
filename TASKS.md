@@ -221,4 +221,5 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 - [x] **Indoors:** Dr Johnson is now at home in his parlour, through the door of No. 7 (Boswell won't let you in until he's approved you). The Cheshire Cheese can be entered from Wine Office Court, with a Landlord, customers, and one pudding on a table.
 - [x] **More to go into:** the Bookseller's (the Spelling Bee moved inside, run by the Bookseller), the Grecian Coffee House, a printing house with two hand presses and cases of type, and St Bride's Church, with box pews, a pulpit and the altarpiece. Each has its own people and two puddings.
 - [x] **70 puddings, 30 needed.** Boswell now asks for 30. Twenty more puddings are scattered about the side streets, Ludgate Hill and the new rooms.
+- [x] **Urgent popups.** At 30 puddings, a flashing, shaking IMPORTANT MESSAGE with a fanfare explains step by step how to find Dr Johnson (once per game). Trying his door before Boswell has presented you gives ACCESS DENIED, a buzzer, and MR BOSWELL IS BEHIND YOU. Both freeze the game, and OK stays locked for three seconds.
 
