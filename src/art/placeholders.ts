@@ -1,4 +1,4 @@
-import { CanvasTexture, ImageLoader, TextureLoader, type Texture } from "three"
+import { CanvasTexture, ImageLoader, LoadingManager, TextureLoader, type Texture } from "three"
 
 /**
  * Character art that starts life as a crude canvas stand-in and is replaced by
@@ -170,8 +170,14 @@ export const drawGentleman =
  * Loads a sprite only if the file exists. Optional characters use this so they
  * simply don't appear until their art has been made. See ART.md.
  */
+/**
+ * Optional art is looked for quietly: it has its own loading manager, so it
+ * never appears in the installer's list of files being copied, or holds it up.
+ */
+const optionalArt = new LoadingManager()
+
 export const loadOptionalTexture = (path: string): Promise<Texture | null> =>
-  new TextureLoader().loadAsync(path).catch(() => null)
+  new TextureLoader(optionalArt).loadAsync(path).catch(() => null)
 
 interface SignOptions {
   background?: string

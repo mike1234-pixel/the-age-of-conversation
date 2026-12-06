@@ -2,6 +2,7 @@ import type { Vector3 } from "three"
 import { playerPhysics } from "../constants/playerPhysics"
 import { platforms } from "../constants/environment"
 
+/** True if there is something to stand on below this position */
 export const checkCollision = (position: Vector3): boolean => {
   for (const platform of platforms) {
     const px = platform.position.x
@@ -13,13 +14,9 @@ export const checkCollision = (position: Vector3): boolean => {
     const insideX = position.x >= px - hw && position.x <= px + hw
     const insideZ = position.z >= pz - hd && position.z <= pz + hd
 
-    // Only consider collision if falling onto the platform
-    if (
-      insideX &&
-      insideZ &&
-      playerPhysics.yVelocity <= 0 &&
-      position.y - playerPhysics.height >= py
-    ) {
+    // There is ground (or a platform) somewhere below the player's feet.
+    // This holds whether rising or falling, so you can move while jumping.
+    if (insideX && insideZ && position.y - playerPhysics.height >= py - 0.001) {
       return true
     }
   }

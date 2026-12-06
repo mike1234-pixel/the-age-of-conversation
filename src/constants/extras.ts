@@ -298,7 +298,7 @@ export const alerts = {
         "Return to FLEET STREET.",
         "Walk towards ST PAUL'S CATHEDRAL and look on your LEFT for a narrow passage with the sign JOHNSON'S COURT. It is between the BOOKSELLER'S and the CHESHIRE CHEESE.",
         "Go through the passage into the court and PRESS E TO CONVERSE with MR BOSWELL.",
-        "Then PRESS E at the green door of No. 7 to ENTER DR JOHNSON'S HOUSE.",
+        "Then walk in at the green door of No. 7, into DR JOHNSON'S HOUSE.",
       ],
       "If you lose your way, follow the COMPASS in the corner of the screen. You may continue to collect puddings if you wish.",
     ],

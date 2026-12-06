@@ -1,7 +1,7 @@
 import type { Patrol } from "../entities/character"
 import { dialogue } from "../constants/dialogue"
 import { state } from "../state"
-import { bookshop, church, coffeeHouse, printer, tavern } from "../constants/crowd"
+import { bookshop, church, coffeeHouse, printer, stDunstans, tavern } from "../constants/crowd"
 
 export interface Position {
   x: number
@@ -131,6 +131,7 @@ export const streets = {
   },
   brideLane: { name: "Bride Lane", rect: south(-168, -162, 32) },
   shoeLane: { name: "Shoe Lane", rect: north(-182, -174, 62) },
+  oldBailey: { name: "Old Bailey", rect: north(-243, -235, 34) },
 } satisfies Record<string, StreetSpec>
 
 export const streetList: StreetSpec[] = Object.values(streets)
@@ -141,7 +142,9 @@ export const isWalkable = (x: number, z: number): boolean =>
 
 /** Ground taken by landmarks, where no ordinary houses are built */
 export const ST_DUNSTANS: Rect = { x0: -20, x1: -8, z0: 12, z1: 28 }
-export const reservedGround: Rect[] = [ST_DUNSTANS]
+/** The Sessions House, Old Bailey, facing on to Ludgate Hill */
+export const SESSIONS_HOUSE: Rect = { x0: -26, x1: -8, z0: -235, z1: -216 }
+export const reservedGround: Rect[] = [ST_DUNSTANS, SESSIONS_HOUSE]
 
 /** Covered passages through the houses, with a name over the entrance */
 export const archways: { label: string; street: Rect; side: "north" | "south" }[] = [
@@ -171,6 +174,7 @@ export const nameBoards: NameBoard[] = [
   { label: "FLEET MARKET", x: -30, z: -216, facing: "+z" },
   { label: "LUDGATE HILL", x: -11, z: -216, facing: "+z" },
   { label: "NEW BRIDGE STREET", x: 30, z: -216, facing: "+z" },
+  { label: "OLD BAILEY", x: -W, z: -245.5, facing: "+x" },
 ]
 
 // ── Indoors ──────────────────────────────────────────────
@@ -178,7 +182,7 @@ export const nameBoards: NameBoard[] = [
 // you there and back.
 
 export interface InteriorSpec {
-  /** Shown in the prompt: PRESS E TO ENTER ... */
+  /** The building's name */
   name: string
   floor: Rect
   height: number
@@ -191,7 +195,7 @@ export interface InteriorSpec {
   /** The way out, inside the room */
   exit: { name: string; x: number; z: number }
   /** How the street door looks */
-  door: { colour: number; number?: string; sign?: string }
+  door: { colour: number; number?: string; sign?: string; scale?: number }
 }
 
 // Yaw: 0 looks east (-z), π/2 north (-x), -π/2 south (+x), π west (+z)
@@ -255,6 +259,26 @@ export const interiors = {
     outside: { x: 27, z: -166.5, yaw: Math.PI },
     exit: { name: "Bride Lane", x: 618, z: -176.6 },
     door: { colour: 0x2a2622, sign: "ST BRIDE'S CHURCH" },
+  },
+  stDunstans: {
+    name: "St Dunstan-in-the-West",
+    floor: { x0: 700, x1: 722, z0: 14, z1: 26 },
+    height: 9,
+    streetDoor: { x: -8, z: 25, facing: "+x" },
+    inside: { x: 720.5, z: 20, yaw: Math.PI / 2 },
+    outside: { x: -6.5, z: 25, yaw: -Math.PI / 2 },
+    exit: { name: "Fleet Street", x: 721.6, z: 20 },
+    door: { colour: 0x3a2414, scale: 1.15 },
+  },
+  oldBailey: {
+    name: "the Sessions House, Old Bailey",
+    floor: { x0: 650, x1: 666, z0: -248, z1: -230 },
+    height: 7,
+    streetDoor: { x: -7.6, z: -225.5, facing: "+x" },
+    inside: { x: 664.5, z: -239, yaw: Math.PI / 2 },
+    outside: { x: -5.8, z: -225.5, yaw: -Math.PI / 2 },
+    exit: { name: "Ludgate Hill", x: 665.6, z: -239 },
+    door: { colour: 0x2a2622, scale: 1.25 },
   },
 } satisfies Record<string, InteriorSpec>
 
@@ -431,7 +455,6 @@ export const puddingPositions: Position[] = [
   { x: 436, y: 1.9, z: -132 },
 
   // Further afield
-  { x: 0, y: 1, z: 88 }, // under Temple Bar
   { x: -66, y: 1, z: 70 }, // the far end of Chancery Lane
   { x: 24, y: 1, z: -70 }, // Whitefriars Street
   { x: -36, y: 1, z: -116 }, // Johnson's Court
@@ -442,7 +465,6 @@ export const puddingPositions: Position[] = [
   { x: 55, y: 1, z: -208 }, // New Bridge Street
   onTop(ludgateCrates[1]), // Ludgate Hill
   { x: -4, y: 1, z: -270 },
-  { x: 0, y: 1, z: -295 },
 
   // Indoors
   { x: 506.8, y: 1.9, z: -78.9 }, // the Bookseller's: on the new publications
@@ -453,6 +475,8 @@ export const puddingPositions: Position[] = [
   { x: 582, y: 1.9, z: -129 }, // and on a ream of paper
   { x: 618, y: 1, z: -197.5 }, // St Bride's: before the altar
   { x: 624.5, y: 1, z: -195 }, // and by the pews
+  { x: 657, y: 2.05, z: -238.6 }, // the Old Bailey: produced in evidence
+  { x: 720.8, y: 1, z: 15.2 }, // St Dunstan's: beside the font
 ]
 
 export const npcSpecs: NpcSpec[] = [
@@ -679,6 +703,13 @@ export const indoorPeople: NpcSpec[] = [
     position: { x: 572, y: 2, z: -124 },
     conversations: printer.compositor,
   },
+  // St Dunstan's
+  {
+    name: "the Sexton",
+    sprite: passerBy.gentleman.sprite,
+    position: { x: 712, y: 2, z: 20 },
+    conversations: stDunstans.sexton,
+  },
   // St Bride's
   {
     name: "the Verger",
@@ -694,4 +725,17 @@ export const bookseller = {
   sprite: "assets/sprites/bookseller.png",
   fallbackSprite: passerBy.gentleman.sprite,
   position: { x: 502.2, y: 2, z: -76 },
+}
+
+/** The court at the Old Bailey: the Judge, the prisoner, a witness and the jury */
+export const courtCast = {
+  judge: { name: "the Judge", sprite: passerBy.fashionable.sprite, position: { x: 651.8, y: 3.5, z: -239 } },
+  prisoner: { name: "the Prisoner", sprite: passerBy.stoutLady.sprite, position: { x: 660.7, y: 2.6, z: -243.4 } },
+  witness: { name: "the Pastry Cook", sprite: passerBy.stoutGentleman.sprite, position: { x: 655.4, y: 3.0, z: -245.7 } },
+  jurymen: [
+    { x: 655.2, z: -231.6, sprite: passerBy.gentleman.sprite },
+    { x: 657.4, z: -231.6, sprite: passerBy.stoutGentleman.sprite },
+    { x: 659.6, z: -231.6, sprite: passerBy.gentleman.sprite },
+    { x: 661.8, z: -231.6, sprite: passerBy.stoutGentleman.sprite },
+  ],
 }

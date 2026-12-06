@@ -1,12 +1,12 @@
 import type { PerspectiveCamera, Scene } from "three"
-import { interiors, type InteriorKey, type InteriorSpec } from "../levels/fleetStreet"
+import { interiors, type Edge, type InteriorKey, type InteriorSpec } from "../levels/fleetStreet"
 import { roomBuilders } from "../entities/rooms"
-import { buildDoor } from "../entities/door"
-import { Spot } from "../entities/spot"
-import { registerInteractive } from "../setup/interactions"
+import { buildDoor, buildWayOut } from "../entities/door"
 import { playerPhysics } from "../constants/playerPhysics"
 import { playDoor } from "../audio/sfx"
 import { wait } from "../ui/dialogueBox"
+import { hideHint } from "../ui/notifications"
+import { state } from "../state"
 
 type Place = { x: number; z: number; yaw: number }
 
@@ -29,44 +29,118 @@ const goThrough = async (camera: PerspectiveCamera, to: Place): Promise<void> =>
   fade.remove()
 }
 
-/** The point just in front of a door, where the player stands to use it */
-const inFrontOf = ({ x, z, facing }: InteriorSpec["streetDoor"]) => ({
-  x: x + (facing === "+x" ? 1 : facing === "-x" ? -1 : 0),
-  y: EYE_HEIGHT,
-  z: z + (facing === "+z" ? 1 : facing === "-z" ? -1 : 0),
-})
+const outward: Record<Edge, [number, number]> = {
+  "+x": [1, 0],
+  "-x": [-1, 0],
+  "+z": [0, 1],
+  "-z": [0, -1],
+}
 
 /**
- * Builds the rooms you can go into, and their doors.
+ * The space just in front of a door: walk into it and you go through.
+ * @param wall - The point on the wall where the door is
+ * @param facing - The way the door faces
+ */
+const doorway = (wall: { x: number; z: number }, facing: Edge, width: number) => {
+  const [ox, oz] = outward[facing]
+  return (x: number, z: number) => {
+    const dx = x - wall.x
+    const dz = z - wall.z
+    const along = dx * ox + dz * oz // how far out from the wall
+    const across = Math.abs(dx * oz - dz * ox) // how far along the wall from the door
+    return along > -0.8 && along < 1.0 && across < width / 2
+  }
+}
+
+/** A door you go through by walking into it */
+interface Threshold {
+  isIn: (x: number, z: number) => boolean
+  go: () => Promise<void>
+  /** Only goes off as you step into it, not while you stand there */
+  armed: boolean
+}
+
+/**
+ * Builds the rooms you can go into, and their doors. Walk into a door to go
+ * through it.
  * @param mayEnter - Asked before going in; returns false to keep the player out
- * @returns Updates to call every frame (the fires flicker)
+ * @returns Updates to call every frame
  */
 export const setupInteriors = (
   scene: Scene,
   camera: PerspectiveCamera,
   mayEnter: Partial<Record<InteriorKey, () => Promise<boolean>>> = {}
 ): (() => void) => {
+  const thresholds: Threshold[] = []
+
   const updates = (Object.keys(interiors) as InteriorKey[]).map((key) => {
     const spec: InteriorSpec = interiors[key]
-    buildDoor(scene, spec.streetDoor, spec.streetDoor.facing, spec.door)
-
-    registerInteractive(
-      new Spot(spec.name, inFrontOf(spec.streetDoor)),
-      async () => {
+    const scale = spec.door.scale ?? 1
+    const updateDoor = buildDoor(scene, camera, spec.streetDoor, spec.streetDoor.facing, spec.door)
+    thresholds.push({
+      isIn: doorway(spec.streetDoor, spec.streetDoor.facing, 1.9 * scale),
+      go: async () => {
         const allowed = await (mayEnter[key]?.() ?? Promise.resolve(true))
         if (allowed) await goThrough(camera, spec.inside)
       },
-      "ENTER",
-      { silent: true }
-    )
-    registerInteractive(
-      new Spot(spec.exit.name, { x: spec.exit.x, y: EYE_HEIGHT, z: spec.exit.z }),
-      () => goThrough(camera, spec.outside),
-      "GO OUT TO",
-      { silent: true }
-    )
-    return roomBuilders[key](scene, spec)
+      armed: true,
+    })
+
+    // Inside, the way out is just as plain: the door stands open on to the street
+    const inward = { x: -Math.sin(spec.inside.yaw), z: -Math.cos(spec.inside.yaw) }
+    const { x0, x1, z0, z1 } = spec.floor
+    const wall =
+      Math.abs(inward.x) > 0.5
+        ? { x: inward.x < 0 ? x1 : x0, z: spec.exit.z }
+        : { x: spec.exit.x, z: inward.z < 0 ? z1 : z0 }
+    const facing: Edge =
+      Math.abs(inward.x) > 0.5 ? (inward.x < 0 ? "-x" : "+x") : inward.z < 0 ? "-z" : "+z"
+    const size = spec.height >= 7 ? 1.2 : 1
+    const updateExit = buildWayOut(scene, camera, wall, facing, size)
+    thresholds.push({
+      isIn: doorway(wall, facing, 1.9 * size),
+      go: () => goThrough(camera, spec.outside),
+      armed: true,
+    })
+
+    const updateRoom = roomBuilders[key](scene, spec)
+    return () => {
+      updateDoor()
+      updateExit()
+      updateRoom()
+    }
   })
 
-  return () => updates.forEach((update) => update())
+  let busy = false
+  const checkThresholds = () => {
+    const { x, z } = camera.position
+    const ready =
+      !busy &&
+      state.introductorySpeechComplete &&
+      !state.inConversation &&
+      !state.gameComplete &&
+      !state.dashActive
+    for (const threshold of thresholds) {
+      const inside = threshold.isIn(x, z)
+      if (!inside) {
+        threshold.armed = true
+        continue
+      }
+      if (!ready || !threshold.armed) continue
+      threshold.armed = false
+      busy = true
+      state.inConversation = true
+      hideHint()
+      threshold.go().finally(() => {
+        state.inConversation = false
+        busy = false
+      })
+      return
+    }
+  }
+
+  return () => {
+    updates.forEach((update) => update())
+    checkThresholds()
+  }
 }

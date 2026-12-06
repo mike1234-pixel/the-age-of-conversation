@@ -26,6 +26,9 @@ const profiles: Record<string, VoiceProfile> = {
   "The Coffee House Gentleman": { pitch: 1.05, rate: 1.15 },
   "The Bookseller": { pitch: 0.75, rate: 0.9 },
   "The Street Urchin": { pitch: 1.7, rate: 1.15 },
+  "The Judge": { pitch: 0.65, rate: 0.85 },
+  "The Prisoner": { pitch: 1.35, rate: 1.05, female: true },
+  "The Coffee Woman": { pitch: 1.4, rate: 1.0, female: true },
 }
 
 /** Anyone without their own voice: ladies and women get a lady's voice */

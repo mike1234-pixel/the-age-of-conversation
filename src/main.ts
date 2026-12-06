@@ -76,6 +76,7 @@ import {
   puddingPositions,
   reservedGround,
   shopSigns,
+  SESSIONS_HOUSE,
   ST_DUNSTANS,
   streetList,
   TEMPLE_BAR_Z,
@@ -84,6 +85,7 @@ import {
 import {
   buildArchways,
   buildNameBoards,
+  buildSessionsHouse,
   buildShopSigns,
   buildStBrides,
   buildStDunstans,
@@ -114,6 +116,7 @@ import { setupPauseMenu } from "./ui/pause"
 import { createCompass } from "./ui/compass"
 import { showAlert } from "./ui/alert"
 import { setupInteriors } from "./story/interiors"
+import { setupOldBailey } from "./story/oldBailey"
 import { crowdDirections, crowdLines } from "./constants/crowd"
 import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
@@ -144,6 +147,7 @@ buildStreets(scene, streetList, {
   cobbles: cobblesTexture,
   ...groundStyle,
   reserved: reservedGround,
+  doors: Object.values(interiors).map((interior) => interior.streetDoor),
 })
 
 for (const spec of platformSpecs) {
@@ -154,6 +158,7 @@ for (const spec of platformSpecs) {
 buildTempleBar(scene, TEMPLE_BAR_Z)
 buildStPauls(scene, -335)
 buildStDunstans(scene, ST_DUNSTANS)
+buildSessionsHouse(scene, SESSIONS_HOUSE)
 buildStBrides(scene, 27, -178)
 buildShopSigns(scene, shopSigns)
 buildNameBoards(scene, nameBoards)
@@ -267,6 +272,9 @@ crowdSpecs.forEach((spec, i) =>
   )
 )
 for (const spec of indoorPeople) addNpc(spec, textureFor(spec.sprite))
+
+// The court at the Old Bailey
+npcs.push(...setupOldBailey(scene, textureFor))
 
 const compass = createCompass()
 

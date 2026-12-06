@@ -365,3 +365,61 @@ export const typeCaseTexture = (): CanvasTexture => {
   }
   return texture(element, false)
 }
+
+/** The King's arms: a crown over the royal cypher, G R, in gold on crimson */
+export const royalArmsTexture = (): CanvasTexture => {
+  const { element, ctx } = canvas(256, 256)
+  ctx.fillStyle = "#3a2414"
+  ctx.fillRect(0, 0, 256, 256)
+  ctx.fillStyle = "#7a1a1a"
+  ctx.beginPath()
+  ctx.moveTo(48, 70)
+  ctx.lineTo(208, 70)
+  ctx.lineTo(208, 160)
+  ctx.quadraticCurveTo(208, 230, 128, 246)
+  ctx.quadraticCurveTo(48, 230, 48, 160)
+  ctx.closePath()
+  ctx.fill()
+  ctx.strokeStyle = "#d9b85a"
+  ctx.lineWidth = 6
+  ctx.stroke()
+  // The crown
+  ctx.fillStyle = "#d9b85a"
+  ctx.beginPath()
+  ctx.moveTo(78, 58)
+  ctx.lineTo(84, 18)
+  ctx.lineTo(106, 40)
+  ctx.lineTo(128, 8)
+  ctx.lineTo(150, 40)
+  ctx.lineTo(172, 18)
+  ctx.lineTo(178, 58)
+  ctx.closePath()
+  ctx.fill()
+  ctx.font = "bold 64px Georgia, 'Times New Roman', serif"
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText("G R", 128, 156)
+  return texture(element, false)
+}
+
+/** The Sword of Justice, hung on the wall above the bench */
+export const swordTexture = (): CanvasTexture => {
+  const { element, ctx } = canvas(64, 256)
+  ctx.clearRect(0, 0, 64, 256)
+  ctx.fillStyle = "#cfd2d4"
+  ctx.beginPath()
+  ctx.moveTo(26, 70)
+  ctx.lineTo(38, 70)
+  ctx.lineTo(36, 240)
+  ctx.lineTo(32, 254)
+  ctx.lineTo(28, 240)
+  ctx.closePath()
+  ctx.fill()
+  ctx.fillStyle = "#d9b85a"
+  ctx.fillRect(6, 58, 52, 10) // the cross-guard
+  ctx.fillRect(28, 14, 8, 44) // the grip
+  ctx.beginPath()
+  ctx.arc(32, 12, 9, 0, Math.PI * 2) // the pommel
+  ctx.fill()
+  return texture(element, false)
+}

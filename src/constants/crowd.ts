@@ -93,3 +93,76 @@ export const church = {
 export const bookshop = {
   customer: [["I am looking for a copy of Mr Boswell's account of Corsica. Everybody has read it but me."]],
 }
+
+/**
+ * A trial at the Old Bailey. The player sits on the jury and gives the
+ * verdict. Theft of goods worth a shilling or more was grand larceny, for
+ * which a prisoner could be transported; juries often valued the goods at
+ * less, to spare the prisoner. This was called pious perjury.
+ */
+export const trial = {
+  opening: [
+    "Silence in court! Ah, you are just in time, Sir. One of the jurymen has been taken ill. You shall take his place.",
+    "The prisoner at the bar, Sarah Hollis, is indicted for stealing six plum puddings, value two shillings, the goods of Thomas Gale, pastry cook, of Fleet Street.",
+  ],
+  witness: [
+    "I set the puddings in my window to cool, my Lord. When I turned round, they were gone, and the prisoner was running down Fleet Street with her apron full.",
+  ],
+  defence: [
+    "I never took them from his window, my Lord! I found them lying in the street. There are plum puddings all over Fleet Street this morning. Everybody says a cat scattered them.",
+  ],
+  question: "Gentlemen of the jury, you have heard the evidence. How say you? Is the prisoner guilty or not guilty?",
+  verdicts: [
+    "Guilty",
+    "Not guilty",
+    "Guilty, but of goods to the value of tenpence only",
+  ],
+  outcomes: [
+    {
+      judge: [
+        "Guilty, of goods to the value of two shillings. That is grand larceny.",
+        "Sarah Hollis, the sentence of this court is that you be transported to His Majesty's colonies in America, for the term of seven years.",
+      ],
+      prisoner: "Seven years, for six puddings! Have mercy, my Lord!",
+    },
+    {
+      judge: [
+        "Not guilty. The prisoner is discharged. Mrs Hollis, I advise you to leave the puddings in the street, where you found them.",
+      ],
+      prisoner: "God bless you, Sir! God bless the jury!",
+    },
+    {
+      judge: [
+        "Tenpence? Six plum puddings, for tenpence? Very well. Goods worth less than a shilling make it petty larceny, and not a transporting matter.",
+        "Sarah Hollis, you are to be privately whipped, and discharged.",
+        "I know very well what the jury is about, Sir. When a jury values the goods at less than a shilling to spare the prisoner, it is called PIOUS PERJURY. It happens in this court every day.",
+      ],
+      prisoner: "Thank you, Sir. I shall not forget it.",
+    },
+  ],
+  evidence:
+    "The puddings are produced in evidence. The court has no further use for them. Pray take one, Sir, for your trouble.",
+  afterwards: [
+    "The court thanks you for your service, Sir. The Proceedings of this court are printed and sold in the street, so you may read all about it.",
+  ],
+  prisonerBefore: [["I never took them, Sir. You will see. The jury will see."]],
+  witnessLines: [["Six of my best puddings, Sir. Two shillings' worth, if they were a penny."]],
+  jurymen: [
+    ["Twelve of us, Sir, and not one of us has had his dinner."],
+    ["I always listen very carefully to the evidence, Sir. Then I do what the foreman does."],
+  ],
+}
+
+export const stDunstans = {
+  sexton: [
+    [
+      "Welcome to St Dunstan-in-the-West, Sir. There has been a church on this spot for nearly six hundred years.",
+      "When the Great Fire came down Fleet Street in 1666, it stopped three doors from here. The Dean of Westminster brought the boys of Westminster School, and they put it out with buckets.",
+    ],
+    [
+      "The poet John Donne was vicar of this church, Sir, in the reign of King Charles the First. And Mr William Tyndale, who first put the Bible into English, preached here.",
+      "Mr Izaak Walton, who wrote The Compleat Angler, kept a shop along Fleet Street and served this parish.",
+    ],
+    ["The giants above our clock strike the hours with their clubs, Sir. People come from all over London to watch them."],
+  ],
+}

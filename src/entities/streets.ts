@@ -13,6 +13,18 @@ const TINTS = [0xffffff, 0xf2e2cc, 0xdfe3ea, 0xeadbc8, 0xf7efe6, 0xd8d0c4, 0xe6d
 
 type Interval = [number, number]
 
+/** The house a door is set in: the door painted on house.png is in the middle */
+const DOOR_HOUSE_WIDTH = 6.5
+
+/** A stretch of wall divided into houses of roughly equal width */
+const evenly = (a: number, b: number): Interval[] => {
+  const length = b - a
+  if (length < 0.25) return []
+  const houses = Math.max(1, Math.round(length / HOUSE_WIDTH))
+  const width = length / houses
+  return Array.from({ length: houses }, (_, i): Interval => [a + i * width, a + (i + 1) * width])
+}
+
 const EPSILON = 1e-6
 
 /** True if two rectangles share some area (touching edges don't count) */
@@ -59,7 +71,15 @@ export const buildStreets = (
     tileX,
     tileZ,
     reserved = [],
-  }: { cobbles: Texture; tileX: number; tileZ: number; reserved?: Rect[] }
+    doors = [],
+  }: {
+    cobbles: Texture
+    tileX: number
+    tileZ: number
+    reserved?: Rect[]
+    /** Doors on the walls; each gets a house centred on it, so the door painted on the house is behind it */
+    doors?: { x: number; z: number }[]
+  }
 ): void => {
   for (const { rect } of streets) {
     const width = rect.x1 - rect.x0
@@ -98,30 +118,42 @@ export const buildStreets = (
         free = subtract(free, alongX ? [blocker.x0, blocker.x1] : [blocker.z0, blocker.z1])
       }
 
+      // Where this edge's wall is, and any doors set in it
+      const wallAt = { "-x": street.rect.x0, "+x": street.rect.x1, "-z": street.rect.z0, "+z": street.rect.z1 }[edge]
+      const doorsHere = doors
+        .filter((door) => Math.abs((alongX ? door.z : door.x) - wallAt) < 0.01)
+        .map((door) => (alongX ? door.x : door.z))
+
+      // Split each free stretch into houses: one centred on each door, and
+      // the rest shared out evenly
+      const segments: Interval[] = []
       for (const [a, b] of free) {
-        const length = b - a
-        if (length < 0.25) continue
-        const houses = Math.max(1, Math.round(length / HOUSE_WIDTH))
-        const width = length / houses
-        for (let i = 0; i < houses; i++) {
-          const s0 = a + i * width
-          const s1 = s0 + width
-          const footprint: Rect = alongX
-            ? { x0: s0, x1: s1, z0: band.z0, z1: band.z1 }
-            : { x0: band.x0, x1: band.x1, z0: s0, z1: s1 }
-          new House({
-            scene,
-            x: (footprint.x0 + footprint.x1) / 2,
-            y: 0,
-            z: (footprint.z0 + footprint.z1) / 2,
-            width: footprint.x1 - footprint.x0,
-            depth: footprint.z1 - footprint.z0,
-            height: HEIGHTS[(count * 3) % HEIGHTS.length] * (street.heightScale ?? 1),
-            tint: TINTS[(count * 5) % TINTS.length],
-          })
-          built.push(footprint)
-          count++
+        let start = a
+        for (const door of doorsHere.filter((d) => d > a && d < b).sort((p, q) => p - q)) {
+          const half = Math.min(DOOR_HOUSE_WIDTH / 2, door - start, b - door)
+          segments.push(...evenly(start, door - half))
+          segments.push([door - half, door + half])
+          start = door + half
         }
+        segments.push(...evenly(start, b))
+      }
+
+      for (const [s0, s1] of segments) {
+        const footprint: Rect = alongX
+          ? { x0: s0, x1: s1, z0: band.z0, z1: band.z1 }
+          : { x0: band.x0, x1: band.x1, z0: s0, z1: s1 }
+        new House({
+          scene,
+          x: (footprint.x0 + footprint.x1) / 2,
+          y: 0,
+          z: (footprint.z0 + footprint.z1) / 2,
+          width: footprint.x1 - footprint.x0,
+          depth: footprint.z1 - footprint.z0,
+          height: HEIGHTS[(count * 3) % HEIGHTS.length] * (street.heightScale ?? 1),
+          tint: TINTS[(count * 5) % TINTS.length],
+        })
+        built.push(footprint)
+        count++
       }
     }
   }

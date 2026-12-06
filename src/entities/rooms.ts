@@ -6,6 +6,8 @@ import {
   Mesh,
   MeshBasicMaterial,
   PlaneGeometry,
+  RepeatWrapping,
+  SRGBColorSpace,
   Sprite,
   SpriteMaterial,
   TextureLoader,
@@ -17,12 +19,15 @@ import {
 import { Platform } from "./platform"
 import { obstacles } from "../constants/environment"
 import { createSignTexture } from "../art/placeholders"
+import { gothicWindowTexture } from "./landmarks"
 import {
   archedWindowTexture,
   barShelvesTexture,
   bookshelfTexture,
   chequerTexture,
   reredosTexture,
+  royalArmsTexture,
+  swordTexture,
   typeCaseTexture,
   fireTexture,
   paintingTexture,
@@ -729,6 +734,257 @@ export const buildStBridesInside = (scene: Scene, spec: InteriorSpec): (() => vo
   return () => {}
 }
 
+/**
+ * A court in the Sessions House at the Old Bailey, rebuilt in 1774: the
+ * Judge's bench under the King's arms and the Sword of Justice, the dock
+ * with its iron spikes and the mirror above it, the witness box, the jury
+ * box, and the counsel's table.
+ */
+export const buildOldBailey = (scene: Scene, spec: InteriorSpec): (() => void) => {
+  buildShell(scene, spec, {
+    wall: panellingTexture("#5a4632"),
+    floor: new TextureLoader().load("assets/textures/wood.jpg"),
+    floorTint: 0x7a5a3a,
+    floorTile: 2,
+    ceiling: plasterTexture("#e2dac6", 41),
+  })
+  const f = new Furnisher(scene)
+  const { x0, x1, z0, z1 } = spec.floor
+  const oak = shaded(0x4a2e18)
+  const darkOak = shaded(0x2e1c0e)
+  const baize = shaded(0x2a4a2a)
+  const crimson = shaded(0x7a1a1a)
+  const iron = shaded(0x2a2a2a)
+  const cz = (z0 + z1) / 2
+
+  // The street door
+  f.box(shaded(0x2a2622), [x1 - 0.15, x1], [0, 3.4], [cz - 0.85, cz + 0.85])
+
+  // The bench: a raised dais right across the far end, with the Judge's chair
+  f.box(darkOak, [x0, x0 + 3.2], [0, 1.5], [cz - 5, cz + 5], true)
+  f.box(oak, [x0 + 3.2, x0 + 3.6], [0, 2.6], [cz - 5, cz + 5], true)
+  f.box(baize, [x0 + 2.6, x0 + 3.7], [2.6, 2.68], [cz - 5, cz + 5])
+  f.box(crimson, [x0 + 0.4, x0 + 1.2], [1.5, 5.2], [cz - 0.8, cz + 0.8])
+  f.plane(new MeshBasicMaterial({ map: royalArmsTexture() }), [x0 + 0.03, 5.6, cz], [2.2, 2.2], "+x")
+  const sword = new MeshBasicMaterial({ map: swordTexture(), transparent: true })
+  f.plane(sword, [x0 + 0.04, 4.4, cz + 2.4], [0.6, 2.4], "+x")
+  // Papers and an inkstand on the bench
+  f.box(new MeshBasicMaterial({ color: 0xf2ead6 }), [x0 + 3.0, x0 + 3.5], [2.68, 2.7], [cz - 1.4, cz - 0.6])
+  f.box(iron, [x0 + 3.1, x0 + 3.4], [2.68, 2.85], [cz + 0.6, cz + 0.9])
+  f.candle(x0 + 3.3, 2.68, cz - 2)
+  f.candle(x0 + 3.3, 2.68, cz + 2)
+
+  // The dock, with iron spikes along its rail, and the mirror above it,
+  // which throws light on the prisoner's face so the jury can see it
+  const dock: [number, number, number, number] = [x1 - 6.5, x1 - 4, z0 + 2.5, z0 + 6.5]
+  const [dx0, dx1, dz0, dz1] = dock
+  f.box(oak, [dx0, dx1], [0, 0.6], [dz0, dz1], true)
+  f.box(oak, [dx0, dx0 + 0.15], [0.6, 1.9], [dz0, dz1])
+  f.box(oak, [dx1 - 0.15, dx1], [0.6, 1.9], [dz0, dz1])
+  f.box(oak, [dx0, dx1], [0.6, 1.9], [dz0, dz0 + 0.15])
+  f.box(oak, [dx0, dx1], [0.6, 1.9], [dz1 - 0.15, dz1])
+  for (let z = dz0 + 0.2; z < dz1; z += 0.35) {
+    f.box(iron, [dx0 + 0.04, dx0 + 0.1], [1.9, 2.25], [z - 0.03, z + 0.03])
+  }
+  const mirror = new MeshBasicMaterial({ color: 0xdfe6ea })
+  f.box(shaded(0xc9a74a), [dx0 - 1.2, dx0 - 1.1], [4.6, 6.0], [dz0 + 0.8, dz1 - 0.8])
+  f.plane(mirror, [dx0 - 1.08, 5.3, (dz0 + dz1) / 2], [dz1 - dz0 - 1.8, 1.2], "+x")
+
+  // The witness box, raised, to one side of the bench
+  f.box(oak, [x0 + 4.4, x0 + 6.4], [0, 1.0], [z0 + 1.2, z0 + 3.4], true)
+  f.box(oak, [x0 + 6.25, x0 + 6.4], [1.0, 2.0], [z0 + 1.2, z0 + 3.4])
+  f.box(oak, [x0 + 4.4, x0 + 6.4], [1.0, 2.0], [z0 + 3.25, z0 + 3.4])
+
+  // The jury box along the other wall: two rows of benches behind a rail
+  f.box(oak, [x0 + 4.2, x1 - 3.4], [0, 0.4], [z1 - 2.6, z1 - 0.4], true)
+  f.box(oak, [x0 + 4.2, x1 - 3.4], [0.4, 1.5], [z1 - 2.75, z1 - 2.6])
+  f.box(darkOak, [x0 + 4.2, x1 - 3.4], [0.4, 1.0], [z1 - 0.9, z1 - 0.4])
+
+  // The counsel's table, covered in green baize, with briefs and the evidence
+  const top = table(f, [x0 + 5.2, x0 + 8.4], [cz - 1.0, cz + 1.0], 1.15, oak)
+  f.box(baize, [x0 + 5.15, x0 + 8.45], [top, top + 0.02], [cz - 1.05, cz + 1.05])
+  bookPile(f, x0 + 5.7, top, cz - 0.4, 2)
+  f.box(new MeshBasicMaterial({ color: 0xf2ead6 }), [x0 + 6.4, x0 + 7.1], [top + 0.02, top + 0.04], [cz - 0.7, cz - 0.1])
+  f.box(new MeshBasicMaterial({ color: 0xefe9da }), [x0 + 7.2, x0 + 7.9], [top + 0.02, top + 0.04], [cz + 0.2, cz + 0.8])
+
+  // Tall windows, and a chandelier
+  const glass = new MeshBasicMaterial({ map: archedWindowTexture() })
+  for (const x of [x0 + 6, x0 + 10]) f.plane(glass, [x, 4.2, z0 + 0.02], [1.6, 3.6], "+z")
+  const brass = new MeshBasicMaterial({ color: 0xc9a74a })
+  f.box(brass, [cx(spec) - 0.02, cx(spec) + 0.02], [5.4, spec.height], [cz - 0.02, cz + 0.02])
+  f.cylinder(brass, [cx(spec), cz], 0.25, [5.0, 5.5])
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2
+    f.candle(cx(spec) + Math.cos(angle) * 0.9, 5.1, cz + Math.sin(angle) * 0.9)
+  }
+  return () => {}
+}
+
+const cx = (spec: InteriorSpec) => (spec.floor.x0 + spec.floor.x1) / 2
+
+/** A white marble memorial tablet, lettered too small to read from the floor */
+const memorialTexture = (seed: number) => {
+  const canvas = document.createElement("canvas")
+  canvas.width = 128
+  canvas.height = 160
+  const ctx = canvas.getContext("2d")!
+  ctx.fillStyle = "#3a3632"
+  ctx.fillRect(0, 0, 128, 160)
+  ctx.fillStyle = "#ece8de"
+  ctx.fillRect(10, 26, 108, 120)
+  ctx.beginPath()
+  ctx.moveTo(4, 30)
+  ctx.lineTo(64, 2)
+  ctx.lineTo(124, 30)
+  ctx.closePath()
+  ctx.fill()
+  ctx.fillStyle = "#4a4640"
+  for (let i = 0; i < 9; i++) {
+    const width = 70 - ((i * 17 + seed * 23) % 34)
+    ctx.fillRect(64 - width / 2, 40 + i * 11, width, 3)
+  }
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  return texture
+}
+
+/** A hatchment: a diamond-shaped board bearing the arms of a parishioner who has died */
+const hatchmentTexture = () => {
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = 128
+  const ctx = canvas.getContext("2d")!
+  ctx.clearRect(0, 0, 128, 128)
+  ctx.beginPath()
+  ctx.moveTo(64, 2)
+  ctx.lineTo(126, 64)
+  ctx.lineTo(64, 126)
+  ctx.lineTo(2, 64)
+  ctx.closePath()
+  ctx.fillStyle = "#111"
+  ctx.fill()
+  ctx.lineWidth = 6
+  ctx.strokeStyle = "#c9a74a"
+  ctx.stroke()
+  ctx.fillStyle = "#7a1a1a"
+  ctx.beginPath()
+  ctx.moveTo(44, 40)
+  ctx.lineTo(84, 40)
+  ctx.lineTo(84, 70)
+  ctx.quadraticCurveTo(84, 92, 64, 98)
+  ctx.quadraticCurveTo(44, 92, 44, 70)
+  ctx.closePath()
+  ctx.fill()
+  ctx.fillStyle = "#d9b85a"
+  ctx.fillRect(52, 56, 24, 6)
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  return texture
+}
+
+/**
+ * St Dunstan-in-the-West: an old church that escaped the Great Fire. Stone
+ * walls, a dark timber roof, octagonal piers, pointed windows of leaded
+ * glass, box pews, a pulpit with its sounding board, hatchments and
+ * marble memorials, and the Commandments under the east window.
+ */
+export const buildStDunstansInside = (scene: Scene, spec: InteriorSpec): (() => void) => {
+  const loader = new TextureLoader()
+  const stoneMap = loader.load("assets/textures/stone.png")
+  stoneMap.colorSpace = SRGBColorSpace
+  stoneMap.wrapS = stoneMap.wrapT = RepeatWrapping
+  const timber = loader.load("assets/textures/wood.jpg")
+  buildShell(scene, spec, {
+    wall: stoneMap,
+    floor: stoneMap,
+    floorTint: 0x9a948a,
+    floorTile: 3,
+    ceiling: timber,
+  })
+  const f = new Furnisher(scene)
+  const { x0, x1, z0, z1 } = spec.floor
+  const h = spec.height
+  const cz = (z0 + z1) / 2
+  const oak = shaded(0x3a2414)
+  const darkOak = shaded(0x24160c)
+  const stoneMaterial = shaded(0xd8d2c4, stoneMap)
+
+  // The street door
+  f.box(shaded(0x3a2414), [x1 - 0.15, x1], [0, 4], [cz - 1.1, cz + 1.1])
+
+  // The roof timbers: tie beams across, and a beam down the middle
+  for (let x = x0 + 1.5; x < x1; x += 3) {
+    f.box(darkOak, [x - 0.25, x + 0.25], [h - 0.6, h], [z0, z1])
+  }
+  f.box(darkOak, [x0, x1], [h - 0.7, h], [cz - 0.25, cz + 0.25])
+
+  // Octagonal stone piers, dividing off the north aisle
+  for (let x = x0 + 5; x < x1 - 3; x += 4) {
+    f.cylinder(stoneMaterial, [x, z1 - 3.2], 0.42, [0, h - 0.6], true)
+    f.box(stoneMaterial, [x - 0.55, x + 0.55], [h - 1.2, h - 0.9], [z1 - 3.75, z1 - 2.65])
+  }
+
+  // Pointed windows of leaded glass down both sides, and a great east window
+  const glass = new MeshBasicMaterial({ map: gothicWindowTexture(), transparent: true })
+  for (let x = x0 + 3.5; x < x1 - 2; x += 4.5) {
+    f.plane(glass, [x, 4.6, z0 + 0.02], [1.8, 4.4], "+z")
+    f.plane(glass, [x, 4.6, z1 - 0.02], [1.8, 4.4], "-z")
+  }
+  f.plane(glass, [x0 + 0.02, 6, cz], [3.2, 4.8], "+x")
+
+  // The altar, its rail, and the Commandments boards
+  f.box(oak, [x0 + 0.6, x0 + 1.4], [0, 1.1], [cz - 1.4, cz + 1.4], true)
+  f.box(new MeshBasicMaterial({ color: 0x7a1a1a }), [x0 + 0.55, x0 + 1.45], [1.1, 1.16], [cz - 1.45, cz + 1.45])
+  f.candle(x0 + 1, 1.16, cz - 0.9)
+  f.candle(x0 + 1, 1.16, cz + 0.9)
+  f.plane(new MeshBasicMaterial({ map: reredosTexture() }), [x0 + 0.03, 2.3, cz], [4.4, 3.3], "+x")
+  f.box(oak, [x0 + 3, x0 + 3.2], [0, 1.0], [z0 + 0.6, cz - 0.6], true)
+  f.box(oak, [x0 + 3, x0 + 3.2], [0, 1.0], [cz + 0.6, z1 - 3.8], true)
+
+  // Box pews either side of the aisle up the middle
+  for (let x = x0 + 5.2; x < x1 - 3.2; x += 2.2) {
+    for (const [a, b] of [
+      [z0 + 0.6, cz - 1],
+      [cz + 1, z1 - 3.9],
+    ] as const) {
+      f.box(oak, [x, x + 1.7], [0, 1.3], [a, b], true)
+      f.box(shaded(0x5a3a22), [x + 0.1, x + 1.6], [1.3, 1.31], [a + 0.1, b - 0.1])
+    }
+  }
+
+  // The pulpit, with its sounding board, and the clerk's desk below it
+  const px = x0 + 4
+  const pz = z0 + 1.4
+  f.box(oak, [px - 0.8, px + 0.6], [0, 1.2], [pz - 0.7, pz + 0.7], true)
+  f.cylinder(oak, [px, pz], 0.2, [1.2, 2.2])
+  f.cylinder(oak, [px, pz], 0.8, [2.2, 3.4])
+  f.cylinder(darkOak, [px, pz], 1.0, [5.6, 5.8])
+
+  // The font, by the door
+  f.cylinder(stoneMaterial, [x1 - 2.2, z0 + 1.6], 0.28, [0, 0.9], true)
+  f.cylinder(stoneMaterial, [x1 - 2.2, z0 + 1.6], 0.6, [0.9, 1.35])
+
+  // Memorials on the walls, and the hatchments of the dead above them
+  for (const [i, x] of [x0 + 6, x0 + 10.5, x0 + 15].entries()) {
+    f.plane(new MeshBasicMaterial({ map: memorialTexture(i) }), [x + 2.2, 2.7, z0 + 0.03], [1.0, 1.25], "+z")
+  }
+  const hatchment = new MeshBasicMaterial({ map: hatchmentTexture(), transparent: true })
+  for (const x of [x0 + 8, x0 + 17]) {
+    f.plane(hatchment, [x, 6.4, z0 + 0.04], [1.4, 1.4], "+z")
+  }
+
+  // Two brass chandeliers over the aisle
+  const brass = new MeshBasicMaterial({ color: 0xc9a74a })
+  for (const x of [x0 + 8, x0 + 15]) {
+    f.box(brass, [x - 0.02, x + 0.02], [5.6, h - 0.7], [cz - 0.02, cz + 0.02])
+    f.cylinder(brass, [x, cz], 0.25, [5.2, 5.7])
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2
+      f.candle(x + Math.cos(angle) * 0.9, 5.3, cz + Math.sin(angle) * 0.9)
+    }
+  }
+  return () => {}
+}
+
 /** Builds each room's furniture; returns its per-frame update */
 export const roomBuilders: Record<InteriorKey, (scene: Scene, spec: InteriorSpec) => () => void> = {
   johnsonsHouse: buildJohnsonsParlour,
@@ -737,4 +993,6 @@ export const roomBuilders: Record<InteriorKey, (scene: Scene, spec: InteriorSpec
   coffeeHouse: buildCoffeeHouse,
   printer: buildPrinter,
   stBrides: buildStBridesInside,
+  oldBailey: buildOldBailey,
+  stDunstans: buildStDunstansInside,
 }
