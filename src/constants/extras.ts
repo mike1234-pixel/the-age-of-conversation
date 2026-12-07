@@ -48,6 +48,7 @@ export const flattery = {
   victory: [
     "At last! A gentleman of taste in Fleet Street!",
     "Pray accept a pair of my RED-HEELED SHOES as a token of my esteem, Sir. Only gentlemen of the very first fashion wear red heels. You will find they put a spring in your step.",
+    "Do try them, Sir. PRESS SPACEBAR TO JUMP, and you will find you leap a good deal higher than before.",
   ],
   afterwards: [
     "Ah, my discerning friend. I see you are wearing the red heels. They become you, Sir. Do look at my buckles again. Take as long as you like.",

@@ -44,7 +44,7 @@ These are features now. Don't fix them by accident.
 All the art the game needs is done: Dr Johnson, Boswell and Hodge joined the original sprites.
 
 No more art is planned. The features below are already coded but stay hidden, because nothing is spawned without its sprite file. If art is ever added (briefs are in [`ART.md`](ART.md)), they switch on automatically:
-- **Optional street NPCs:** `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`. Their dialogue is written. The Spelling Bee works without the Bookseller's sprite, at the shop door.
+- ~~**Optional street NPCs:** `town-crier.png`, `coffee-gentleman.png`, `bookseller.png`, `urchin.png`.~~ *(Done: all four sprites added.)*
 - **Anachronism hunt:** `anachronism-wristwatch.png`, `anachronism-pen.png`, `anachronism-calculator.png`, `anachronism-sunglasses.png`.
 
 ---
@@ -97,7 +97,7 @@ Give the street enough to do to justify 50 puddings.
 ### Characters & Encounters
 - [x] **Make NPCs patrol** between two waypoints and turn around at the ends.
 - [x] **Give NPCs multiple lines** that cycle, so a second visit gets a different response.
-- [x] **Add new NPCs**, each with a tutorial or "educational" purpose: *(Dialogue and placement are done. They stay hidden, since no sprites are planned.)*
+- [x] **Add new NPCs**, each with a tutorial or "educational" purpose: *(Done: all four now appear, with their own sprites.)*
   - A **Town Crier** who reads out the game's objectives, in capitals.
   - A **Coffee House Gentleman** who explains the coffee-house culture of the "Age of Conversation", at great length.
   - A **Bookseller** who explains printing and how the Dictionary was sold.
@@ -251,4 +251,5 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 - [x] **Portraits for the teacher and the student** (`teacher.png`, `student.png`, white backgrounds removed) in the opening and closing dialogue.
 - [x] **Street lamps.** Oil lamps on iron posts (`lantern.png`, background removed) stand along both sides of Fleet Street and Ludgate Hill, and in the lanes, courts, Gough Square and Fleet Market, each with a soft glow about the flame.
 - [x] **Music for the opening and for each room.** The Handel plays from the publisher's splash onwards, including over the opening and closing stills. Indoors, each place has its own synthesised music, crossfading as you go in and out: a fiddle jig over a drone in the Cheshire Cheese, a string minuet in the Grecian, a quiet harpsichord piece in the Bookseller's and the Printer's, the *Old Hundredth* on the organ in St Bride's and St Dunstan's (and on full organ with a long echo in St Paul's), Dr Johnson's minuet in his house, and a slow processional in D minor for strings and timpani in the Old Bailey. All are balanced to the loudness of the Handel.
+- [x] **The Town Crier, the Coffee House Gentleman, the Street Urchin and the Bookseller** now appear, with their own sprites. The crier stands a little way up Fleet Street, crying the news of the puddings; the Coffee House Gentleman sits in the Grecian; the Urchin is by the crates; and the Bookseller is behind his counter. The Urchin's cat is now grey and striped, like Hodge.
 

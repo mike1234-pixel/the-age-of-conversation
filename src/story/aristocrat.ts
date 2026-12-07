@@ -50,6 +50,7 @@ export const runFlatteryDuel = async (
 
   await say(line(`${flattery.victory[0]}\n\n${vanityMeter(rounds.length, rounds.length)}`))
   await say(line(flattery.victory[1]))
+  await say(line(flattery.victory[2]))
   state.aristocratFlattered = true
   award()
 }

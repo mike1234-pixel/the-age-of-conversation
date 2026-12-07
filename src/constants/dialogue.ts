@@ -105,7 +105,7 @@ export const dialogue = {
   ],
   coffeeGentleman: [
     [
-      "Good day, Sir. I have just come from the coffee house, where for a single penny a man may sit all day, read every newspaper in London, and argue with strangers about the American colonies.",
+      "Good day, Sir. For a single penny a man may sit in this house all day, read every newspaper in London, and argue with strangers about the American colonies.",
       "They call the coffee houses PENNY UNIVERSITIES, Sir, for a man may learn more there in an afternoon than in a year at Oxford. Though I should not say so to Dr Johnson. He was at Oxford himself, until his money ran out.",
     ],
     ["The coffee itself is dreadful, Sir. Nobody goes for the coffee."],
@@ -121,7 +121,7 @@ export const dialogue = {
   ],
   urchin: [
     [
-      "Puddings, mister? I seen that cat. Black as a chimney and twice as fat. Went up over the crates and the market stalls, it did, and dropped 'em everywhere.",
+      "Puddings, mister? I seen that cat. Great grey stripy thing, and fat with it. Went up over the crates and the market stalls, it did, and dropped 'em everywhere.",
       "And there's some behind that red cupboard you come out of. Nobody ever looks behind them.",
     ],
     ["I ain't seen nothing else, mister. Honest."],

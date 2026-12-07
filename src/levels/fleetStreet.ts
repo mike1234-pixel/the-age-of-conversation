@@ -556,13 +556,16 @@ export const npcSpecs: NpcSpec[] = [
     patrol: { axis: "x", min: -6, max: -2, speed: 0.02 },
   },
 
-  // These appear once their sprites exist (see ART.md)
+  // Each of these appears if its sprite exists (see ART.md)
   {
     name: "the Town Crier",
     sprite: "assets/sprites/town-crier.png",
-    position: { x: -2, y: 2, z: -12 },
+    // A little way up Fleet Street from the time machine, crying the news
+    position: { x: 0, y: 2, z: -24 },
     conversations: dialogue.townCrier,
     patrol: { axis: "x", min: -3, max: 3, speed: 0.015 },
+    // He cries his news at you as you come up, without PRESS E
+    greets: true,
     optional: true,
   },
   {
@@ -729,7 +732,7 @@ export const indoorPeople: NpcSpec[] = [
   },
   { ...passerBy.gentleman, position: { x: 535.5, y: 2, z: -52.2 }, conversations: [coffeeHouse.customers[0]] },
   { ...passerBy.stoutGentleman, position: { x: 540.5, y: 2, z: -52.4 }, conversations: [coffeeHouse.customers[1]] },
-  { ...passerBy.fashionable, position: { x: 542, y: 2, z: -47.8 }, conversations: [coffeeHouse.customers[2]] },
+  { ...passerBy.fashionable, position: { x: 543, y: 2, z: -52.3 }, conversations: [coffeeHouse.customers[2]] },
   // The Printer's
   {
     name: "the Printer",
