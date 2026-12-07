@@ -42,7 +42,7 @@ export const showCertificate = (result: Result): void => {
       <span class="clipart clipart-bl" aria-hidden="true">✒️</span>
       <span class="clipart clipart-br" aria-hidden="true">🍮</span>
       <h1 class="wordart">${gold ? "Gold Certificate of Achievement" : "Certificate of Achievement"}</h1>
-      <p class="certificate-subtitle">The Age of Conversation: Words, Wit, &amp; The City (1996)</p>
+      <p class="certificate-subtitle">The Age of Conversation: Words, Wit, &amp; The City (2000)</p>
       <p>This is to certify that</p>
       <p class="certificate-name">${escape(result.name)}</p>
       <p>did travel by TIME MACHINE to the City of London in the year 1775,

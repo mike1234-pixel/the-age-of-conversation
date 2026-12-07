@@ -154,11 +154,12 @@ export const showTitleScreen = (actions: TitleActions): (() => void) => {
   const list = element("ul")
   for (const line of [
     "IBM PC or 100% compatible",
-    "Pentium 133 MHz processor",
-    "16 MB RAM",
-    "Windows 95",
-    "4x CD-ROM drive",
-    "SVGA graphics, 256 colours",
+    "Pentium II 266 MHz processor",
+    "64 MB RAM",
+    "Windows 98, Windows Me or Windows 2000",
+    "8x CD-ROM drive",
+    "SVGA graphics, 16-bit High Colour",
+    "DirectX 7.0 (included on this CD-ROM)",
     "Sound Blaster or compatible sound card",
     "Mouse",
   ]) {
@@ -175,7 +176,7 @@ export const showTitleScreen = (actions: TitleActions): (() => void) => {
     heading,
     menuWindow,
     requirementsWindow,
-    element("p", "title-copyright", "© 1996 The Times of the World on Sunday Scholastic Supplement. All rights reserved.")
+    element("p", "title-copyright", "© 2000 The Times of the World on Sunday Scholastic Supplement. All rights reserved.")
   )
   document.body.appendChild(screen)
 

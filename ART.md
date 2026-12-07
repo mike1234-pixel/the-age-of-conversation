@@ -85,7 +85,7 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 ## Packaging
 
 ### Jewel Case Front Cover: `docs/jewel-case.png` (1200 × 1200)
-- The front insert of a 1996 CD-ROM jewel case, for the README and the repository's social preview image.
+- The front insert of a 2000 CD-ROM jewel case, for the README and the repository's social preview image.
 - **Title**, in the same orange-to-red WordArt as the title screen: *The Age of Conversation*, with *Words, Wit, & The City* underneath.
 - **Image**: a photorealistic collage in the same style as the sprites. Dr Johnson in the centre holding his Dictionary, the Historian and the time machine to one side, Fleet Street and the dome of St Paul's behind, and a plum pudding in the foreground.
 - **Badges and small print**:
@@ -96,11 +96,11 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
 
 ## The opening and closing stills
 
-Four pictures, shown full screen with a slow zoom and captions, like the cutscenes of a 1990s CD-ROM. They replace the placeholders in `public/assets/story/`, with the same file names. *(Done: generated with Gemini as one picture in four quarters, kept in `art-source/story-stills-gemini.png`, then split, with the labels trimmed off.)* Make them **landscape, 1536×1024** (ChatGPT's landscape size). The edges may be cropped a little on narrow screens, so keep the important things near the middle.
+Four pictures, shown full screen with a slow zoom and captions, like the cutscenes of a CD-ROM from around 2000. They replace the placeholders in `public/assets/story/`, with the same file names. *(Done: generated with Gemini as one picture in four quarters, kept in `art-source/story-stills-gemini.png`, then split, with the labels trimmed off.)* Make them **landscape, 1536×1024** (ChatGPT's landscape size). The edges may be cropped a little on narrow screens, so keep the important things near the middle.
 
 The same teenage boy appears in three of them, so describe him the same way each time. Keep him and the classroom ordinary and present-day, so the contrast with 1775 is clear. Use this style line in each prompt, to match the game's realistic, painted look:
 
-> *Style: realistic digital painting, soft natural light, slightly painterly, like a still from a 1990s educational CD-ROM. No text or captions in the image.*
+> *Style: realistic digital painting, soft natural light, slightly painterly, like a still from an educational CD-ROM of around 2000. No text or captions in the image.*
 
 **`intro-1.png`: the classroom.**
 > A present-day secondary school history classroom on a grey afternoon. A stern male teacher in his fifties, in a tweed jacket and tie, stands beside the desk of a teenage boy (about 15, untidy brown hair, school uniform with a loosened tie), holding a marked essay covered in red ink. The boy looks down at it, dismayed. A blackboard behind reads nothing legible; a poster of an 18th-century London street is on the wall. Other pupils are packing their bags. *Style: …*

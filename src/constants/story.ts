@@ -95,7 +95,7 @@ export const introStory: StoryScene[] = [
         "I literally just said so. Do try to keep up; this really isn't terribly taxing.",
       ),
       historian(
-        "Now listen to me. What is the most special thing about you? Not your trainers. Not your Walkman. You have a BRAAIIN. And the brain is a MUSCLE. You must USE it, or you will LOSE it.",
+        "Now listen to me. What is the most special thing about you? Not your trainers. Not your Mini Disc player. You have a BRAAIIN. And the brain is a MUSCLE. You must USE it, or you will LOSE it.",
       ),
       historian(
         "Tomorrow you are to be examined on Samuel Johnson, and your mind is a complete vacuum. Nothing! As the great man himself would have put it, you are a blockhead! So tonight, you are going to MEET him.",

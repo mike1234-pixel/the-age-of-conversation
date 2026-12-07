@@ -1,6 +1,6 @@
 # Task List
 
-The plan for finishing *The Age of Conversation: Words, Wit, & The City (1996)*.
+The plan for finishing *The Age of Conversation: Words, Wit, & The City (2000)*.
 
 Milestones are in rough priority order. **Milestone 1 is the minimum complete game:** you can find Dr Johnson, talk to him and win. ✅ **Done as of 4 December 2026:** the game can be played start to finish. Everything after that adds more of the full late-90s edutainment experience.
 

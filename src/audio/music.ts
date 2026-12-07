@@ -3,7 +3,7 @@ import { audio, frequency, musicLevel, noiseBuffer, onAudioSettingsChanged } fro
 /**
  * The music. Out in the streets, a recording of Handel. Everywhere else,
  * pieces sequenced here and played on synthesised instruments, as a CD-ROM
- * of 1996 would have done with its sound card. Moving from one place to
+ * of 2000 would have done with its sound card. Moving from one place to
  * another crossfades from one piece to the next.
  */
 
