@@ -93,3 +93,26 @@ Match the existing sprites in `public/assets/sprites/` (`man.png`, `aristo.png`,
   - "Ages 8 and up" and "Windows® 95 CD-ROM" in a strip along the bottom
   - the Times of the World on Sunday Scholastic Supplement logo (a rainbow compact disc)
 - Played straight: it should look like something a parent would buy in good faith.
+
+## The opening and closing stills
+
+Four pictures, shown full screen with a slow zoom and captions, like the cutscenes of a 1990s CD-ROM. They replace the placeholders in `public/assets/story/`, with the same file names. *(Done: generated with Gemini as one picture in four quarters, kept in `art-source/story-stills-gemini.png`, then split, with the labels trimmed off.)* Make them **landscape, 1536×1024** (ChatGPT's landscape size). The edges may be cropped a little on narrow screens, so keep the important things near the middle.
+
+The same teenage boy appears in three of them, so describe him the same way each time. Keep him and the classroom ordinary and present-day, so the contrast with 1775 is clear. Use this style line in each prompt, to match the game's realistic, painted look:
+
+> *Style: realistic digital painting, soft natural light, slightly painterly, like a still from a 1990s educational CD-ROM. No text or captions in the image.*
+
+**`intro-1.png`: the classroom.**
+> A present-day secondary school history classroom on a grey afternoon. A stern male teacher in his fifties, in a tweed jacket and tie, stands beside the desk of a teenage boy (about 15, untidy brown hair, school uniform with a loosened tie), holding a marked essay covered in red ink. The boy looks down at it, dismayed. A blackboard behind reads nothing legible; a poster of an 18th-century London street is on the wall. Other pupils are packing their bags. *Style: …*
+
+**`intro-2.png`: the time machine appears.**
+> The same classroom, now empty except for the same teenage boy, who has leapt back from his desk in astonishment, chair tipping over. Beside the blackboard, a red British telephone box covered in brass pipes, cables and glowing blue lights is materialising in a burst of white light and swirling sparks. Papers are blowing about. *Style: …*
+
+**`intro-3.png`: the Historian.**
+> The same classroom. The door of the red telephone box time machine (brass pipes, cables, glowing blue lights) stands open, and a distinguished white-haired man in his sixties, in a grey suit and tie (a television historian), steps out and holds out his hand to the same teenage boy, beckoning him to come along. The boy hesitates, wide-eyed. Warm light spills from inside the box. *Style: …*
+
+**`ending.png`: the next day.**
+> A school exam hall the next morning, rows of desks. The same teenage boy stands up from his desk, punching the air in triumph, holding his marked exam paper with a large red grade circled at the top. Classmates turn to look; the same stern teacher in the tweed jacket, standing nearby, looks astonished but pleased. *Style: …*
+
+The Historian should look like `assets/sprites/historian.png`, and the time machine like `assets/sprites/time-machine.png`. If ChatGPT accepts reference images, attach those two.
+

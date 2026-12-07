@@ -6,4 +6,3 @@ export const PUDDINGS_REQUIRED = 25
 
 /** How close the player must be to PRESS E TO CONVERSE */
 export const INTERACT_DISTANCE = 5
-

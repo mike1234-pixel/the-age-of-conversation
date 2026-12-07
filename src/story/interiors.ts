@@ -55,7 +55,10 @@ const doorway = (wall: { x: number; z: number }, facing: Edge, width: number) =>
 /** A door you go through by walking into it */
 interface Threshold {
   isIn: (x: number, z: number) => boolean
-  go: () => Promise<void>
+  /** Goes through; resolves true if the player went in */
+  go: () => Promise<boolean | void>
+  /** Called once the player is through, and free to act */
+  after?: () => void
   /** Only goes off as you step into it, not while you stand there */
   armed: boolean
 }
@@ -69,7 +72,8 @@ interface Threshold {
 export const setupInteriors = (
   scene: Scene,
   camera: PerspectiveCamera,
-  mayEnter: Partial<Record<InteriorKey, () => Promise<boolean>>> = {}
+  mayEnter: Partial<Record<InteriorKey, () => Promise<boolean>>> = {},
+  onEnter: Partial<Record<InteriorKey, () => void>> = {}
 ): (() => void) => {
   const thresholds: Threshold[] = []
 
@@ -82,7 +86,9 @@ export const setupInteriors = (
       go: async () => {
         const allowed = await (mayEnter[key]?.() ?? Promise.resolve(true))
         if (allowed) await goThrough(camera, spec.inside)
+        return allowed
       },
+      after: () => onEnter[key]?.(),
       armed: true,
     })
 
@@ -131,10 +137,15 @@ export const setupInteriors = (
       busy = true
       state.inConversation = true
       hideHint()
-      threshold.go().finally(() => {
-        state.inConversation = false
-        busy = false
-      })
+      threshold
+        .go()
+        .finally(() => {
+          state.inConversation = false
+          busy = false
+        })
+        .then((entered) => {
+          if (entered) threshold.after?.()
+        })
       return
     }
   }

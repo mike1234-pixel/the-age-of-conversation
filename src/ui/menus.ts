@@ -122,6 +122,7 @@ export interface TitleActions {
 export const showTitleScreen = (actions: TitleActions): (() => void) => {
   const screen = element("div", "title-screen")
   document.body.classList.add("on-title")
+  document.body.classList.remove("booting") // the game behind can be seen now
 
   const heading = element("div", "title-heading")
   heading.append(

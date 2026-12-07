@@ -23,25 +23,6 @@ export const gradeFor = (score: number, questions: number): Grade => {
 const escape = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
-/** The obligatory dramatic interstitial */
-export const showNextDay = (result: Result): Promise<void> => {
-  const { grade } = gradeFor(result.score, result.questions)
-  const card = document.createElement("div")
-  card.className = "next-day"
-  card.innerHTML = `<p>THE NEXT DAY…</p><small hidden>Your History Exam result: <strong>${grade}</strong></small>`
-  document.body.appendChild(card)
-
-  return new Promise((resolve) => {
-    window.setTimeout(() => {
-      card.querySelector("small")!.hidden = false
-    }, 2500)
-    window.setTimeout(() => {
-      card.remove()
-      resolve()
-    }, 6000)
-  })
-}
-
 export const showCertificate = (result: Result): void => {
   const { grade, note } = gradeFor(result.score, result.questions)
   const date = new Date().toLocaleDateString("en-GB", {

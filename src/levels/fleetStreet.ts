@@ -777,13 +777,14 @@ export const bookseller = {
 /** The court at the Old Bailey: the Judge, the prisoner, a witness and the jury */
 export const courtCast = {
   judge: { name: "the Judge", sprite: passerBy.fashionable.sprite, position: { x: 651.8, y: 3.5, z: -239 } },
-  prisoner: { name: "the Prisoner", sprite: passerBy.stoutLady.sprite, position: { x: 660.7, y: 2.6, z: -243.4 } },
-  witness: { name: "the Pastry Cook", sprite: passerBy.stoutGentleman.sprite, position: { x: 655.4, y: 3.0, z: -245.7 } },
+  /** In the dock, to the Judge's left as you come in */
+  prisoner: { name: "the Prisoner", sprite: passerBy.stoutLady.sprite, position: { x: 655.5, y: 2.6, z: -232.4 } },
+  witness: { name: "the Watchman", sprite: passerBy.stoutGentleman.sprite, position: { x: 655.4, y: 3.0, z: -245.7 } },
   jurymen: [
-    { x: 655.2, z: -231.6, sprite: passerBy.gentleman.sprite },
-    { x: 657.4, z: -231.6, sprite: passerBy.stoutGentleman.sprite },
-    { x: 659.6, z: -231.6, sprite: passerBy.gentleman.sprite },
-    { x: 661.8, z: -231.6, sprite: passerBy.stoutGentleman.sprite },
+    { x: 658.6, z: -246.6, sprite: passerBy.gentleman.sprite },
+    { x: 659.9, z: -246.6, sprite: passerBy.stoutGentleman.sprite },
+    { x: 661.2, z: -246.6, sprite: passerBy.gentleman.sprite },
+    { x: 662.4, z: -246.6, sprite: passerBy.stoutGentleman.sprite },
   ],
 }
 

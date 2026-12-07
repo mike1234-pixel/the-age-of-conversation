@@ -309,7 +309,7 @@ export const alerts = {
     heading: `You have recovered all ${total} plum puddings!`,
     body: [
       "Every last one of Dr Johnson's PLUM PUDDINGS has been recovered from the streets of London. Not one has been left behind.",
-      "In honour of this remarkable achievement, a display of FIREWORKS will now be given over the City, such as may be seen at the pleasure gardens of Vauxhall and Ranelagh. Go out of doors and LOOK UP!",
+      "In honour of this remarkable achievement, night will fall, and a display of FIREWORKS will be given over the City, such as may be seen at the pleasure gardens of Vauxhall and Ranelagh. Go out of doors and LOOK UP!",
       "Your Certificate of Achievement will be awarded WITH SPECIAL DISTINCTION.",
     ],
     footer: "★ ALL PLUM PUDDINGS RECOVERED ★",

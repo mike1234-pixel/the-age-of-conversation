@@ -119,6 +119,8 @@ import { HodgeSightings } from "./story/hodgeSightings"
 import { setupPauseMenu } from "./ui/pause"
 import { createCompass } from "./ui/compass"
 import { showAlert } from "./ui/alert"
+import { playStory } from "./ui/story"
+import { introStory } from "./constants/story"
 import { Fireworks } from "./story/fireworks"
 import { setupInteriors } from "./story/interiors"
 import { setupOldBailey } from "./story/oldBailey"
@@ -271,9 +273,14 @@ const johnsonsCourt = setupJohnsonsCourt(scene)
 npcs.push(...johnsonsCourt.characters)
 
 // Dr Johnson's house and the Cheshire Cheese
-const updateInteriors = setupInteriors(scene, camera, {
-  johnsonsHouse: johnsonsCourt.mayEnterHouse,
-})
+// The Old Bailey's trial begins the moment you walk in
+let startTrial = () => {}
+const updateInteriors = setupInteriors(
+  scene,
+  camera,
+  { johnsonsHouse: johnsonsCourt.mayEnterHouse },
+  { oldBailey: () => startTrial() }
+)
 
 // Passers-by, in the streets and in the Cheshire Cheese
 crowdSpecs.forEach((spec, i) =>
@@ -295,7 +302,9 @@ crowdSpecs.forEach((spec, i) =>
 for (const spec of indoorPeople) addNpc(spec, textureFor(spec.sprite))
 
 // The court at the Old Bailey
-npcs.push(...setupOldBailey(scene, textureFor))
+const court = setupOldBailey(scene, textureFor)
+npcs.push(...court.characters)
+startTrial = court.startTrial
 
 const compass = createCompass()
 const puddingCompass = createCompass("compass-puddings")
@@ -607,6 +616,8 @@ const boot = async () => {
   initAudio()
   startMusic()
   await showSplash()
+  // The story so far, in pictures: the classroom, and the Historian's arrival
+  await playStory(introStory)
   hideTitle = showTitleScreen({
     canContinue: () => loadGame() !== null,
     onNewGame: newGame,
@@ -901,7 +912,7 @@ function animate(): void {
   } else if (allPuddingsDue && !state.inConversation && !state.gameComplete) {
     allPuddingsDue = false
     hideHint()
-    showAlert(alerts.allPuddings(PUDDINGS_TOTAL)).then(() => fireworks.start(60))
+    showAlert(alerts.allPuddings(PUDDINGS_TOTAL)).then(() => fireworks.start(90))
   }
   fireworks.update()
 

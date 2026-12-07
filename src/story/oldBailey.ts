@@ -2,7 +2,7 @@ import type { Scene, Texture } from "three"
 import { Character } from "../entities/character"
 import { courtCast } from "../levels/fleetStreet"
 import { trial } from "../constants/crowd"
-import { registerInteractive } from "../setup/interactions"
+import { interactWith, registerInteractive } from "../setup/interactions"
 import { choose, say, type Line } from "../ui/dialogueBox"
 import { playCorrect } from "../audio/sfx"
 
@@ -11,7 +11,10 @@ import { playCorrect } from "../audio/sfx"
  * the jury, hear the case of the plum puddings, and give the verdict.
  * @returns The people of the court
  */
-export const setupOldBailey = (scene: Scene, textureFor: (path: string) => Texture): Character[] => {
+export const setupOldBailey = (
+  scene: Scene,
+  textureFor: (path: string) => Texture
+): { characters: Character[]; startTrial: () => void } => {
   const person = (name: string, sprite: string, position: { x: number; y: number; z: number }) =>
     new Character({ scene, name, texture: textureFor(sprite), position, scale: { x: 3, y: 3 } })
 
@@ -43,7 +46,7 @@ export const setupOldBailey = (scene: Scene, textureFor: (path: string) => Textu
       return
     }
     await asJudge(trial.opening)
-    await sayAll("The Pastry Cook", w.sprite, trial.witness)
+    await sayAll("The Watchman", w.sprite, trial.witness)
     await asPrisoner(trial.defence)
     verdict = await choose(line("The Judge", j.sprite, trial.question), trial.verdicts)
     const outcome = trial.outcomes[verdict]
@@ -56,7 +59,12 @@ export const setupOldBailey = (scene: Scene, textureFor: (path: string) => Textu
   registerInteractive(prisoner, () =>
     asPrisoner(verdict === null ? trial.prisonerBefore[0] : [trial.outcomes[verdict].prisoner])
   )
-  registerInteractive(witness, () => sayAll("The Pastry Cook", w.sprite, trial.witnessLines[0]))
+  registerInteractive(witness, () => sayAll("The Watchman", w.sprite, trial.witnessLines[0]))
 
-  return [judge, prisoner, witness, ...jurymen]
+  /** The trial begins the moment you walk in (once) */
+  const startTrial = () => {
+    if (verdict === null) interactWith(judge)
+  }
+
+  return { characters: [judge, prisoner, witness, ...jurymen], startTrial }
 }

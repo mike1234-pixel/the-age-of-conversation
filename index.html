@@ -6,8 +6,13 @@
     <link rel="stylesheet" href="./src/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Age of Conversation: Words, Wit, &amp; The City (1996)</title>
+    <!-- Black, with the HUD hidden, from the very first moment until the title screen -->
+    <style>
+      body.booting { background: #000; }
+      body.booting .status-bar { visibility: hidden; }
+    </style>
   </head>
-  <body>
+  <body class="booting">
     <div id="app">
       <div class="status-bar">
         <div class="hud-row" id="hud-row">

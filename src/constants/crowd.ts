@@ -103,13 +103,13 @@ export const bookshop = {
 export const trial = {
   opening: [
     "Silence in court! Ah, you are just in time, Sir. One of the jurymen has been taken ill. You shall take his place.",
-    "The prisoner at the bar, Sarah Hollis, is indicted for stealing six plum puddings, value two shillings, the goods of Thomas Gale, pastry cook, of Fleet Street.",
+    "The prisoner at the bar, Sarah Hollis, is indicted for that she did steal FIFTY PLUM PUDDINGS, value ten shillings, intended for the table of Dr Samuel Johnson, and did MALICIOUSLY and WITH INTENT scatter the same about Fleet Street and the lanes adjoining.",
   ],
   witness: [
-    "I set the puddings in my window to cool, my Lord. When I turned round, they were gone, and the prisoner was running down Fleet Street with her apron full.",
+    "I was going my rounds in Fleet Street, my Lord, when I saw plum puddings rolling in every direction. The prisoner was standing in the midst of them, with a pudding in each hand.",
   ],
   defence: [
-    "I never took them from his window, my Lord! I found them lying in the street. There are plum puddings all over Fleet Street this morning. Everybody says a cat scattered them.",
+    "I was picking them UP, my Lord, not throwing them DOWN! It was a cat that scattered them, a great grey cat. Ask anybody in Fleet Street!",
   ],
   question: "Gentlemen of the jury, you have heard the evidence. How say you? Is the prisoner guilty or not guilty?",
   verdicts: [
@@ -120,20 +120,20 @@ export const trial = {
   outcomes: [
     {
       judge: [
-        "Guilty, of goods to the value of two shillings. That is grand larceny.",
+        "Guilty, of stealing goods to the value of ten shillings, and of malicious mischief besides. That is grand larceny.",
         "Sarah Hollis, the sentence of this court is that you be transported to His Majesty's colonies in America, for the term of seven years.",
       ],
-      prisoner: "Seven years, for six puddings! Have mercy, my Lord!",
+      prisoner: "Seven years, for picking up puddings! Have mercy, my Lord!",
     },
     {
       judge: [
-        "Not guilty. The prisoner is discharged. Mrs Hollis, I advise you to leave the puddings in the street, where you found them.",
+        "Not guilty. The prisoner is discharged. Mrs Hollis, should you meet that cat again, I advise you to leave its puddings where they fall.",
       ],
       prisoner: "God bless you, Sir! God bless the jury!",
     },
     {
       judge: [
-        "Tenpence? Six plum puddings, for tenpence? Very well. Goods worth less than a shilling make it petty larceny, and not a transporting matter.",
+        "Tenpence? Fifty plum puddings, for tenpence? Very well. Goods worth less than a shilling make it petty larceny, and not a transporting matter.",
         "Sarah Hollis, you are to be privately whipped, and discharged.",
         "I know very well what the jury is about, Sir. When a jury values the goods at less than a shilling to spare the prisoner, it is called PIOUS PERJURY. It happens in this court every day.",
       ],
@@ -141,12 +141,12 @@ export const trial = {
     },
   ],
   evidence:
-    "The puddings are produced in evidence. The court has no further use for them. Pray take one, Sir, for your trouble.",
+    "Some of the puddings are produced in evidence. The court has no further use for them. Pray take one, Sir, for your trouble.",
   afterwards: [
     "The court thanks you for your service, Sir. The Proceedings of this court are printed and sold in the street, so you may read all about it.",
   ],
-  prisonerBefore: [["I never took them, Sir. You will see. The jury will see."]],
-  witnessLines: [["Six of my best puddings, Sir. Two shillings' worth, if they were a penny."]],
+  prisonerBefore: [["I never stole them, Sir. It was the cat. You will see. The jury will see."]],
+  witnessLines: [["Fifty puddings, Sir, all over the street. I have kept the watch for thirty years and never seen the like."]],
   jurymen: [
     ["Twelve of us, Sir, and not one of us has had his dinner."],
     ["I always listen very carefully to the evidence, Sir. Then I do what the foreman does."],

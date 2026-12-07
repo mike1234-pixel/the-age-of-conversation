@@ -774,31 +774,34 @@ export const buildOldBailey = (scene: Scene, spec: InteriorSpec): (() => void) =
   f.candle(x0 + 3.3, 2.68, cz - 2)
   f.candle(x0 + 3.3, 2.68, cz + 2)
 
-  // The dock, with iron spikes along its rail, and the mirror above it,
-  // which throws light on the prisoner's face so the jury can see it
-  const dock: [number, number, number, number] = [x1 - 6.5, x1 - 4, z0 + 2.5, z0 + 6.5]
-  const [dx0, dx1, dz0, dz1] = dock
+  // The dock, beside the bench on the Judge's left as you come in, so the
+  // prisoner is the first thing you see. Iron spikes run along its rail, and
+  // a mirror hangs before it to throw light on the prisoner's face.
+  const [dx0, dx1, dz0, dz1] = [x0 + 4, x0 + 7, z1 - 4.2, z1 - 0.6]
   f.box(oak, [dx0, dx1], [0, 0.6], [dz0, dz1], true)
   f.box(oak, [dx0, dx0 + 0.15], [0.6, 1.9], [dz0, dz1])
   f.box(oak, [dx1 - 0.15, dx1], [0.6, 1.9], [dz0, dz1])
   f.box(oak, [dx0, dx1], [0.6, 1.9], [dz0, dz0 + 0.15])
   f.box(oak, [dx0, dx1], [0.6, 1.9], [dz1 - 0.15, dz1])
   for (let z = dz0 + 0.2; z < dz1; z += 0.35) {
-    f.box(iron, [dx0 + 0.04, dx0 + 0.1], [1.9, 2.25], [z - 0.03, z + 0.03])
+    f.box(iron, [dx1 - 0.1, dx1 - 0.04], [1.9, 2.25], [z - 0.03, z + 0.03])
+  }
+  for (let x = dx0 + 0.2; x < dx1; x += 0.35) {
+    f.box(iron, [x - 0.03, x + 0.03], [1.9, 2.25], [dz0 + 0.04, dz0 + 0.1])
   }
   const mirror = new MeshBasicMaterial({ color: 0xdfe6ea })
-  f.box(shaded(0xc9a74a), [dx0 - 1.2, dx0 - 1.1], [4.6, 6.0], [dz0 + 0.8, dz1 - 0.8])
-  f.plane(mirror, [dx0 - 1.08, 5.3, (dz0 + dz1) / 2], [dz1 - dz0 - 1.8, 1.2], "+x")
+  f.box(shaded(0xc9a74a), [dx1 + 1.4, dx1 + 1.5], [4.6, 6.0], [dz0 + 0.6, dz1 - 0.6])
+  f.plane(mirror, [dx1 + 1.38, 5.3, (dz0 + dz1) / 2], [dz1 - dz0 - 1.6, 1.2], "-x")
 
-  // The witness box, raised, to one side of the bench
+  // The witness box, raised, on the Judge's other side
   f.box(oak, [x0 + 4.4, x0 + 6.4], [0, 1.0], [z0 + 1.2, z0 + 3.4], true)
   f.box(oak, [x0 + 6.25, x0 + 6.4], [1.0, 2.0], [z0 + 1.2, z0 + 3.4])
   f.box(oak, [x0 + 4.4, x0 + 6.4], [1.0, 2.0], [z0 + 3.25, z0 + 3.4])
 
-  // The jury box along the other wall: two rows of benches behind a rail
-  f.box(oak, [x0 + 4.2, x1 - 3.4], [0, 0.4], [z1 - 2.6, z1 - 0.4], true)
-  f.box(oak, [x0 + 4.2, x1 - 3.4], [0.4, 1.5], [z1 - 2.75, z1 - 2.6])
-  f.box(darkOak, [x0 + 4.2, x1 - 3.4], [0.4, 1.0], [z1 - 0.9, z1 - 0.4])
+  // The jury box along the wall beyond it: two rows of benches behind a rail
+  f.box(oak, [x0 + 7.6, x1 - 3.2], [0, 0.4], [z0 + 0.4, z0 + 2.6], true)
+  f.box(oak, [x0 + 7.6, x1 - 3.2], [0.4, 1.5], [z0 + 2.6, z0 + 2.75])
+  f.box(darkOak, [x0 + 7.6, x1 - 3.2], [0.4, 1.0], [z0 + 0.4, z0 + 0.9])
 
   // The counsel's table, covered in green baize, with briefs and the evidence
   const top = table(f, [x0 + 5.2, x0 + 8.4], [cz - 1.0, cz + 1.0], 1.15, oak)

@@ -9,7 +9,9 @@ import { converse, registerInteractive } from "../setup/interactions"
 import { state } from "../state"
 import { setPuddingCount } from "../ui/hud"
 import { askText, choose, narrate, say, wait, type Line } from "../ui/dialogueBox"
-import { showCertificate, showNextDay } from "../ui/certificate"
+import { gradeFor, showCertificate } from "../ui/certificate"
+import { playStory } from "../ui/story"
+import { endingStory } from "../constants/story"
 import { playBell, playCorrect, playWrong } from "../audio/sfx"
 import { startMinuet } from "../audio/music"
 import { showAlert } from "../ui/alert"
@@ -176,7 +178,8 @@ export const setupJohnsonsCourt = (
     const result = { name, puddings, score, questions: quiz.length }
 
     document.querySelector<HTMLElement>(".dialogue-box")?.setAttribute("hidden", "")
-    await showNextDay(result)
+    // The next day, in the exam hall
+    await playStory(endingStory(gradeFor(result.score, result.questions).grade), { skippable: false })
     showCertificate(result)
   })
 

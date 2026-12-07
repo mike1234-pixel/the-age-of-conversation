@@ -2,6 +2,12 @@ import {
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
+  BackSide,
+  Color,
+  Fog,
+  Mesh,
+  MeshBasicMaterial,
+  SphereGeometry,
   Points,
   PointsMaterial,
   SRGBColorSpace,
@@ -14,6 +20,12 @@ import { isWalkable } from "../levels/fleetStreet"
 
 const PARTICLES = 160
 const BURST_SECONDS = 2.6
+/** How long night takes to fall, and to lift again */
+const FADE_SECONDS = 6
+
+/** The night sky, and the fog in the streets at night */
+const NIGHT = new Color(0x04050c)
+const NIGHT_FOG = new Color(0x0a0c16)
 const COLOURS = [0xffd24a, 0xff5a3a, 0xffffff, 0x6aff8a, 0x7ab0ff, 0xff7ad8]
 
 let spark: CanvasTexture | null = null
@@ -50,16 +62,84 @@ export class Fireworks {
   private bursts: Burst[] = []
   private until = 0
   private nextAt = 0
+  /** The daytime sky and fog, put back when the display is over */
+  /** The daytime fog, put back when the display is over */
+  private day: { fog: Color; near: number; far: number } | null = null
+  /** 0 is day, 1 is full night */
+  private dusk = 0
+  private lastFrame = performance.now()
+  /**
+   * A dark dome round the player, in front of the painted sky and behind
+   * everything else. Fading it in darkens the sky smoothly.
+   */
+  private nightDome: Mesh<SphereGeometry, MeshBasicMaterial>
 
   constructor(scene: Scene, camera: Camera) {
     this.scene = scene
     this.camera = camera
+    this.nightDome = new Mesh(
+      new SphereGeometry(900, 32, 16),
+      new MeshBasicMaterial({
+        color: NIGHT,
+        side: BackSide,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        fog: false,
+      })
+    )
+    this.nightDome.renderOrder = -10
+    this.nightDome.visible = false
+    scene.add(this.nightDome)
   }
 
-  /** Starts a display lasting this many seconds */
+  /** Starts a display lasting this many seconds. Night falls for it, so the fireworks show. */
   start(seconds: number): void {
     this.until = performance.now() + seconds * 1000
-    this.nextAt = performance.now() + 600
+    // The first rocket goes up once night has mostly fallen
+    this.nextAt = performance.now() + FADE_SECONDS * 700
+    if (!this.day) {
+      const fog = this.scene.fog as Fog | null
+      this.day = {
+        fog: fog ? fog.color.clone() : new Color(0x9a948a),
+        near: fog?.near ?? 40,
+        far: fog?.far ?? 140,
+      }
+    }
+  }
+
+  /**
+   * Fades gradually towards night (1) or back to day (0), over a few seconds
+   * whatever the frame rate: the sky darkens and the fog draws in together.
+   */
+  private fadeSky(target: number, seconds: number) {
+    if (!this.day || this.dusk === target) return
+    const step = Math.min(0.1, seconds) / FADE_SECONDS
+    this.dusk += Math.sign(target - this.dusk) * Math.min(Math.abs(target - this.dusk), step)
+    // Ease in and out, so it starts and finishes gently
+    const t = this.dusk * this.dusk * (3 - 2 * this.dusk)
+
+    this.nightDome.visible = t > 0
+    this.nightDome.position.copy(this.camera.position)
+    this.nightDome.material.opacity = t
+
+    const fog = this.scene.fog as Fog | null
+    if (fog) {
+      // The night closes in: the fog comes nearer, so the street goes dark
+      fog.color.copy(this.day.fog).lerp(NIGHT_FOG, t)
+      fog.near = this.day.near + (6 - this.day.near) * t
+      fog.far = this.day.far + (70 - this.day.far) * t
+    }
+    if (this.dusk <= 0) {
+      // Fully day again
+      this.nightDome.visible = false
+      if (fog) {
+        fog.color.copy(this.day.fog)
+        fog.near = this.day.near
+        fog.far = this.day.far
+      }
+      this.day = null
+    }
   }
 
   private launch() {
@@ -112,6 +192,10 @@ export class Fireworks {
 
   update(): void {
     const now = performance.now()
+    const seconds = (now - this.lastFrame) / 1000
+    this.lastFrame = now
+    this.fadeSky(now < this.until ? 1 : 0, seconds)
+    if (this.dusk > 0) this.nightDome.position.copy(this.camera.position)
     const { x, z } = this.camera.position
     const outdoors = isWalkable(x, z)
     if (now < this.until && now >= this.nextAt) {

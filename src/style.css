@@ -4,6 +4,20 @@ body {
   background-color: #002c11;
 }
 
+/*
+ * While starting up (the installer, the publisher's splash and the opening
+ * story), the game behind stays hidden, so nothing flashes between screens.
+ * It is revealed when the title screen appears.
+ */
+.booting {
+  background-color: #000;
+}
+
+.booting .game-canvas,
+.booting .status-bar {
+  visibility: hidden;
+}
+
 #game-container {
   position: fixed;
   inset: 0;
@@ -262,30 +276,6 @@ body {
 }
 
 /* THE NEXT DAY… */
-
-.next-day {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  background: #000;
-  color: #fff;
-  font-family: Verdana, Tahoma, sans-serif;
-  font-size: 48px;
-  text-align: center;
-}
-
-.next-day p {
-  margin: 0;
-}
-
-.next-day small {
-  font-size: 28px;
-}
 
 /* Certificate of Achievement */
 
@@ -1516,4 +1506,67 @@ body {
 
 .compass-puddings .compass-label strong {
   color: #5a2a00;
+}
+
+/* ───────────── The opening and closing stills ───────────── */
+
+.story-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 9; /* just under the dialogue box */
+  overflow: hidden;
+  background: #000;
+  transition: opacity 0.5s;
+}
+
+.story-out {
+  opacity: 0;
+}
+
+.story-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* A slow zoom across each picture */
+.story-image-in {
+  opacity: 1;
+  animation: story-zoom 20s linear forwards;
+}
+
+@keyframes story-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.story-caption {
+  position: absolute;
+  top: 36px;
+  left: 64px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.75);
+  border-left: 4px solid #c9a74a;
+  color: #f2ead6;
+  font: bold 20px "Times New Roman", Georgia, serif;
+  letter-spacing: 0.12em;
+}
+
+/* The HUD stays hidden while a story is told */
+.in-story .status-bar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-image-in {
+    animation: none;
+  }
 }

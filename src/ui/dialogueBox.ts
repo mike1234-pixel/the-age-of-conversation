@@ -192,6 +192,9 @@ export const sayAll = async (lines: Line[], { skippable = false } = {}): Promise
   }
 }
 
+/** True if the player pressed Skip during the last skippable sequence */
+export const wasSkipped = (): boolean => skipRequested
+
 /** Shows a line with no way to continue; used during cutscenes */
 export const narrate = (line: Line): void => {
   const ui = show(line)

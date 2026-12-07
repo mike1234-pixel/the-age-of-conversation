@@ -276,11 +276,20 @@ export const buildStPaulsInside = (scene: Scene, _spec: InteriorSpec): (() => vo
   }
 
   // ── Floors, and what you can walk on ──
-  const floorRect = (x0: number, x1: number, z0: number, z1: number) => {
-    const geometry = new PlaneGeometry(x1 - x0, z1 - z0)
-    scaleUvs(geometry, (x1 - x0) / 3, (z1 - z0) / 3)
-    const floor = add(geometry, floorMaterial, [W((x0 + x1) / 2), FLOOR, Z((z0 + z1) / 2)])
-    floor.rotation.x = -Math.PI / 2
+  /**
+   * Sets a flat floor's texture from where it is in the church, so the
+   * marble squares line up from one piece of floor to the next.
+   * The geometry is in its own XY plane, centred at (cx, cz), before it is
+   * laid flat (which turns its y into -z).
+   */
+  const worldUvs = (geometry: BufferGeometry, cx: number, cz: number) => {
+    const position = geometry.attributes.position
+    const uv = geometry.attributes.uv
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, (cx + position.getX(i)) / 3, -(cz - position.getY(i)) / 3)
+    }
+  }
+  const walkOn = (x0: number, x1: number, z0: number, z1: number) => {
     const walk = new Platform(scene, {
       x: W((x0 + x1) / 2),
       y: 0,
@@ -291,17 +300,32 @@ export const buildStPaulsInside = (scene: Scene, _spec: InteriorSpec): (() => vo
     })
     walk.mesh.visible = false
   }
-  floorRect(-n, n, east, 0) // nave and quire
-  floorRect(-t, t, cz0, cz1) // transepts
-  floorRect(-n + 5, n - 5, east - n + 4, east) // the apse
-  const apseFloor = add(new CircleGeometry(n, 32, Math.PI, Math.PI), floorMaterial, [W(0), FLOOR - 0.01, Z(east)])
+  const floorRect = (x0: number, x1: number, z0: number, z1: number) => {
+    const geometry = new PlaneGeometry(x1 - x0, z1 - z0)
+    worldUvs(geometry, (x0 + x1) / 2, (z0 + z1) / 2)
+    const floor = add(geometry, floorMaterial, [W((x0 + x1) / 2), FLOOR, Z((z0 + z1) / 2)])
+    floor.rotation.x = -Math.PI / 2
+  }
+  // The floor is laid in pieces that don't overlap, so none of them flicker
+  floorRect(-n, n, east, 0) // nave, crossing and quire
+  floorRect(-t, -n, cz0, cz1) // north transept
+  floorRect(n, t, cz0, cz1) // south transept
+  const apseHalf = new CircleGeometry(n, 32, 0, Math.PI) // the half beyond the quire
+  worldUvs(apseHalf, 0, east)
+  const apseFloor = add(apseHalf, floorMaterial, [W(0), FLOOR, Z(east)])
   apseFloor.rotation.x = -Math.PI / 2
+  // What you can walk on: these may overlap, as nobody sees them
+  walkOn(-n, n, east, 0)
+  walkOn(-t, t, cz0, cz1)
+  walkOn(-n + 4, n - 4, east - n + 3, east + 1)
   const compass = add(
     new CircleGeometry(9, 48),
     new MeshBasicMaterial({ map: compassTexture(), transparent: true }),
-    [W(0), FLOOR + 0.01, Z(cc)]
+    [W(0), FLOOR + 0.04, Z(cc)]
   )
   compass.rotation.x = -Math.PI / 2
+  compass.material.polygonOffset = true
+  compass.material.polygonOffsetFactor = -2
 
   // ── Walls of Portland stone ──
   const wall = (x0: number, z0: number, x1: number, z1: number, facing: "+x" | "-x" | "+z" | "-z") => {
@@ -338,7 +362,7 @@ export const buildStPaulsInside = (scene: Scene, _spec: InteriorSpec): (() => vo
   for (const zs of archRows) {
     for (const x of pierXs) {
       for (const z of zs) {
-        f.box([stoneShade], [W(x - 1.4), W(x + 1.4)], [0, 15], [Z(z - 1.4), Z(z + 1.4)], true)
+        f.box(stoneShade, [W(x - 1.4), W(x + 1.4)], [0, 15], [Z(z - 1.4), Z(z + 1.4)], true)
         f.box(gold, [W(x - 1.5), W(x + 1.5)], [15, 15.3], [Z(z - 1.5), Z(z + 1.5)])
       }
       for (let i = 0; i < zs.length - 1; i++) {
@@ -383,6 +407,12 @@ export const buildStPaulsInside = (scene: Scene, _spec: InteriorSpec): (() => vo
   ceiling(-n, n, east, cz0)
   ceiling(-t, -n, cz0, cz1)
   ceiling(n, t, cz0, cz1)
+  // A half-dome over the apse
+  add(
+    new SphereGeometry(n, 32, 12, Math.PI, Math.PI, 0, Math.PI / 2),
+    new MeshBasicMaterial({ color: 0xf4efe4, side: BackSide }),
+    [W(0), FLOOR + H, Z(east)]
+  )
   for (const z of [-12, -28, -44, -96, -110]) {
     const saucer = add(new CircleGeometry(6, 32), new MeshBasicMaterial({ color: 0xfbf8f0, side: DoubleSide }), [
       W(0),
