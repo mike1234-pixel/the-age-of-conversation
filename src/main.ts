@@ -13,7 +13,7 @@ import {
   updateInteractions,
 } from "./setup/interactions"
 import { setupControls } from "./setup/controls"
-import { startMusic } from "./audio/music"
+import { playTrack, startMusic, type TrackName } from "./audio/music"
 import { applyAudioSettings, initAudio } from "./audio/engine"
 import { playFootstep, playLanding, type Surface } from "./audio/sfx"
 import { clearKeys } from "./setup/input"
@@ -55,6 +55,7 @@ import { applyGravity } from "./physics/applyGravity"
 import { dialogue } from "./constants/dialogue"
 import { PlumPudding } from "./entities/plumPudding"
 import { buildStreets } from "./entities/streets"
+import { buildLanterns } from "./entities/lanterns"
 import { Spot } from "./entities/spot"
 import { SpriteEntity } from "./entities/spriteEntity"
 import { TextureLoader, Vector3, type Texture } from "three"
@@ -65,6 +66,7 @@ import {
   FLEET_STREET_HALF_WIDTH,
   interiorAt,
   interiors,
+  type InteriorKey,
   nearestLandmark,
   placeName,
   streetDoorOf,
@@ -82,6 +84,7 @@ import {
   shopSigns,
   SESSIONS_HOUSE,
   ST_DUNSTANS,
+  lanternPositions,
   streetList,
   TEMPLE_BAR_Z,
   type NpcSpec,
@@ -127,7 +130,6 @@ import { setupOldBailey } from "./story/oldBailey"
 import { crowdAfterFireworks, crowdDirections, crowdLines } from "./constants/crowd"
 import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
-import { startMinuet } from "./audio/music"
 import { playCorrect } from "./audio/sfx"
 
 // Initial Setup
@@ -166,6 +168,7 @@ buildTempleBar(scene, TEMPLE_BAR_Z)
 buildStPauls(scene, -335)
 buildStDunstans(scene, ST_DUNSTANS)
 buildSessionsHouse(scene, SESSIONS_HOUSE)
+buildLanterns(scene, lanternPositions)
 buildStBrides(scene, 27, -178)
 buildShopSigns(scene, shopSigns)
 buildNameBoards(scene, nameBoards)
@@ -615,6 +618,7 @@ const boot = async () => {
   await showLoadingScreen()
   initAudio()
   startMusic()
+  playTrack("street")
   await showSplash()
   // The story so far, in pictures: the classroom, and the Historian's arrival
   await playStory(introStory)
@@ -727,7 +731,8 @@ const applyCode = (code: string): string | null => {
       break
     }
     case "MUSICK":
-      startMinuet()
+      // The minuet, out in the streets too
+      streetTrack = "minuet"
       break
     case "PUDDINGTIME":
       for (const pudding of plumPuddings) if (!pudding.collected) pudding.collect(true)
@@ -833,6 +838,29 @@ const updateCompass = () => {
   )
 }
 
+// ── Music for each place ─────────────────────────────────
+
+/** Out of doors: Handel, or the minuet if the MUSICK code has been entered */
+let streetTrack: TrackName = "street"
+
+/** The music for each room you can go into */
+const roomMusic: Record<InteriorKey, TrackName> = {
+  johnsonsHouse: "minuet",
+  cheshireCheese: "tavern",
+  coffeeHouse: "coffee",
+  bookseller: "study",
+  printer: "study",
+  stBrides: "church",
+  stDunstans: "church",
+  stPauls: "cathedral",
+  oldBailey: "court",
+}
+
+const updateMusic = () => {
+  const room = interiorAt(camera.position.x, camera.position.z)
+  playTrack(room ? roomMusic[room] : streetTrack)
+}
+
 // ── Animation loop ───────────────────────────────────────
 
 /** Before the game starts, the camera wanders slowly up the street */
@@ -901,6 +929,7 @@ function animate(): void {
   }
   updateInteractions(playerPosition)
   updateInteriors()
+  if (!state.gameComplete) updateMusic()
   updateCompass()
 
   maybeShowHint()

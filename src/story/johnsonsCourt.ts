@@ -13,7 +13,7 @@ import { gradeFor, showCertificate } from "../ui/certificate"
 import { playStory } from "../ui/story"
 import { endingStory } from "../constants/story"
 import { playBell, playCorrect, playWrong } from "../audio/sfx"
-import { startMinuet } from "../audio/music"
+import { playTrack, startMinuet } from "../audio/music"
 import { showAlert } from "../ui/alert"
 import { alerts } from "../constants/extras"
 
@@ -178,7 +178,8 @@ export const setupJohnsonsCourt = (
     const result = { name, puddings, score, questions: quiz.length }
 
     document.querySelector<HTMLElement>(".dialogue-box")?.setAttribute("hidden", "")
-    // The next day, in the exam hall
+    // The next day, in the exam hall, to the Handel
+    playTrack("street")
     await playStory(endingStory(gradeFor(result.score, result.questions).grade), { skippable: false })
     showCertificate(result)
   })

@@ -833,3 +833,36 @@ export const nearestLandmark = (x: number, z: number): string =>
   landmarksForHints.reduce((best, l) =>
     Math.hypot(l.x - x, l.z - z) < Math.hypot(best.x - x, best.z - z) ? l : best
   ).name
+
+/**
+ * Oil lamps on iron posts, standing at the edge of the streets and courts.
+ * They glow, which shows best when night falls for the fireworks.
+ */
+export const lanternPositions: { x: number; z: number }[] = [
+  // Fleet Street, the north side
+  ...[86, 45, -9, -60, -95, -130, -160, -195].map((z) => ({ x: -7.3, z })),
+  // Fleet Street, the south side
+  ...[62, 20, -36, -78, -112, -145, -180].map((z) => ({ x: 7.3, z })),
+  // Ludgate Hill, up to St Paul's
+  { x: -7.3, z: -245 },
+  { x: 7.3, z: -262 },
+  { x: -7.3, z: -285 },
+  { x: 7.3, z: -302 },
+  // The lanes
+  { x: -30, z: 74.3 }, // Chancery Lane
+  { x: 20, z: 79.3 }, // Inner Temple Lane
+  { x: -50, z: -45.7 }, // Fetter Lane
+  { x: 30, z: -66.7 }, // Whitefriars Street
+  { x: 18, z: -162.7 }, // Bride Lane
+  { x: -35, z: -174.7 }, // Shoe Lane
+  { x: -34, z: -242.3 }, // Old Bailey
+  // The courts and Gough Square
+  { x: -12, z: -141.3 }, // Wine Office Court
+  { x: -31, z: -100.7 }, // Johnson's Court
+  { x: -31, z: -119.3 },
+  { x: -61.3, z: -129 }, // Gough Square
+  { x: -37, z: -149.3 },
+  // Fleet Market and New Bridge Street
+  { x: -25, z: -215.3 },
+  { x: 25, z: -215.3 },
+]

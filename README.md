@@ -40,7 +40,7 @@ The joke depends on keeping a few things consistent:
 - **Tutorials disguised as dialogue.** NPCs explain game mechanics (jumping, pointer lock, the ESC key) as if they were ordinary period conversation. Nobody in 1775 finds this odd.
 - **Cheerfully loose history.** The game sells itself as educational, but the period detail is a hazy mix of Georgian, Regency and Victorian-postcard England. Jane Austen gets quoted decades early. A telephone box is parked on the cobbles.
 - **The full CD-ROM wrapping.** A blue "Setup" installer, a publisher splash with a spinning disc, a title menu with a README.TXT of system requirements, Options, save and continue, and "Did You Know?" fact cards.
-- **Deliberately dated presentation.** The game renders at half resolution and is upscaled with pixelated filtering. All conversation happens in a Windows 98-style dialogue box, and the whole screen sits behind a CRT effect with scanlines and curved glass. Characters are flat billboard sprites that turn to face you. The houses are textured boxes. The background music is Handel's *Arrival of the Queen of Sheba* on a loop, and picking up a pudding plays a bell. The fake release year **(1996)** in the title is part of the bit.
+- **Deliberately dated presentation.** The game renders at half resolution and is upscaled with pixelated filtering. All conversation happens in a Windows 98-style dialogue box, and the whole screen sits behind a CRT effect with scanlines and curved glass. Characters are flat billboard sprites that turn to face you. The houses are textured boxes. Out in the streets (and over the opening and closing stills) the music is Handel's *Arrival of the Queen of Sheba* on a loop, and every room has its own synthesised music (a fiddle jig in the tavern, a string minuet in the coffee house, the organ in the churches, a solemn processional in the court). Picking up a pudding plays a bell. The fake release year **(1996)** in the title is part of the bit.
 - **Collectathon logic.** In a game nominally about the English language's greatest lexicographer, most of your time goes to jumping across wooden platforms to collect puddings, because every edutainment title of the period needed a progress bar.
 
 When you add content, ask whether it could have appeared, unironically, on a disc given away free with a Sunday newspaper.
@@ -131,6 +131,9 @@ Bugs are only fixed if they stop the game being played. The rest is authentic ja
 ## Credits
 
 - Music: Handel, *Entrance of the Queen of Sheba*, performed by Advent Chamber Orchestra, licensed under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). Via [chosic.com](https://www.chosic.com/free-music/all/).
-- Dr Johnson's scene: Minuet in G major, BWV Anh. 114 (Christian Petzold, from the 1725 Notebook for Anna Magdalena Bach). The composition is public domain, and it's sequenced and synthesised in `src/audio/music.ts`.
+- Dr Johnson's house: Minuet in G major, BWV Anh. 114 (Christian Petzold, from the 1725 Notebook for Anna Magdalena Bach). Public domain.
+- The churches: the *Old Hundredth* ("All people that on earth do dwell"), from the Genevan Psalter of 1551. Public domain.
+- The coffee-house minuet, the study piece, the tavern jig and the court's processional are original, written for the game in period style.
+- All of these are sequenced and synthesised in `src/audio/music.ts`.
 - Sound effects are synthesised with the Web Audio API, apart from the pudding bell. Voices use the browser's built-in speech synthesis.
 - Built with [three.js](https://threejs.org/), [TypeScript](https://www.typescriptlang.org/) and [Vite](https://vitejs.dev/).

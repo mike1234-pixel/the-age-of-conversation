@@ -24,8 +24,8 @@ export interface StoryScene {
 const TEACHER = "Mr Hartley"
 
 const historian = (text: string): StoryLine => ({ speaker: "The Historian", portrait: HISTORIAN, text })
-const teacher = (text: string): StoryLine => ({ speaker: TEACHER, text })
-const you = (text: string): StoryLine => ({ speaker: "You", text })
+const teacher = (text: string): StoryLine => ({ speaker: TEACHER, portrait: "assets/sprites/teacher.png", text })
+const you = (text: string): StoryLine => ({ speaker: "You", portrait: "assets/sprites/student.png", text })
 const narrator = (text: string): StoryLine => ({ speaker: "", text })
 
 export const introStory: StoryScene[] = [
