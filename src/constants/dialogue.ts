@@ -217,10 +217,11 @@ export const dialogue = {
   },
 
   historianEnding: [
-    "Splendid! Splendid! I have parked the TIME MACHINE just around the corner, entirely unnoticed by the populace.",
-    "You have conversed with the great Dr Johnson, recovered his puddings, and learned that a lexicographer is a harmless drudge. I can think of no finer preparation for an examination.",
-    "And now, before we return to the present, I shall issue your CERTIFICATE OF ACHIEVEMENT.",
+    "Well! WELL! My dear fellow, you have done it. You have actually done it. I have parked the time machine just around the corner, and not one person in London has noticed, which tells you everything you need to know about the eighteenth century.",
+    "When I found you, you had eight words on Samuel Johnson. EIGHT. Tonight you have conversed with the man himself, recovered his puddings, and learned that a lexicographer is a harmless drudge. That is not feeble. No. That is REMARKABLE.",
+    "You see? The BRAAIIN. It is a MUSCLE, and tonight you have USED it. Now don't you DARE let it go flabby.",
+    "And now, before we return to the present, your CERTIFICATE OF ACHIEVEMENT, which, for once, you have thoroughly deserved.",
   ],
   namePrompt:
-    "Please type your name as you would like it to appear on your Certificate of Achievement:",
+    "Your name, please, exactly as you would like it to appear on your Certificate of Achievement. Do try to spell it correctly. Dr Johnson would insist.",
 }

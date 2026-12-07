@@ -27,7 +27,7 @@ const profiles: Record<string, VoiceProfile> = {
   "The Bookseller": { pitch: 0.75, rate: 0.9 },
   "The Street Urchin": { pitch: 1.7, rate: 1.15 },
   "The Judge": { pitch: 0.65, rate: 0.85 },
-  "Mr Hartley": { pitch: 0.8, rate: 0.9 },
+  "Mr Plunkett": { pitch: 0.8, rate: 0.9 },
   You: { pitch: 1.15, rate: 1.05 },
   "The Vicar": { pitch: 0.85, rate: 0.9 },
   "The Canon": { pitch: 0.75, rate: 0.85 },
