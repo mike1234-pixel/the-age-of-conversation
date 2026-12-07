@@ -10,16 +10,22 @@
   <body>
     <div id="app">
       <div class="status-bar">
-        <div class="status-plum-pudding">
-          <img
-            src="assets/sprites/plum-pudding.png"
-            alt="plum pudding icon"
-            class="plum-pudding-icon"
-          />
-          <label for="plum-puddings" class="label-plum-pudding">
-            <span id="plum-pudding-count">0</span> of 50</label
-          >
-          <progress id="plum-puddings" value="0" max="50" />
+        <div class="hud-row" id="hud-row">
+          <div class="hud-panel status-plum-pudding">
+            <img
+              src="assets/sprites/plum-pudding.png"
+              alt="plum pudding icon"
+              class="plum-pudding-icon"
+            />
+            <div class="hud-pudding-count">
+              <label for="plum-puddings" class="label-plum-pudding">
+                <span id="plum-pudding-count">0</span> of 50</label
+              >
+              <progress id="plum-puddings" value="0" max="50"></progress>
+            </div>
+          </div>
+        </div>
+        <div class="status-hints">
           <span class="hud-dictionary">📖 Johnson's Dictionary: PRESS J</span>
           <span class="hud-sound" id="hud-sound"></span>
         </div>

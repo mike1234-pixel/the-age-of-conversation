@@ -65,6 +65,9 @@ import {
   FLEET_STREET_HALF_WIDTH,
   interiorAt,
   interiors,
+  nearestLandmark,
+  placeName,
+  streetDoorOf,
   johnsonsCourtCast,
   routeToJohnson,
   bookseller,
@@ -123,7 +126,7 @@ import { crowdAfterFireworks, crowdDirections, crowdLines } from "./constants/cr
 import { createWindow, element } from "./ui/win"
 import { dictionaryEntries } from "./constants/dictionary"
 import { startMinuet } from "./audio/music"
-import { playBell } from "./audio/sfx"
+import { playCorrect } from "./audio/sfx"
 
 // Initial Setup
 const scene = setupScene()
@@ -172,11 +175,8 @@ const chamberPots = new ChamberPots(scene)
 const plumPuddings = puddingPositions.map(
   (position) => new PlumPudding({ scene, position })
 )
-// One more is won from the Aristocrat
-if (plumPuddings.length + 1 !== PUDDINGS_TOTAL) {
-  console.warn(
-    `Expected ${PUDDINGS_TOTAL - 1} plum puddings in the street but placed ${plumPuddings.length}.`
-  )
+if (plumPuddings.length !== PUDDINGS_TOTAL) {
+  console.warn(`Expected ${PUDDINGS_TOTAL} plum puddings but placed ${plumPuddings.length}.`)
 }
 
 // Time Machine
@@ -232,7 +232,7 @@ const addNpc = (spec: NpcSpec, texture: Texture) => {
         speaker,
         spec.sprite,
         typeof opening === "function" ? opening() : opening,
-        awardAristocratPudding
+        awardRedHeels
       )
     }
     const conversation = spec.conversations[Math.min(visits++, spec.conversations.length - 1)]
@@ -243,10 +243,13 @@ const addNpc = (spec: NpcSpec, texture: Texture) => {
   addAmbusher(npc, speaker, spec.sprite)
   npcs.push(npc)
   if (spec.greets) greeters.push(npc)
+  if (spec.approaches) approachers.push({ npc, distance: spec.approaches })
 }
 
 /** People who hail the player as they come near, the first time */
 const greeters: Character[] = []
+/** People who come over to the player the first time the player comes near */
+const approachers: { npc: Character; distance: number }[] = []
 const GREET_DISTANCE = 4.5
 const updateGreeters = (player: { x: number; y: number; z: number }) => {
   for (const [i, npc] of greeters.entries()) {
@@ -295,6 +298,7 @@ for (const spec of indoorPeople) addNpc(spec, textureFor(spec.sprite))
 npcs.push(...setupOldBailey(scene, textureFor))
 
 const compass = createCompass()
+const puddingCompass = createCompass("compass-puddings")
 
 // The Bookseller, in his shop, runs the Spelling Bee. He uses his own
 // sprite if there is one (see ART.md), or a gentleman's.
@@ -393,11 +397,13 @@ const onPuddingCollected = () => {
   persist()
 }
 
-function awardAristocratPudding() {
-  state.plumPuddingCount++
-  setPuddingCount(state.plumPuddingCount)
-  playBell()
-  onPuddingCollected()
+/** The Aristocrat's reward: his red-heeled shoes, which let you jump higher */
+const RED_HEELS_JUMP = 0.65
+function awardRedHeels() {
+  playerPhysics.jumpStrength = RED_HEELS_JUMP
+  playCorrect()
+  toast("👞 You have been given the Aristocrat's RED-HEELED SHOES. You can now JUMP HIGHER.", 5000)
+  persist()
 }
 
 onConversationEnd((character) => {
@@ -407,6 +413,11 @@ onConversationEnd((character) => {
   }
   const word = conversationUnlocks[character.name]
   if (word) unlockWord(word)
+  // After the Rotund Lady's tale, spell out what is to be done
+  if (character.name === "the Rotund Lady" && !objectiveGiven) {
+    objectiveGiven = true
+    showFactCard(dialogue.puddingObjective(PUDDINGS_TOTAL, PUDDINGS_REQUIRED), "New Objective", "🍮")
+  }
   if (character.name !== "Mr Boswell") recordInJournal("conversation")
   persist()
 })
@@ -419,6 +430,65 @@ async function runIntroduction(): Promise<void> {
   markIntroSeen()
   state.introductorySpeechComplete = true
   if (unlockWord(conversationUnlocks["the Historian"])) persist()
+  sendRotundLady()
+}
+
+// ── The Rotund Lady comes to tell you about her puddings ─
+
+/** Someone walking up to the player to speak to them, unprompted */
+let approaching: { npc: Character; resume: boolean } | null = null
+let objectiveGiven = false
+const APPROACH_SPEED = 0.12
+const APPROACH_STOP = 3.2
+
+/**
+ * Sends someone over to speak to the player.
+ * @param resume - Go back to walking up and down afterwards
+ */
+const approachPlayer = (npc: Character, resume: boolean) => {
+  if (approaching) return
+  approaching = { npc, resume }
+}
+
+const sendRotundLady = () => {
+  const lady = npcs.find((npc) => npc.name === "the Rotund Lady")
+  if (!lady) return
+  // She stops her walking up and down, and comes straight over, and stays
+  lady.patrol = undefined
+  approachPlayer(lady, false)
+}
+
+const updateApproach = () => {
+  if (!approaching) return
+  const { npc, resume } = approaching
+  const position = npc.sprite.position
+  const dx = camera.position.x - position.x
+  const dz = camera.position.z - position.z
+  const distance = Math.hypot(dx, dz)
+  if (distance > APPROACH_STOP) {
+    position.x += (dx / distance) * APPROACH_SPEED
+    position.z += (dz / distance) * APPROACH_SPEED
+    return
+  }
+  // Close enough: they speak, unprompted. Afterwards, back to their walk,
+  // from wherever they are now.
+  if (!interactWith(npc)) return
+  approaching = null
+  if (resume && npc.patrol) {
+    const { axis, min, max } = npc.patrol
+    npc.patrol = { ...npc.patrol, min: Math.min(min, position[axis]), max: Math.max(max, position[axis]) }
+  }
+}
+
+const updateApproachers = (player: { x: number; z: number }) => {
+  if (approaching || state.inConversation) return
+  for (const [i, { npc, distance }] of approachers.entries()) {
+    const { x, z } = npc.sprite.position
+    if (Math.hypot(x - player.x, z - player.z) > distance) continue
+    approachers.splice(i, 1)
+    approachPlayer(npc, true)
+    return
+  }
 }
 
 let controlsReady = false
@@ -453,7 +523,7 @@ const continueGame = () => {
   state.boswellApproved = saved.boswellApproved
   state.metBoswell = saved.metBoswell
   state.aristocratFlattered = saved.aristocratFlattered
-  if (saved.aristocratFlattered) state.plumPuddingCount++
+  if (saved.aristocratFlattered) playerPhysics.jumpStrength = RED_HEELS_JUMP
   setPuddingCount(state.plumPuddingCount)
   enoughPuddingsAlertShown = state.plumPuddingCount >= PUDDINGS_REQUIRED
   allPuddingsCelebrated = state.plumPuddingCount >= PUDDINGS_TOTAL
@@ -574,8 +644,44 @@ for (const event of ["keydown", "mousemove", "mousedown"]) {
   window.addEventListener(event, () => (lastActivity = performance.now()))
 }
 
+let hintTurn = 0
+
+/** Where the nearest pudding still out there is, in the Historian's words */
+const nearestPuddingHint = (): string | null => {
+  const remaining = plumPuddings.filter((pudding) => !pudding.collected)
+  if (remaining.length === 0) return null
+  // Rooms count as being at their street door
+  const from = streetDoorOf(camera.position.x, camera.position.z)
+  let nearest = remaining[0]
+  let shortest = Infinity
+  for (const pudding of remaining) {
+    const at = streetDoorOf(pudding.sprite.position.x, pudding.sprite.position.z)
+    const distance = Math.hypot(at.x - from.x, at.z - from.z)
+    if (distance < shortest) {
+      shortest = distance
+      nearest = pudding
+    }
+  }
+  const { x, y, z } = nearest.sprite.position
+  const place = placeName(x, z)
+  const where = !place
+    ? "somewhere close by"
+    : place.indoors
+      ? `inside ${place.name.toUpperCase()}`
+      : `in ${place.name.toUpperCase()}${
+          // The long streets need a landmark to go by
+          ["Fleet Street", "Ludgate Hill", "Fleet Market"].includes(place.name) ? `, near ${nearestLandmark(x, z)}` : ""
+        }${y > 3.5 ? ", somewhere up high" : ""}`
+  return dialogue.historianPuddingHint(where, remaining.length)
+}
+
 /** The Historian's advice for the player's current progress */
 const currentHint = (): string => {
+  // Every other hint says where a pudding is still to be found
+  if (hintTurn++ % 2 === 0) {
+    const pudding = nearestPuddingHint()
+    if (pudding) return pudding
+  }
   const { searching, ready, approved } = dialogue.historianHints
   const pool = state.boswellApproved
     ? approved
@@ -671,7 +777,32 @@ const playMovementSounds = (moving: boolean) => {
 
 // ── The compass ──────────────────────────────────────────
 
+/** The second compass, under the first: it points to the nearest pudding still to be found */
+const updatePuddingCompass = () => {
+  const remaining = plumPuddings.filter((pudding) => !pudding.collected)
+  if (!remaining.length || !state.introductorySpeechComplete || state.gameComplete) {
+    puddingCompass.hide()
+    return
+  }
+  const { x, z } = camera.position
+  // In a room, or making for one: go by street doors
+  const here = interiorAt(x, z)
+  const from = streetDoorOf(x, z)
+  const distanceTo = (pudding: PlumPudding) => {
+    const at = streetDoorOf(pudding.sprite.position.x, pudding.sprite.position.z)
+    return Math.hypot(at.x - from.x, at.z - from.z)
+  }
+  const target = remaining.reduce((best, pudding) => (distanceTo(pudding) < distanceTo(best) ? pudding : best))
+  const { x: px, y: py, z: pz } = target.sprite.position
+  const sameRoom = interiorAt(px, pz) === here
+  const goal = sameRoom ? { x: px, z: pz } : here ? interiors[here].exit : streetDoorOf(px, pz)
+  const place = placeName(px, pz)
+  const where = `${place?.name ?? "Close by"}${py > 3.5 ? ", up high" : ""}`
+  puddingCompass.update(camera, goal, goal, "here", "NEAREST PUDDING", where)
+}
+
 const updateCompass = () => {
+  updatePuddingCompass()
   if (!state.introductorySpeechComplete || state.gameComplete) return compass.hide()
   const { x, z } = camera.position
   const room = interiorAt(x, z)
@@ -752,7 +883,11 @@ function animate(): void {
   hodgeSightings.update(playerPosition, camera)
   updatePopQuiz(playerPosition)
 
-  if (state.introductorySpeechComplete) updateGreeters(playerPosition)
+  if (state.introductorySpeechComplete) {
+    updateApproachers(playerPosition)
+    updateApproach()
+    updateGreeters(playerPosition)
+  }
   updateInteractions(playerPosition)
   updateInteriors()
   updateCompass()

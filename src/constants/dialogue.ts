@@ -23,6 +23,7 @@ export const dialogue = {
       "Johnson's Dictionary grows as you explore. PRESS J TO READ IT at any time.",
       "Fleet Street has many lanes and courts leading off it. Puddings may be found in any of them.",
       "Should you lose your way, the COMPASS in the corner of the screen will always point you towards Dr Johnson.",
+      "The second COMPASS, beneath the first, always points to the nearest PLUM PUDDING still to be found.",
     ],
     ready: [
       "You have recovered enough puddings! Make haste to JOHNSON'S COURT, through the narrow passage on the left-hand side of Fleet Street, a little beyond the bookseller's, and speak to Mr Boswell.",
@@ -31,6 +32,14 @@ export const dialogue = {
       "Mr Boswell has granted you an audience. Dr Johnson awaits you inside his house, No. 7 JOHNSON'S COURT.",
     ],
   },
+  /** Where the nearest pudding still to be found is */
+  historianPuddingHint: (where: string, remaining: number) =>
+    `I am reliably informed that a PLUM PUDDING is still to be found ${where}. ${
+      remaining === 1 ? "It is the very last one!" : `${remaining} remain to be recovered.`
+    }`,
+  /** Shown as a card once the Rotund Lady has told you about her puddings */
+  puddingObjective: (total: number, required: number) =>
+    `Find Dr Johnson's ${total} PLUM PUDDINGS, scattered all over London. Collect at least ${required} so that Mr Boswell will present you to the Doctor. The PUDDING COMPASS at the top of the screen points to the nearest one.`,
   historianReminder: [
     "Dr Johnson resides in JOHNSON'S COURT, through a narrow passage on the left-hand side of Fleet Street. It may also be reached by way of Wine Office Court, beside the Cheshire Cheese. Go forth! The examination waits for no man.",
   ],
@@ -61,6 +70,7 @@ export const dialogue = {
   rotundWoman: {
     first: [
       "Good morning Sir. With great care, I assembled 50 splendid PLUM PUDDINGS for The Esteemed Lexicographer, Dr Johnson, but a ruinous cat ran off with them and scattered them all over town! Please help me find them Sir.",
+      `Mr Boswell, who keeps the Doctor's door, will not present anybody to him without at least ${PUDDINGS_REQUIRED} of them. And the COMPASS in the corner, beside the Doctor's, will lead you to the nearest one.`,
       "Pray, observe your surroundings by ENABLING POINTER LOCK CONTROLS, simply CLICK ON THE GAME WINDOW and MOVE YOUR MOUSE. And permit me to offer a word of counsel Sir, you can PRESS THE ESC KEY TO DISABLE POINTER LOCK CONTROLS.",
     ],
     progress: (count: number) =>

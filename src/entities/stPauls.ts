@@ -477,12 +477,13 @@ export const buildStPaulsInside = (scene: Scene, _spec: InteriorSpec): (() => vo
       [Z(cc + Math.sin(angle) * (gr - 1.4)) - 0.03, Z(cc + Math.sin(angle) * (gr - 1.4)) + 0.03]
     )
   }
-  // The railing stops you falling into the crossing (only up at gallery level)
+  // The railing stops you walking off into the crossing, though you can jump over it
   for (let i = 0; i < 96; i++) {
     const angle = (i / 96) * Math.PI * 2
     const x = W(Math.cos(angle) * (gr - 1.75))
     const z = Z(cc + Math.sin(angle) * (gr - 1.75))
-    obstacles.push({ x0: x - 0.55, x1: x + 0.55, z0: z - 0.55, z1: z + 0.55, y0: galleryTop - 1 })
+    // Only while standing on the gallery: you can jump over it and down to the floor
+    obstacles.push({ x0: x - 0.55, x1: x + 0.55, z0: z - 0.55, z1: z + 0.55, y0: galleryTop - 1, y1: galleryTop + 0.6 })
   }
   // And the wall of the drum on the outside, except where the stair comes up
   const stairAngle = Math.atan2(plan.stair.z - cc, plan.stair.x)

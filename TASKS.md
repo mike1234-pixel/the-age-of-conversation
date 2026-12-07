@@ -157,7 +157,7 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
   - Begin the A–Z Dictionary Dash
   - Enter a code
   - Return to the present (main menu)
-- [x] **The Aristocrat's Flattery Duel.** He boasts three times (wig, waistcoat, buckles) and you pick a reply each time. Only the measured compliment counts: too little or too much and he starts again. A Vanity Meter (★☆☆) fills as you go. Winning earns the 50th pudding, which he was sitting on, so there are now 49 in the street.
+- [x] **The Aristocrat's Flattery Duel.** He boasts three times (wig, waistcoat, buckles) and you pick a reply each time. Only the measured compliment counts: too little or too much and he starts again. A Vanity Meter (★☆☆) fills as you go. Winning earns his red-heeled shoes, which let you jump higher *(at first, the 50th pudding)*.
 - [x] **Johnson eats the puddings.**
 
 ### Boswell, Biographer of Everything
@@ -237,3 +237,9 @@ All of these are played straight, with the writing in `src/constants/extras.ts`.
 - [x] **Every pudding found.** Recovering all 50 plays a grand fanfare and a CONGRATULATIONS message, then a display of fireworks goes up over London for a minute, as at Vauxhall or Ranelagh Gardens (only seen out of doors; at most one burst a second). Afterwards the passers-by talk about the fireworks, the Rotund Lady thanks you, Dr Johnson acknowledges it before eating them (and has Boswell write it down), and the certificate becomes a **Gold Certificate of Achievement**, With Special Distinction.
 - [x] **The Rotund Gentleman** stands in plain view as you set off, instead of half inside a wall, and speaks to you as you walk up: no PRESS E needed. The Rotund Lady is out of the wall too.
 - [x] **50 puddings, 25 needed.** Twenty fewer, thinned from the busiest clusters on Fleet Street; every room and lane still has at least one.
+- [x] **Every pudding can be found.** Each one now bobs gently in a soft golden glow that can be seen from down the street. The pudding floating high above the hops is gone, and each room has exactly one pudding, in plain sight as you come in. Every other hint from the Historian (idle, or at the time machine) says where the nearest pudding still to be found is, e.g. "in SHOE LANE" or "inside THE CHESHIRE CHEESE".
+- [x] **Two compasses, and the Aristocrat's red heels.** All 50 puddings are now in the streets and rooms. A second compass, under the Dr Johnson one, always points to the nearest pudding still to be found and names the street it is in. Winning the Flattery Duel earns the Aristocrat's red-heeled shoes, which let you jump higher.
+- [x] **The HUD along the top.** The pudding count and both compasses (Dr Johnson, and the nearest pudding, with where it is) sit side by side in one row of matching panels at the top of the screen. PRESS E now appears low in the middle of the screen, and the cards and toasts sit below the HUD.
+- [x] **The puddings are made an objective.** As soon as the Historian has finished, the Rotund Lady walks up and tells you about her puddings unprompted, including the 25 Mr Boswell requires and the pudding compass. A NEW OBJECTIVE card then spells it out.
+- [x] **The Aristocrat comes to you.** The first time you come within about 12 yards, he walks over and begins his boasting unprompted, then goes back to strolling up and down. (Anyone can now be set to approach the player like this.)
+

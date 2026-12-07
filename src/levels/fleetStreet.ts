@@ -33,6 +33,8 @@ export interface NpcSpec {
   optional?: boolean
   /** Speaks to the player the first time they come near, without PRESS E */
   greets?: boolean
+  /** Walks over to speak to the player the first time they come within this distance */
+  approaches?: number
 }
 
 
@@ -453,21 +455,6 @@ export const stPaulsPlan = {
   stair: { x: -18.5, z: -64, radius: 3, steps: 16 },
 }
 
-/** A pudding on the far side of the Whispering Gallery from the stair */
-const stPaulsPudding: Position[] = (() => {
-  const { origin, crossing, gallery, stair } = stPaulsPlan
-  const dx = stair.x
-  const dz = stair.z - crossing.centre
-  const length = Math.hypot(dx, dz)
-  return [
-    {
-      x: origin.x - (dx / length) * gallery.radius,
-      y: gallery.top + 0.5,
-      z: origin.z + crossing.centre - (dz / length) * gallery.radius,
-    },
-  ]
-})()
-
 export const puddingPositions: Position[] = [
   // Near the time machine
   ...line({ x: 0, y: 1, z: -15 }, { x: 6, y: 1, z: -15 }, 2),
@@ -479,11 +466,9 @@ export const puddingPositions: Position[] = [
   { x: 0, y: 1, z: -35 },
   ...marketStalls.filter((_, i) => i !== 0).map(onTop),
   ...floatingHops.filter((_, i) => i % 2 === 1).map(onTop),
-  { x: -4, y: 12, z: -68 }, // a leap of faith
   { x: 6, y: 1, z: -80 },
   onTop(crates[1]),
   onTop(cart),
-  // (The 50th pudding is the one the Aristocrat is sitting on)
   { x: 0, y: 1, z: -98 },
   { x: 0, y: 5, z: -120 },
 
@@ -498,8 +483,6 @@ export const puddingPositions: Position[] = [
   { x: 36, y: 1, z: -165 }, // Bride Lane
   { x: -62, y: 1, z: -178 }, // Shoe Lane
   onTop(fleetMarketStalls[1]),
-  // On a table in the Cheshire Cheese
-  { x: 436, y: 1.9, z: -132 },
 
   // Further afield
   { x: -66, y: 1, z: 70 }, // the far end of Chancery Lane
@@ -511,18 +494,23 @@ export const puddingPositions: Position[] = [
   { x: 55, y: 1, z: -208 }, // New Bridge Street
   onTop(ludgateCrates[1]), // Ludgate Hill
 
-  // Indoors
-  { x: 506.8, y: 1.9, z: -78.9 }, // the Bookseller's: on the new publications
-  { x: 501.5, y: 1.9, z: -79.7 }, // and on the library steps
-  { x: 544.55, y: 2.2, z: -48.4 }, // the Grecian: on the bar
-  { x: 532.8, y: 1, z: -46 }, // and in the corner
-  { x: 576.8, y: 2.1, z: -127.5 }, // the Printer's: on the bed of the press
-  { x: 582, y: 1.9, z: -129 }, // and on a ream of paper
+  // Out in the open, on the way along
+  { x: 2, y: 1, z: 40 }, // Fleet Street, by St Dunstan's
+  { x: 0, y: 1, z: -60 }, // Fleet Street
+  { x: 0, y: 1, z: -150 },
+  { x: 0, y: 1, z: -185 },
+  { x: -20, y: 1, z: -110 }, // the passage into Johnson's Court
+  { x: 0, y: 1, z: -228 }, // Ludgate Hill
+
+  // Indoors: one in each, in plain sight as you come in
+  { x: 442.6, y: 2.15, z: -130.6 }, // the Cheshire Cheese: on the bar
+  { x: 503.95, y: 2.05, z: -74.6 }, // the Bookseller's: on the counter
+  { x: 544.55, y: 2.2, z: -48.6 }, // the Grecian: on the bar
+  { x: 578.8, y: 1.95, z: -124.3 }, // the Printer's: on the ink table
   { x: 618, y: 1, z: -197.5 }, // St Bride's: before the altar
-  { x: 624.5, y: 1, z: -195 }, // and by the pews
   { x: 657, y: 2.05, z: -238.6 }, // the Old Bailey: produced in evidence
-  { x: 720.8, y: 1, z: 15.2 }, // St Dunstan's: beside the font
-  ...stPaulsPudding, // St Paul's: round the Whispering Gallery
+  { x: 705.5, y: 1, z: 20 }, // St Dunstan's: up the aisle
+  { x: 1000, y: 1, z: -1070 }, // St Paul's: on the star under the dome
 ]
 
 export const npcSpecs: NpcSpec[] = [
@@ -538,6 +526,8 @@ export const npcSpecs: NpcSpec[] = [
     sprite: "assets/sprites/aristo.png",
     position: { x: 0, y: 2, z: -95 },
     conversations: dialogue.aristo,
+    // He comes over to be admired
+    approaches: 12,
     patrol: { axis: "z", min: -100, max: -30, speed: 0.02 },
   },
   {
@@ -744,7 +734,7 @@ export const indoorPeople: NpcSpec[] = [
   {
     name: "the Printer",
     sprite: passerBy.stoutGentleman.sprite,
-    position: { x: 580, y: 2, z: -124 },
+    position: { x: 580.5, y: 2, z: -120.6 }, // to one side, by the window
     conversations: printer.printer,
   },
   {
@@ -796,3 +786,49 @@ export const courtCast = {
     { x: 661.8, z: -231.6, sprite: passerBy.stoutGentleman.sprite },
   ],
 }
+
+/**
+ * Where something is, in words: the room it is in, or the street.
+ * Used by the Historian to say where a pudding is still to be found.
+ */
+export const placeName = (x: number, z: number): { name: string; indoors: boolean } | null => {
+  const room = interiorAt(x, z)
+  if (room) return { name: interiors[room].name, indoors: true }
+  for (const street of streetList) {
+    if (inside(street.rect, x, z)) {
+      const name = street.name === "Gough Square passage" ? "the passage to Gough Square" : street.name
+      return { name, indoors: false }
+    }
+  }
+  return null
+}
+
+/** Where a room is, out in the street: its street door */
+export const streetDoorOf = (x: number, z: number): { x: number; z: number } => {
+  const room = interiorAt(x, z)
+  return room ? interiors[room].streetDoor : { x, z }
+}
+
+/** Things in the long streets the Historian can name, to say whereabouts */
+const landmarksForHints: { name: string; x: number; z: number }[] = [
+  { name: "my TIME MACHINE", x: 1, z: 0 },
+  { name: "TEMPLE BAR", x: 0, z: 92 },
+  { name: "ST DUNSTAN'S CHURCH", x: -8, z: 20 },
+  { name: "the market stalls", x: -5, z: -38 },
+  { name: "the GRECIAN COFFEE HOUSE", x: 8, z: -50 },
+  { name: "the BOOKSELLER'S", x: -8, z: -76 },
+  { name: "the passage to JOHNSON'S COURT", x: -8, z: -110 },
+  { name: "the PRINTER'S", x: -8, z: -124 },
+  { name: "the CHESHIRE CHEESE", x: -8, z: -136 },
+  { name: "BRIDE LANE", x: 8, z: -165 },
+  { name: "FLEET MARKET", x: -35, z: -208 },
+  { name: "NEW BRIDGE STREET", x: 35, z: -208 },
+  { name: "the SESSIONS HOUSE", x: -8, z: -225 },
+  { name: "ST PAUL'S", x: 0, z: -300 },
+]
+
+/** The landmark nearest a point, for a more exact direction */
+export const nearestLandmark = (x: number, z: number): string =>
+  landmarksForHints.reduce((best, l) =>
+    Math.hypot(l.x - x, l.z - z) < Math.hypot(best.x - x, best.z - z) ? l : best
+  ).name

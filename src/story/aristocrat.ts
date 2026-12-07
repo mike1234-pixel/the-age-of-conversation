@@ -5,13 +5,14 @@ import { choose, say, sayAll, type Line } from "../ui/dialogueBox"
 
 /**
  * The Aristocrat's Flattery Duel. Three boasts, three replies each: only a
- * measured compliment will do. Winning earns the pudding he was sitting on.
+ * measured compliment will do. Winning earns his red-heeled shoes, with which
+ * you can jump higher.
  */
 export const runFlatteryDuel = async (
   speaker: string,
   portrait: string,
   opening: string[],
-  awardPudding: () => void
+  award: () => void
 ): Promise<void> => {
   const line = (text: string): Line => ({ speaker, text, portrait })
 
@@ -50,5 +51,5 @@ export const runFlatteryDuel = async (
   await say(line(`${flattery.victory[0]}\n\n${vanityMeter(rounds.length, rounds.length)}`))
   await say(line(flattery.victory[1]))
   state.aristocratFlattered = true
-  awardPudding()
+  award()
 }

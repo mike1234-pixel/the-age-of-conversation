@@ -1,10 +1,40 @@
-import { Scene, Sprite, SpriteMaterial, Texture, TextureLoader } from "three"
+import {
+  AdditiveBlending,
+  CanvasTexture,
+  Scene,
+  Sprite,
+  SpriteMaterial,
+  SRGBColorSpace,
+  Texture,
+  TextureLoader,
+} from "three"
 import { state } from "../state"
 import { setPuddingCount } from "../ui/hud"
 import { playBell } from "../audio/sfx"
 
 const loader = new TextureLoader()
 const defaultTexture = loader.load("assets/sprites/plum-pudding.png")
+
+/** A soft golden glow, shared by every pudding */
+let glowTexture: CanvasTexture | null = null
+const glow = () => {
+  if (glowTexture) return glowTexture
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = 64
+  const ctx = canvas.getContext("2d")!
+  const gradient = ctx.createRadialGradient(32, 32, 2, 32, 32, 31)
+  gradient.addColorStop(0, "rgba(255, 220, 120, 0.85)")
+  gradient.addColorStop(0.45, "rgba(255, 200, 80, 0.35)")
+  gradient.addColorStop(1, "rgba(255, 190, 60, 0)")
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, 64, 64)
+  glowTexture = new CanvasTexture(canvas)
+  glowTexture.colorSpace = SRGBColorSpace
+  return glowTexture
+}
+
+/** Beyond this distance the glow stops shrinking, so a pudding can be spotted from down the street */
+const GLOW_FROM = 22
 
 /**
  * Options for creating a PlumPudding collectible
@@ -24,6 +54,10 @@ export interface PlumPuddingOptions {
 export class PlumPudding {
   sprite: Sprite
   collected: boolean
+  /** A golden glow about the pudding, so it can be found */
+  private halo: Sprite
+  private baseY: number
+  private phase = Math.random() * Math.PI * 2
 
   /**
    * Creates a new PlumPudding collectible.
@@ -44,8 +78,16 @@ export class PlumPudding {
       options.position.z
     )
     this.sprite.scale.set(1, 1, 1)
+    this.baseY = options.position.y
 
-    options.scene.add(this.sprite)
+    this.halo = new Sprite(
+      new SpriteMaterial({ map: glow(), blending: AdditiveBlending, depthWrite: false, fog: false })
+    )
+    this.halo.position.copy(this.sprite.position)
+    this.halo.scale.set(2.4, 2.4, 1)
+    this.halo.renderOrder = -1
+
+    options.scene.add(this.halo, this.sprite)
     this.collected = false
   }
 
@@ -56,6 +98,14 @@ export class PlumPudding {
    */
   checkCollection(playerPosition: { x: number; y: number; z: number }) {
     if (this.collected) return false
+
+    // Bob gently, and glow; the glow stays visible from further away
+    const t = performance.now() / 1000 + this.phase
+    this.sprite.position.y = this.baseY + Math.sin(t * 2) * 0.12
+    this.halo.position.y = this.sprite.position.y
+    const away = Math.hypot(this.halo.position.x - playerPosition.x, this.halo.position.z - playerPosition.z)
+    const size = 2.4 * Math.min(3, Math.max(1, away / GLOW_FROM)) * (0.9 + 0.1 * Math.sin(t * 1.5))
+    this.halo.scale.set(size, size, 1)
 
     const dx = this.sprite.position.x - playerPosition.x
     const dy = this.sprite.position.y - playerPosition.y
@@ -81,5 +131,6 @@ export class PlumPudding {
     }
 
     this.sprite.parent?.remove(this.sprite)
+    this.halo.parent?.remove(this.halo)
   }
 }

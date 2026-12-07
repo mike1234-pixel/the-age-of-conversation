@@ -16,16 +16,42 @@ body {
   image-rendering: pixelated;
 }
 
+/* The HUD along the top: the pudding count and the two compasses, side by side */
 .status-bar {
   position: fixed;
-  top: 8px;
-  left: 8px;
+  top: 0;
+  left: 0;
   z-index: 5;
-  padding: 20px 90px;
+  padding: 18px 64px 0;
   color: white;
   font-family: sans-serif;
   text-shadow: 1px 1px 2px #000;
   pointer-events: none;
+}
+
+.hud-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* Every panel in the row: grey, raised, and the same height */
+.hud-panel,
+.compass {
+  box-sizing: border-box;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 6px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 1px 1px 0 #000;
+  color: #000;
+  font-family: sans-serif;
+  font-size: 14px;
+  text-shadow: none;
 }
 
 .status-plum-pudding {
@@ -34,8 +60,30 @@ body {
   gap: 10px;
 }
 
+.hud-pudding-count {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-plum-pudding {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.hud-pudding-count progress {
+  width: 120px;
+  height: 12px;
+}
+
 .plum-pudding-icon {
-  width: 40px;
+  width: 44px;
+}
+
+.status-hints {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
 }
 
 /* ───────────── Windows 98-flavoured UI chrome ───────────── */
@@ -191,9 +239,10 @@ body {
 
 /* PRESS E TO CONVERSE */
 
+/* Low in the middle of the screen, clear of the HUD along the top */
 .interact-prompt {
   position: absolute;
-  top: 16px;
+  bottom: 120px;
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 12px;
@@ -390,7 +439,7 @@ body {
 
 .hazard-warning {
   position: absolute;
-  top: 80px;
+  top: 118px;
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 14px;
@@ -514,10 +563,13 @@ body {
 }
 
 .hud-dictionary,
-.hud-sound,
+.hud-sound {
+  font-size: 14px;
+}
+
 .hud-anachronisms {
-  margin-left: 16px;
-  font-size: 15px;
+  margin-left: 8px;
+  font-size: 13px;
 }
 
 /* Generic window parts */
@@ -917,7 +969,7 @@ body {
 /* Top-left, under the HUD, so they never cover the dialogue box */
 .toast-layer {
   position: absolute;
-  top: 80px;
+  top: 112px;
   left: 24px;
   z-index: 15;
   display: flex;
@@ -935,9 +987,10 @@ body {
   font: 16px Verdana, Tahoma, sans-serif;
 }
 
+/* Below the HUD along the top */
 .fact-layer {
   position: absolute;
-  top: 16px;
+  top: 112px;
   right: 24px;
   z-index: 15;
   width: min(400px, calc(100% - 48px));
@@ -1008,7 +1061,7 @@ body {
 
 .dash-hud {
   position: absolute;
-  top: 70px;
+  top: 112px;
   left: 50%;
   transform: translateX(-50%);
   padding: 6px 14px;
@@ -1226,24 +1279,21 @@ body {
 
 /* ───────────── The compass ───────────── */
 
-/* Beside the "Did you know?" card, and below the PRESS E prompt */
+/* The compasses sit in the HUD row (see .hud-panel for their box) */
 .compass {
-  position: fixed;
-  top: 72px;
-  right: calc(24px + min(400px, 100vw - 48px) + 16px);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 12px 6px 6px;
-  background: #c0c0c0;
-  border: 2px solid;
-  border-color: #fff #404040 #404040 #fff;
-  box-shadow: 1px 1px 0 #000;
-  font-family: sans-serif;
-  font-size: 14px;
-  color: #000;
-  pointer-events: none;
+  width: 230px;
+}
+
+.compass-label {
+  min-width: 0;
+}
+
+.compass-distance {
+  display: block;
+  overflow: hidden;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .compass[hidden] {
@@ -1252,8 +1302,9 @@ body {
 
 .compass-dial {
   position: relative;
-  width: 52px;
-  height: 52px;
+  flex: none;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: radial-gradient(circle, #f5ecd0 55%, #d9c79a 100%);
   border: 3px solid #8a6a2a;
@@ -1273,8 +1324,11 @@ body {
 
 .compass-label strong {
   display: block;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  overflow: hidden;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .no-crt .compass {
@@ -1448,4 +1502,18 @@ body {
   .certificate-gold {
     box-shadow: none;
   }
+}
+
+/* The pudding compass: a second compass, under the first, pointing to the nearest pudding */
+.compass-puddings {
+  width: 280px;
+}
+
+.compass-puddings .compass-dial {
+  background: radial-gradient(circle, #e8f0f4 55%, #b8c8d0 100%);
+  border-color: #6a5a3a;
+}
+
+.compass-puddings .compass-label strong {
+  color: #5a2a00;
 }
